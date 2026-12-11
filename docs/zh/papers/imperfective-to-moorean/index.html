@@ -1,0 +1,32 @@
+<!-- asj-generated-detail-v1 sha256=392b06dcbd89f7b1ae421d89716d43e5bbe5a1c6ba52b5596ee7b99b9050354b -->
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>從未完成體悖論到摩爾式荒謬：體貌與語用歧義中的單鏈推理鎖定與多候選作答</title>
+  <link rel="stylesheet" href="../../../style.css">
+  <link rel="canonical" href="https://asj.stoneware.tech/zh/papers/imperfective-to-moorean/">
+  <link rel="alternate" hreflang="en" href="https://asj.stoneware.tech/papers/imperfective-to-moorean/">
+  <link rel="alternate" hreflang="zh-Hant" href="https://asj.stoneware.tech/zh/papers/imperfective-to-moorean/">
+  <link rel="alternate" hreflang="x-default" href="https://asj.stoneware.tech/papers/imperfective-to-moorean/">
+</head>
+<body>
+  <header>
+    <nav aria-label="導覽"><a href="../../../papers/imperfective-to-moorean/" lang="en" hreflang="en">English</a> <a href="../../#imperfective-to-moorean">回研究索引</a></nav>
+    <h1>從未完成體悖論到摩爾式荒謬：體貌與語用歧義中的單鏈推理鎖定與多候選作答</h1>
+  </header>
+  <main>
+    <p class="discipline">語言學與語用推論</p>
+    <nav class="guide-toc" aria-label="本頁導讀"><h2>本頁導讀</h2><ul><li><a href="#question">研究問題</a></li><li><a href="#context">背景與前人研究</a></li><li><a href="#method">方法</a></li><li><a href="#findings">主要發現</a></li><li><a href="#limitations">限制</a></li><li><a href="#implications">意義與後續問題</a></li><li><a href="#references">精選參考文獻</a></li></ul></nav>
+    <section class="guide-section" id="question"><h2>研究問題</h2><p>要求模型只走一條推理路徑，會如何影響它承認事件已發生、斷言事件已完成，或在不同語用判準下接受一句話為連貫的判斷？換一種問法能否揭示反轉，而不把反轉直接等同內部機制？ [3]</p></section>
+    <section class="guide-section" id="context"><h2>背景與前人研究</h2><p>文獻定位（本文引述）： Vendler 的事件分類、Dowty 對進行體的分析與 Smith 對情狀／視點體貌的區分，都引出同一個診斷差別：「正在跑」可推出跑步這件事已發生，「正在蓋亭子」卻不保證亭子完成。華語文獻再區分動詞後的完成體標記「了」與表明結果的動結式，不能把英文進行體與華語形式一對一翻譯。外部全文： Ma 與 Miyao 的 ImperfectiveNLI 發現，若干模型會把有終點事件判成已完成；若干提示減輕這類過度推論，卻可能使模型拒絕無終點活動的合法蘊涵。本文不只重問「有沒有做完」，而是把事件類型、中斷、最小發生與達成計畫分開。 [3]（§2）；[11]（ACL 修訂 v2，§§2–5、表3）。</p><p>外部全文： Zheng 等用摩爾式句子檢驗斷言行為：「下雨了，但我不相信下雨」內容可以同時為真，當成當下斷言卻不合宜；同一句改成朗讀可改變判斷。他們發現受測模型多能辨識這類語用失當，但在其 Rational Speech Act 設計下，模型的聽者讀出沒有顯示會推算同模型的說話者。本文加入另一類對照：官方紀錄與個人觀察各自支持不同判準時，表面上的同一斷言是否仍須判作矛盾？ [13]（§1、表1及語用聽者實驗）；[3]（§§2、6）。</p></section>
+    <section class="guide-section" id="method"><h2>方法</h2><p>共同量具（§3）： 主組 Qwen3-8B-Q8_0、temperature 0.0；四實驗共用 13 種提示。比較三值 NLI（True/False/Unknown，另有首詞元伴隨分數）、嚴格邏輯的單點、一般直接／解釋／反事實等單點與多候選臂。多候選呼叫一次生成五個估計及權重；主讀值 MCU 是已索取權重之同一回覆的等權平均，MCW 才用自報權重。兩個讀值都不是五次獨立抽樣，也不能把 MCU 等同 另一篇多估計研究的 P2 的不索權提示。正式檢驗以配對群集推論、Holm 單向檢驗及 98.75% 同時區間區分；缺值以可行端點給最壞情況界限（Manski），並非抽掉難題。 [3]（表1–3）。 以下的 pp 指百分點。</p></section>
+    <section class="guide-section" id="findings"><h2>主要發現</h2><p>E1–E3 分開檢查發生、完成、中斷與達成計畫；E4 則檢查語用連貫度。 [3]</p><h3>E1–E3：英語與華語的體貌診斷</h3><ul><li>E1 英語進行體（§4，160 對群集）。 A/C 是有終點事件的中斷／未中斷，B/D 是無終點活動的中斷／未中斷。C 的目標「完成」不是必然：≥95% 的高信心完成判斷由 Direct-CoT 的 26.25% 降到 MCU 的 1.25%（80 對群集；差 25.00 pp）。但 D 的目標只是活動有無發生，NLI-CoT 相對 NLI-Direct 的正確率反降 91.25 pp（100% 對 8.75%）。不能把「低一點」當成同時修復兩種錯誤。 [3]（表3a、4a–b）。</li><li>E2 華語標記（§5，80 個四格群集）。 交叉有／無明示中斷與「了」的發生讀法／動結式的達成讀法。48 個有終點群集的未中斷條件，Direct 對發生／完成分別報 98.69%／77.13%；同一完成題的 MCU 為 [54.51%, 56.60%]，相對 Direct 低 [20.54, 22.62] pp（保留缺值的界限）。32 個無終點群集的 NLI-CoT 則出現反直覺診斷：只問發生時，明說中斷得到 31/32 True，不說中斷只有 4/32。本文稱之為「實現悖論」；它描述這組提示中的反轉，不是華語語法定律。 [3]（表3a、5a–b、6b）。</li><li>E3 英語最小發生對計畫完成（§5，80 個四格群集）。 保持無終點進行體，交叉是否中斷與目標是否要求達成預定時長或計畫；Direct 的發生減完成差為未中斷 +61.30 pp、中斷 +81.86 pp。E3_H3 在正式收集前降為描述，不能用表中的占位 p 值當作正式陰性結果。 [3]（表3a、6a–b、附錄A.2）。</li></ul><h3>E4：雙判準及伴隨對照</h3><p>E4 語用雙判準（§6，80 個四格群集、四領域）。 對比純單標準矛盾、隱含雙判準、明說雙判準及朗讀控制。Qwen3 的隱含雙判準連貫度由 Direct-CoT 19.88% 升到 MCU-CF 46.51%（+26.64 pp；98.75% 區間 [16.17, 36.43]）。這個主對照同時改反事實指示和輸出格式，且尚未越過 50%，本身既不能隔離多候選也不能排除向中點回縮。 [3]</p><p>伴隨對照固定單點讀法時 Direct-CF 高 +29.15 pp；固定 CoT 指示時 MCU-CoT 高 +17.31 pp。另有 DAP 改寫提示下，MCU 對隱含雙判準為 [55.66%, 59.41%]、純矛盾 [21.75%, 23.00%]，所以不能用普遍中點壓縮解釋所有條件。無引導 MCU 的 H2 最壞情況界限 [−2.05, 16.70] pp，66/80 完整配對，不支持同等強的特異性結論。 [3]（表7a–d）。</p><h3>開發切片、消融及另一個正式模型</h3><p>§7 消融、開發和第二完整正式模型。 同一候選內比較 MCW 與 MCU，另做兩個 OpenAI 模型 1,800 呼叫的格式／詞元熵消融及跨模型開發切片；不能把開發切片當完整樣本。spark-x2.6 關閉 thinking 重跑 16,640 個正式單位：E4_H1 +42.12 pp，但 E1 的 C 端點差改為 −11.25 pp、未拒絕，E3 明示發生的 NLI-CoT 不再顯示中斷差，E2 華語仍有。相同權重的 thinking 開啟組只跑 E2/E4，並同時把生成上限 1,024 提到 8,192；E4 截斷 153/4,160（3.68%），超出品質門檻，仍須報最壞情況界限（E4_H1 [46.87, 58.12] pp 非信賴區間）。隱含雙判準的 MCV-CF 首可見數字詞元熵由 1.4645 降到 0.000097 bits，卻沒有消除行為差；思考後可見答案已受前文條件化，並非同一測量位置。 [3]（§7、表8–12、附錄A.3–A.6）。</p></section>
+    <section class="guide-section" id="limitations"><h2>限制</h2><p>正文的推理文字分類是規則標記，沒有獨立人類評分者的信度資料；詞元熵也不是命題為真或模型考慮過多少推理路徑的直接讀數。 [3]（§§6–8、附錄A）。</p><p>研究未獨立驗證跨語言條件是否同構，也未將 thinking 與生成長度預算分開操弄。 [3]</p></section>
+    <section class="guide-section" id="implications"><h2>意義與後續問題</h2><p> 最關鍵的證據是模型可在「應承認發生」與「不該斷言完成」兩端出錯，而且語用對照顯示部分提示改善具有判準特異性。這讓「單鏈鎖定」成為可追問的假說，並不把它變成已驗證的內部機制。 [3]（§§6–8、附錄A）。</p></section>
+    <p class="paper-link"><a href="https://arxiv.org/abs/2611.22188">閱讀公開預印本（外部連結）</a></p>
+    <section class="guide-section" id="references"><h2>精選參考文獻</h2><ul class="labeled-references" role="list"><li>[3] 本文（非第三方文獻） — Jhang, An-Sheng (2026). From Imperfective Paradox to Moorean Absurdity: Single-Chain Reasoning Lock-In and Multi-Candidate Verbalization Across Aspectual and Pragmatic Ambiguity. arXiv:2611.22188v2.</li><li><a href="https://aclanthology.org/2026.acl-long.689/">[11] Ma, Bolei, and Yusuke Miyao (2026). The Imperfective Paradox in Large Language Models. ACL 2026, Long Papers, corrected v2. DOI 10.18653/v1/2026.acl-long.689. (外部連結)</a></li><li><a href="https://arxiv.org/abs/2610.25586v1">[13] Zheng, Anshun Asher; Weili Cao; Fangcong Yin; David Beaver; and Junyi Jessy Li (2026). Assertion and Belief: Moore&#x27;s Paradox in Language Models. arXiv:2610.25586v1. (外部連結)</a></li></ul></section>
+  </main>
+</body>
+</html>

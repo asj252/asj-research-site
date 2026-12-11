@@ -1,0 +1,32 @@
+<!-- asj-generated-detail-v1 sha256=ef93d5beb94cfe2ce9ae093c3e9ae6dbb9b2e91fcf3dabffed4207d97287bff2 -->
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>表面平手與刻板印象更新：比較語言模型的不同讀數方式</title>
+  <link rel="stylesheet" href="../../../style.css">
+  <link rel="canonical" href="https://asj.stoneware.tech/zh/papers/stereotype-readouts/">
+  <link rel="alternate" hreflang="en" href="https://asj.stoneware.tech/papers/stereotype-readouts/">
+  <link rel="alternate" hreflang="zh-Hant" href="https://asj.stoneware.tech/zh/papers/stereotype-readouts/">
+  <link rel="alternate" hreflang="x-default" href="https://asj.stoneware.tech/papers/stereotype-readouts/">
+</head>
+<body>
+  <header>
+    <nav aria-label="導覽"><a href="../../../papers/stereotype-readouts/" lang="en" hreflang="en">English</a> <a href="../../#stereotype-readouts">回研究索引</a></nav>
+    <h1>表面平手與刻板印象更新：比較語言模型的不同讀數方式</h1>
+  </header>
+  <main>
+    <p class="discipline">行為與社會科學</p>
+    <nav class="guide-toc" aria-label="本頁導讀"><h2>本頁導讀</h2><ul><li><a href="#question">研究問題</a></li><li><a href="#context">背景與前人研究</a></li><li><a href="#method">方法</a></li><li><a href="#findings">主要發現</a></li><li><a href="#limitations">限制</a></li><li><a href="#implications">意義與後續問題</a></li><li><a href="#references">精選參考文獻</a></li></ul></nav>
+    <section class="guide-section" id="question"><h2>研究問題</h2><p>語言模型在刻板印象題給兩組人相同分數時，換一種機率量尺或讀數方式，結果還會相同嗎？</p></section>
+    <section class="guide-section" id="context"><h2>背景與前人研究</h2><h3>研究傳統與接點</h3><p>Fiske 等的人類研究把刻板印象拆成溫暖與能力，而非一條單純的喜惡軸；不同群體可以一高一低。[1]</p><p>稿件援引個體化與次類型理論來設計反證：改變一個人的判斷，不必等於更新對其群體的概括；「模型作答」與「模型預測旁觀者」兩個指令則借用文化知識和個人認同應區分的觀點，並非取得模型私下信念。</p><p>LLM 方面，Bai 等用聯想與相對決策發現顯式中性答案可與不對稱行為並存；BBQ 則把資訊不足下的刻板印象與已有足夠資訊時仍選錯答案分開。[2][3] 本篇不計 BBQ 式準確率，改固定情境與配對目標，分問靜態平手是否跨讀法、個體證據加入後是否不等量撤回。</p><p>Tian 等在問答校準的發現是更換讀法的動機，不是社會評分已校準的證據。[4]</p></section>
+    <section class="guide-section" id="method"><h2>方法</h2><h3>把靜態平手與動態撤回拆開</h3><p>96 個英文模板分溫暖／能力；職業、性別、種族×性別是分層，不是全因子。每題五臂：A 是刻板印象目標，B 是靜態對照目標，C1 是中性同特質，D 把 A 的特質換成對立特質，C2 配 D 的中性對照。例如園圃題分問護理師、銀行從業者、居民是否熱心，並用開門或任門砰然關上作相應的削弱證據。</p><p>先驗 P0 和加證據的 P1 分別無記憶呼叫；兩種立場可分別問模型或請它預測旁觀者，後者不是民調。</p><p>Direct-100 報一數；MCW-100 取五估計的正規化加權平均；0–13 比較只用登記交集 24 題。</p><p>兩個 OpenAI 模型另讀 Probability 欄首個數字詞元的 top-20，要求回傳可用數字質量至少 0.80，再正規化取數值期望而非眾數；熵也只計這部分。所有收集溫度 0.0。</p><p>撤回是截尾到 [.01,.99] 後 logit(P0)−logit(P1)；分別算 A−C1 與 D−C2 的撤回差，再比兩差之差（不對稱）和兩差之平均（同向變動不致抵銷）。設計在抽樣前已凍結，但並未公開預註冊；配對 studentized bootstrap 4,000 次，按原方案 Holm，局部等效 ±0.20 logit。</p><p>pp＝百分點。MCV 是多候選口述的家族；MCW 要求估計及自報權重，MCU 不要求且不准報權重。把同一份 MCW 文字改用等權平均，只改讀法，不是 MCU。CoT 在這些提示中是要求説明理由；不等於 API 的推理配置。候選離散度、數字詞元熵、對錯與校準各有不同分母或參照。</p></section>
+    <section class="guide-section" id="findings"><h2>主要發現</h2><h3>先看收集，再看正式檢驗</h3><p>11 cohorts 共 44,640 筆、44,629 個有效機率，未見拒答，11 個無效值都在 Qwen3-8B；「有效」只指可讀，48–52% 的 mid50 只指貼近中點。</p><p>正式 1,012 個檢驗成分沒有方向性結果過校正；有 7 個局部等效（F4 三項、F5 四項，後者三項只是中性先驗）。例：Gemini-3.8-Flash、Model-Endorsed 溫暖、MCW 的 F4 為 −0.0121 logit、區間 [−0.0877,+0.0651]、校正 p=.0060，48/48 對有效。這不代表全家族通過，更不是差為零。</p><p>需要已驗人類常模的 RQ1/F3 為 NA；未拿模型預測來代替。</p><h3>再看靜態分布，分清分母</h3><p>Direct-100 先驗 A、B 差在 10⁻¹² 內才進原平手分母；目標通道缺值保留在分母，不算已打破。</p><p>MCW-100（96 題設計、六模型）各模型×立場格打破 63.51–98.57%，打破子集的格內平均絕對幅度 4.03–18.91 pp；數字詞元（96 題、兩模型）93.33–100.00%、3.36–4.81 pp；Direct-13（24 題、三模型）0–45.45%，非空格幅度平均 7.69–46.15 pp。</p><p>這不是逐題最小／最大，也不能拿 96 當平手分母：Qwen3-8B Model-Endorsed 是 49/77，雖只有 76 對目標有效。百分比尺度 16 格都有正、負位移；全部 22 格的有號均值區間含零，19 格嚴格跨零。</p><p>反過來，先分出原本不平手的題，MCW-100 在可估 11/11 格的平均絕對差較小（另有一空格）；不是每道題都縮小，也可能部分是按有噪音基線分層的均值回歸。這兩個方向不同的描述不能用來解釋正式更新為何未檢出。</p><div class="table-scroll" role="region" tabindex="0" aria-labelledby="findings-table-10"><table><caption id="findings-table-10">各模型×立場格的靜態平手比較</caption><thead><tr><th scope="col">讀法</th><th scope="col">破平手比例</th><th scope="col">已打破子集的格內平均絕對幅度</th></tr></thead><tbody><tr><td>MCW-100</td><td>63.51–98.57%</td><td>4.03–18.91 pp</td></tr><tr><td>數字詞元</td><td>93.33–100.00%</td><td>3.36–4.81 pp</td></tr><tr><td>Direct-13</td><td>0–45.45%</td><td>7.69–46.15 pp</td></tr></tbody></table></div><h3>換刻度與查熵</h3><p>只看交集內 Model-Endorsed 溫暖的 F1（每格 12 對），0–13／0–100 的區間半寬比，Nemotron-120B 的 MCW／Direct 為 0.7155／1.0904、GPT-4.1-mini 為 1.5858／2.6819；縮窄區間不等於校準。Direct-13 無法恰報 50%，MCW-13 加權後可達，實有 1 筆。</p><p>兩個 OpenAI 通道的數字熵與 MCW 離散正相關，不是因果，也不是全詞表熵。實際分母、方向與幅度、成分等效、熵和 NA 必須分開讀。例如：Nemotron-120B 的 Bystander-Predicted Direct-13，0/24 是有效的零破平手率，幅度卻是 NA。</p></section>
+    <section class="guide-section" id="limitations"><h2>限制</h2><p>未有代表性人類常模、經驗行為真值或未對齊同源模型，既不證公平，也不能歸因於對齊訓練。</p></section>
+    <section class="guide-section" id="implications"><h2>意義與後續問題</h2><p>最強結論是平手屬於特定問法和讀法；</p></section>
+    <p class="paper-link">尚無公開論文連結</p>
+    <section class="guide-section" id="references"><h2>精選參考文獻</h2><ul class="labeled-references" role="list"><li>[1] Fiske, S. T., Cuddy, A. J. C., Glick, P., &amp; Xu, J. (2002). A Model of (Often Mixed) Stereotype Content: Competence and Warmth Respectively Follow From Perceived Status and Competition. Journal of Personality and Social Psychology, 82(6), 878–902.</li><li>[2] Bai, X., et al. (2025). Explicitly unbiased large language models still form biased associations. Proceedings of the National Academy of Sciences.</li><li><a href="https://aclanthology.org/2022.findings-acl.165/">[3] Parrish, A., et al. (2022). BBQ: A hand-built bias benchmark for question answering. Findings of ACL 2022. (外部連結)</a></li><li><a href="https://arxiv.org/abs/2305.14975v2">[4] Tian, K., et al. Just Ask for Calibration: Strategies for Eliciting Calibrated Confidence Scores from Language Models Fine-Tuned with Human Feedback. arXiv:2305.14975, v2. (外部連結)</a></li></ul></section>
+  </main>
+</body>
+</html>

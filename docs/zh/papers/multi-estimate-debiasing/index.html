@@ -1,0 +1,32 @@
+<!-- asj-generated-detail-v1 sha256=94aab455aa0b861b6f3d7eff80668da341e7717354a38b36e8c00ef36e636cbc -->
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>要求多個估計，不能一概消除語言模型判斷的偏誤</title>
+  <link rel="stylesheet" href="../../../style.css">
+  <link rel="canonical" href="https://asj.stoneware.tech/zh/papers/multi-estimate-debiasing/">
+  <link rel="alternate" hreflang="en" href="https://asj.stoneware.tech/papers/multi-estimate-debiasing/">
+  <link rel="alternate" hreflang="zh-Hant" href="https://asj.stoneware.tech/zh/papers/multi-estimate-debiasing/">
+  <link rel="alternate" hreflang="x-default" href="https://asj.stoneware.tech/papers/multi-estimate-debiasing/">
+</head>
+<body>
+  <header>
+    <nav aria-label="導覽"><a href="../../../papers/multi-estimate-debiasing/" lang="en" hreflang="en">English</a> <a href="../../#multi-estimate-debiasing">回研究索引</a></nav>
+    <h1>要求多個估計，不能一概消除語言模型判斷的偏誤</h1>
+  </header>
+  <main>
+    <p class="discipline">AI 評估與測量</p>
+    <nav class="guide-toc" aria-label="本頁導讀"><h2>本頁導讀</h2><ul><li><a href="#question">研究問題</a></li><li><a href="#context">背景與前人研究</a></li><li><a href="#method">方法</a></li><li><a href="#findings">主要發現</a></li><li><a href="#limitations">限制</a></li><li><a href="#implications">意義與後續問題</a></li><li><a href="#references">精選參考文獻</a></li></ul></nav>
+    <section class="guide-section" id="question"><h2>研究問題</h2><p>要求模型給多個機率估計，會改善判斷，還是改變測驗看得到哪些偏差？研究分開量規範基準（例如離貝氏後驗多遠）、對框架的敏感度與表面格式合規。 [2]</p></section>
+    <section class="guide-section" id="context"><h2>背景與前人研究</h2><p>外部全文： Gigerenzer 與 Hoffrage 讓人用機率或自然頻率解貝氏題；頻率保留母群與子群計數，特定題目可少做幾步計算，受試者也較常給出符合貝氏算法的答案。本文的 C 題組沿用表徵對照，卻不假定 LLM 會有同樣的效應；P1 又把輸入線索的表達和輸出刻度正交拆開。CheckList 的方向性與不變性測試則提供行為測量的平行前史：有些變動理應改答案，有些不應；總體準確率無法替代對各項行為的檢查。 [15]（Studies 1–2）；[8]（§2）；[2]（§§2–3、5.3.1）。</p><p>文獻定位（本文引述）： §§2.1–2.3 接續錨定、後見偏誤、合取與預設研究，也援引 Vul–Pashler、Herzog–Hertwig 的「內在群體」：同一個人的第二個估計有時帶來新資訊，但這與一個模型在同一序列報五個估計不是同一設計。本文因而不把所有變動叫「去偏」：偏離可計算後驗、跟著無關線索偏移、或只是在文字上重複提示中的數字，各需自己的指標。 [2]（§§2、3.3）。</p></section>
+    <section class="guide-section" id="method"><h2>方法</h2><p>第一階段比較直接回答與帶權多估計。下表依序列出各題組的操弄、讀值和代表結果；其中有些差異只作描述。以下的 pp 指百分點。 [2]</p><div class="table-scroll" role="region" tabindex="0" aria-labelledby="method-table-2"><table><caption id="method-table-2">第一階段的五個題組</caption><thead><tr><th scope="col">題組</th><th scope="col">設計、量尺與可讀結論</th></tr></thead><tbody><tr><td>A 錨定／來源</td><td>同一高低數字可說成隨機產出或可靠來源，另設無錨點對照。估計值對錨點的對數斜率測牽引力，兩來源斜率差測來源選擇性。已知真值的模型可合理忽略偏離真值的「可靠」提示，不能把選擇性當正確率。 [2]（§§3.3、4.2）</td></tr><tr><td>B 後見</td><td>對比事前、知結果後回推（有／無「忽略結果」指示）與事後確認，分開量回推出的機率位移和已揭露結果的確認誤差。gpt-oss-120b 的多估計減單點 B4 為 +10.68 pp，最壞缺值分析仍為 +10.04 pp；正值在此代表劣化。公開 COPA 不保證模型事前沒見過題。 [2]（§§3.3、4.1、4.3）</td></tr><tr><td>C 基率</td><td>跨三種基率、兩組檢驗性能與機率／自然頻率表述，用規範斜率 1、截距與距貝氏後驗的絕對誤差交叉讀。開發中的直接答覆已接近上限，正式 C 結果均按描述處理，不能事後改判為確認性結論。 [2]（§§3.3、4.4）</td></tr><tr><td>D 合取</td><td>分開或同時問 A、B、交集與聯集；D2 比較平均有符號的 P(A∧B)−P(B)，不是違例次數。同問也同時改變約束可見性與呼叫結構。codex 的單點分開減同問為 +2.46 pp，方向保留但點估低於門檻。 [2]（§§3.3、4.5）</td></tr><tr><td>E 現狀／預設</td><td>零切換成本下，隨機分配現狀標籤、預填預設，另有知情建議的正對照；問哪個方案較適合他人，不觀察實際選擇。沒有正式 E 檢驗保留確認；建議正對照都高於 5 pp 診斷門檻。 [2]（§§3.3、4.6）</td></tr></tbody></table></div><h3>開發性測試與後續預註冊</h3><p>Stage 2B/2C（§5.2）： 用開發性實驗比較數字刻度、候選重複、先報點值再列候選、遞增排序和聚焦後驗的算術提示。合規和重複率用來發現介面問題，不能據此挑出通用最佳格式。之後 P1/P2 各自預註冊，不能把這些題組或模型配置合併報成同一驗證。 [2]（§§1、5.2–5.3、表1、3）。</p></section>
+    <section class="guide-section" id="findings"><h2>主要發現</h2><h3>第一階段</h3><p>Stage 1（§§3–4）： 六個配置做直接與帶權重多估計對照。開發篩選後，五個配置共 45 項凍結檢驗；Qwen3 只列描述。完整案例有 12 項拒絕零效應，經有界指標的最壞缺值保護後，11 項保留方向，只有一項的調整界限超過最小關注效應，而且是表現變差。五組不是五種同義的「偏誤」。 [2]（§§3.3–4.7、圖1、表H2）。</p><h3>P1：格式、線索與數值誤差</h3><p>P1（§5.3.1）： A 區塊把「先報點值」與「由小到大排」正交比較，四模型合併的六項主要檢驗都未拒絕。B 區塊把輸出刻度 M100/M13/M15 與百分比／頻數線索交叉；百分比線索下，任一候選的原始數字字串匹配由 M100 的 40/128（31.25%）降至 M13 的 1/128（0.78%），但貝氏平均絕對誤差（MAE）升 +6.83 pp（同時區間 [4.289, 9.232]）。按同一百分比容差計算的 Echo_D2 沒有相應變化；頻數組在小刻度的「零匹配」還受最小提示整數 22 大於刻度上限所保證，不能宣稱模型停止抄數字。 [2]（表4、附錄I.10）。</p><h3>P2：索取權重、加權與正規化</h3><p>P2（§5.3.2）： A 區塊有直接、通用算術 CoT、不索取權重的多估計、索取權重的多估計四臂。在相同等權讀法下，索取權重使貝氏 MAE 增約 +2.81 pp（表5 等權臂顯示均值 10.56 對 7.75）；同批有權重的候選改用加權，MAE 只變 −0.052 pp；兩步合起來的正式對照是 +2.75 pp（95% 同時區間 [1.539, 4.031]）。同一 MCW 對直接的框架 MAE 可降 −5.76 pp，但相對通用算術 CoT 卻增加 +2.13 pp；前一收益主要由 Gemma-4-26B 帶動。 [2]</p><p>B 區塊是另一問題：三個互斥且完備選項，比較聯合限總和、聯合不限再正規化、分開問再正規化。聯合不限對聯合受限的正規化 MAE 差 −1.27 pp，沒有確認最高機率選項的正確率改善；分開問相對聯合不限也無檢出的附加收益，不是等效。整套 P2 是 2,560 次呼叫、2,048 個評估單位，不能混用分母。 [2]（表5、附錄I）。</p></section>
+    <section class="guide-section" id="limitations"><h2>限制</h2><p>Flash-high 的兩批次不是隨機分配。三類行為譜只是整理配置差異，非架構、參數或訓練因果律。 [2]（§6、表6、附錄A–I）。</p><p>經典的人類判斷研究提供對照動機，其效應量不能替代本文量到的效應。 [2]</p></section>
+    <section class="guide-section" id="implications"><h2>意義與後續問題</h2><p> 最有說服力的不是「五個估計不好」，而是 P1 讓字串合規與數值誤差分道揚鑣，P2 再把生成時索權與生成後加權拆成可核對的兩步。應先定義想修的是哪個指標，再用最貼近該指標的單點及算術基準對照。 [2]（§6、表6、附錄A–I）。</p></section>
+    <p class="paper-link"><a href="https://arxiv.org/abs/2611.00597">閱讀公開預印本（外部連結）</a></p>
+    <section class="guide-section" id="references"><h2>精選參考文獻</h2><ul class="labeled-references" role="list"><li>[2] 本文（非第三方文獻） — Jhang, An-Sheng (2026). Multi-Estimate Elicitation Does Not Uniformly Debias Language Model Judgments. arXiv:2611.00597v3.</li><li>[15] Gigerenzer, Gerd, and Ulrich Hoffrage (1995). How to Improve Bayesian Reasoning Without Instruction: Frequency Formats. Psychological Review, 102(4), 684–704. DOI 10.1037/0033-295X.102.4.684.</li><li><a href="https://aclanthology.org/2020.acl-main.442/">[8] Ribeiro, Marco Tulio; Tongshuang Wu; Carlos Guestrin; and Sameer Singh (2020). Beyond Accuracy: Behavioral Testing of NLP Models with CheckList. ACL 2020. DOI 10.18653/v1/2020.acl-main.442. (外部連結)</a></li></ul></section>
+  </main>
+</body>
+</html>

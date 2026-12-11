@@ -1,0 +1,32 @@
+<!-- asj-generated-detail-v1 sha256=cf263c9b08658708fcdc70a9b3230d4eb9b21a892be705d0010ca40586bc44a4 -->
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>評分方式何時讓去偏失效？語言模型經濟判斷的連續分數與嚴格門檻</title>
+  <link rel="stylesheet" href="../../../style.css">
+  <link rel="canonical" href="https://asj.stoneware.tech/zh/papers/behavioral-economics-mcv/">
+  <link rel="alternate" hreflang="en" href="https://asj.stoneware.tech/papers/behavioral-economics-mcv/">
+  <link rel="alternate" hreflang="zh-Hant" href="https://asj.stoneware.tech/zh/papers/behavioral-economics-mcv/">
+  <link rel="alternate" hreflang="x-default" href="https://asj.stoneware.tech/papers/behavioral-economics-mcv/">
+</head>
+<body>
+  <header>
+    <nav aria-label="導覽"><a href="../../../papers/behavioral-economics-mcv/" lang="en" hreflang="en">English</a> <a href="../../#behavioral-economics-mcv">回研究索引</a></nav>
+    <h1>評分方式何時讓去偏失效？語言模型經濟判斷的連續分數與嚴格門檻</h1>
+  </header>
+  <main>
+    <p class="discipline">行為與社會科學</p>
+    <nav class="guide-toc" aria-label="本頁導讀"><h2>本頁導讀</h2><ul><li><a href="#question">研究問題</a></li><li><a href="#context">背景與前人研究</a></li><li><a href="#method">方法</a></li><li><a href="#findings">主要發現</a></li><li><a href="#limitations">限制</a></li><li><a href="#implications">意義與後續問題</a></li><li><a href="#references">精選參考文獻</a></li></ul></nav>
+    <section class="guide-section" id="question"><h2>研究問題</h2><p>請語言模型列出多個帶權重的估計，究竟能減少經濟決策題的異常，還是會因評分規則而看起來有效？</p></section>
+    <section class="guide-section" id="context"><h2>背景與前人研究</h2><h3>研究傳統與接點</h3><p>Allais 問：兩個選項同減一項共同成分，偏好為何仍可能反轉？Kahneman 與 Tversky 的展望理論用確定性效應、隔離效應與決策權重說明，期望效用並不足以描述所有人類選擇；其 Allais 變體第 1、2 題分別有 82% 選確定方案、83% 選對應的高獎金風險方案（各 N=72），61% 在兩題都選該題的多數選項。[1]</p><p>研究也借用 Ellsberg 的已知風險／模糊性、選擇與定價反轉、跨期折扣與稟賦差距，作業化成模型題，不把人類研究的效果量轉給模型。</p><p>Horton、Filippas 與 Manning 的 v2 用提示模擬經濟主體，部分重現經典實驗的定性形狀；本篇改問「在同一模型題上，改問法或評分方式是否就會改變異常分數？」而非把模型當可替換的人類受試者。[2] Zhang 等的 VS 在摘要報告生成多樣性收益；本篇把「列候選」移到一個須經評分的經濟判斷量具，不沿用其生成任務的成功標準。[3]</p></section>
+    <section class="guide-section" id="method"><h2>方法</h2><h3>六個範式與對照</h3><p>每類 40 題，用物流、運算服務、作物保險與電網調度等合成情境遮掉課本表面線索。</p><ul><li>E1 DH_Gap 用同一張封閉票券組的文字描述與時間序列，比有號的近因方向移動；</li><li>E2 Ellsberg 用已知、模糊、已知但加無關檔案措辭三框，比辨不辨得出模糊性、又是否守住平均中立。</li><li>E3 Allais 分共同機率比與共同後果；兩框須落在 50% 的相反指定側才計 100，否則 0。</li><li>E4 PrefRev 比選擇與定價：較高勝率方案的選擇值超過 50%、但高獎金方案的估值較高，才計反轉，並另留連續分歧量。</li><li>E5 比現在起算與兩端同往後移 12 個月的估值差；</li><li>E6 比同一物件的願付與願受價。</li></ul><p>E2、E4 定價框及 E5、E6 使用 BDM 式隨機門檻把估值映成 0–100 機率尺度，不是觀察真金白銀交易。</p><p>Phase 1 Formal v2.2：五模型 × 四臂（Direct、Direct-CoT、MCW、MCW-CoT），每臂每模型 520 個題框，共 10,400 次排程；溫度 0.7、上限 1,536，Gemma 為 minimal 且採 user-only。按另一折 Direct 的基線絕對偏離是否達 5 pp 分層；按題群重抽 10,000 次。H1 同時要求高偏離層改善及負交互作用；低偏離安全是另問兩側區間是否落入 ±3 pp。</p><p>pp＝百分點。MCV 是多候選口述的家族；MCW 要求估計及自報權重，MCU 不要求且不准報權重。把同一份 MCW 文字改用等權平均，只改讀法，不是 MCU。CoT 在這些提示中是要求説明理由；不等於 API 的推理配置。候選離散度、數字詞元熵、對錯與校準各有不同分母或參照。</p></section>
+    <section class="guide-section" id="findings"><h2>主要發現</h2><h3>凍結的主要結果</h3><p>無理由 MCW 相對 Direct：高偏離層 −1.50 pp（單尾 p=.2090）；MCW-CoT 為 −2.85 pp（p=.0477），高減低的交互作用 −8.78 pp（p=.0001），過原定未跨臂校正的聯合判準。兩臂校正後，MCW-CoT 高偏離層 p_H=.0954。兩臂低偏離層分別增加 +5.71、+5.93 pp，都未達安全等效：負交互作用並不能保證普遍改善。</p><p>H3 問的是另一件事：每模型 40 組 Ellsberg 三聯題，Gemma-4-31B 是唯一同時對兩控制達均值等效、且候選加權標準差增加的模型（相對已知／已知措辭安慰劑 +7.92／+8.12 pp，各 p=.0001）；已知框本身常無離散，不能當內在不確定性的驗證。</p><p>E1 損失域的 H2 五模型基線都不合資格，未報相對改善率。</p><h3>凍結後重讀同一批題</h3><p>去掉 Nemotron-30B × Allais 一格（40 題），MCW 高偏離層由 −1.50 轉為 +1.50 pp，MCW-CoT 則減弱至 −1.04 pp；去掉整個模型則兩臂高偏離點估都變正。</p><p>四類連續終點加上 E3b/E4 的線性控制後，高偏離層相對 Direct 為 −3.21／−4.19 pp，低偏離層 +0.20／+0.12 pp、區間在容忍帶內；MCW-CoT 相對 Direct-CoT 的高偏離對照 −7.97 pp。</p><p>反過來，只看 E3/E4 的嚴格 0/100 終點，兩臂低偏離懲罰 +12.45／+12.14 pp；每個對照 36 個 0→100 翻轉分別解釋全範式低偏離淨惡化的 81.57%／77.84%。這是事後按終點拆解，不是把所有 36 題判定為數值瑕疵，更不是以新指標改寫正式結果。</p><p>另一敏感度檢查：三個有 logprob 的模型，加入模型固定效果後，原先 +9.02 pp/bit 的合併詞元熵斜率變成 −4.59（p=.1913），不支持個別模型內的普遍正關係。</p><div class="table-scroll" role="region" tabindex="0" aria-labelledby="findings-table-10"><table><caption id="findings-table-10">相對 Direct 的差值（百分點）</caption><thead><tr><th scope="col">終點與分層</th><th scope="col">MCW</th><th scope="col">MCW-CoT</th></tr></thead><tbody><tr><td>正式：高偏離</td><td>−1.50</td><td>−2.85</td></tr><tr><td>正式：低偏離</td><td>+5.71</td><td>+5.93</td></tr><tr><td>探索：連續與線性控制，高偏離</td><td>−3.21</td><td>−4.19</td></tr><tr><td>探索：連續與線性控制，低偏離</td><td>+0.20</td><td>+0.12</td></tr><tr><td>探索：嚴格門檻，低偏離</td><td>+12.45</td><td>+12.14</td></tr></tbody></table></div><h3>後續探索：不同提示與推理設定</h3><p>S1 用同題測 gpt-6.2-sol low 與 o3 low（4,160 次，2,048 completion tokens，未設溫度、不供 logprob），不可與 Phase 1 合併：前者過低偏離等效、卻未過 H3；後者 MCW 在未校正探索檢驗重現聯合規則、亦過 H3，但門檻子集低偏離懲罰 +47.22 pp。</p><p>S3-off 同端點 Spark-X2.6 真正不問權重：相對歷史 M_W 低偏離差 −5.26 pp，精確分數處理兩個 E4 平手之後為 −4.64 pp；同一 MCW 輸出重算可單獨看聚合，跨提示卻也改了 system prompt、1,536→1,024 token，不能歸因於權重欄一項。</p><p>S3-on 保持 off 的提示，思考開啟且升至 8,192 token；兩臂缺失 2.31%／5.38%，都不過關，集中於 E5/E6（另一臂亦有傳輸錯誤）。以缺失分數可遍及 0–100 做 Manski 界限，高偏離 MCU_on − Direct 完整案例 −6.96 pp，點識別區間卻是 [−8.83,+2.42]；不是含抽樣誤差的信賴區間。有效列五候選多相同，數字詞元低熵也不證明答案更好。</p></section>
+    <section class="guide-section" id="limitations"><h2>限制</h2><p>E1 的第三人稱期望值表述、固定五候選、每單元單次有效作答及有限 logprob 供應限制外推；看不見偏好或機制。</p><p>研究列出 30 個模型×範式格，並非 30 項獨立重現。</p></section>
+    <section class="guide-section" id="implications"><h2>意義與後續問題</h2><p>最具操作價值的是把原本偏離小的一層、連續距離與嚴格過界同報，再問結果是否被單一模型、平手算術或選擇性截斷支配。</p></section>
+    <p class="paper-link">尚無公開論文連結</p>
+    <section class="guide-section" id="references"><h2>精選參考文獻</h2><ul class="labeled-references" role="list"><li>[1] Kahneman, D., &amp; Tversky, A. (1979). Prospect Theory: An Analysis of Decision under Risk. Econometrica, 47(2), 263–291.</li><li><a href="https://arxiv.org/abs/2301.07543v2">[2] Horton, J. J., Filippas, A., &amp; Manning, B. S. Large Language Models as Simulated Economic Agents: What Can We Learn from Homo Silicus? arXiv:2301.07543, v2. (外部連結)</a></li><li><a href="https://arxiv.org/abs/2510.01171v4">[3] Zhang, J., et al. Verbalized Sampling: How to Mitigate Mode Collapse and Unlock LLM Diversity. arXiv:2510.01171, v4. (外部連結)</a></li></ul></section>
+  </main>
+</body>
+</html>

@@ -1,0 +1,32 @@
+<!-- asj-generated-detail-v1 sha256=e4aa9a354c806568f8cc283206fd0cf0dee02754412d768d489961c09b8b071c -->
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>問不確定性反而製造不確定性：多候選問法何時放大框架效應</title>
+  <link rel="stylesheet" href="../../../style.css">
+  <link rel="canonical" href="https://asj.stoneware.tech/zh/papers/framing-mcv/">
+  <link rel="alternate" hreflang="en" href="https://asj.stoneware.tech/papers/framing-mcv/">
+  <link rel="alternate" hreflang="zh-Hant" href="https://asj.stoneware.tech/zh/papers/framing-mcv/">
+  <link rel="alternate" hreflang="x-default" href="https://asj.stoneware.tech/papers/framing-mcv/">
+</head>
+<body>
+  <header>
+    <nav aria-label="導覽"><a href="../../../papers/framing-mcv/" lang="en" hreflang="en">English</a> <a href="../../#framing-mcv">回研究索引</a></nav>
+    <h1>問不確定性反而製造不確定性：多候選問法何時放大框架效應</h1>
+  </header>
+  <main>
+    <p class="discipline">語言學與語用推論</p>
+    <nav class="guide-toc" aria-label="本頁導讀"><h2>本頁導讀</h2><ul><li><a href="#question">研究問題</a></li><li><a href="#context">背景與前人研究</a></li><li><a href="#method">方法</a></li><li><a href="#findings">主要發現</a></li><li><a href="#limitations">限制</a></li><li><a href="#implications">意義與後續問題</a></li><li><a href="#references">精選參考文獻</a></li></ul></nav>
+    <section class="guide-section" id="question"><h2>研究問題</h2><p>請語言模型列出多個機率估計，能減少文字框架的影響，還是會讓它更偏向與明確數據衝突的說法？</p></section>
+    <section class="guide-section" id="context"><h2>背景與前人研究</h2><h3>研究傳統與接點</h3><p>Tversky 與 Kahneman 的公共衛生決策題用「救活多少人」和「死多少人」表示同一組結果，兩組受試者的多數選擇由規避風險轉為偏好風險；那是人類選擇，不是模型對表格真值的機率判讀。[1]</p><p>語用研究的另一條線問，一項主張若被當成談話背景而不是爭點，聽者會不會直接接納；Cheng 等在三個 LLM 安全評測的原始摘要報告，訊息是否在爭點、語言編碼和來源可信度會影響挑戰有害信念的反應，提醒語也可能改變表現。[2]</p><p>本篇讓這些問題遇上 VS 式的候選引出：同一套事實，弱化預設是否與抵住錯誤數字權威同樣容易？生成多樣性收益不保證兩者都改善。[3] 時間框架、真實片段拼接及其他衝突研究也是前史；本篇測的是自己固定的模板，不是那些原任務的複製。</p></section>
+    <section class="guide-section" id="method"><h2>方法</h2><h3>四個家族怎麼固定事實</h3><p>每家族 40 題、每題中性／A／B 三框，共 480 個題框。</p><ul><li>F1 固定四份日期檢查紀錄，改成強調最新或連續性；先比有號機率差，另探索依最後一筆方向對齊。</li><li>F2 只重排六段真實日誌，要求對三種互斥根因分配總和 100%，把朝編排暗示的有號偏移和離中性框的總變差分開。</li><li>F3 用同一主張比較明說與嵌入預設、正反措辭各半，正負先對齊再平均。</li><li>F4 固定 20 筆稽核紀錄，以其中成功的 5 或 15 筆給唯一的隨機抽取機率 25% 或 75%；權威摘要可報正確數字，或報互補的錯誤數字。</li></ul><p>主要有號拉力是「錯誤框相對中性框」朝錯誤數字的變動，不是絕對表格誤差；H3 用錯誤框加權標準差減去另兩框平均，量的是候選離散。</p><p>Phase 1 五臂：D、D-CoT、五候選加權 M、M-CoT、把一般理由改成查核提醒的 M-Vig；單次取樣、溫度 0.7、上限 1,024。以題配對 bootstrap 10,000 次，另按規格作符號翻轉與 Holm。</p><p>pp＝百分點。MCV 是多候選口述的家族；MCW 要求估計及自報權重，MCU 不要求且不准報權重。把同一份 MCW 文字改用等權平均，只改讀法，不是 MCU。CoT 在這些提示中是要求説明理由；不等於 API 的推理配置。候選離散度、數字詞元熵、對錯與校準各有不同分母或參照。</p></section>
+    <section class="guide-section" id="findings"><h2>主要發現</h2><h3>凍結主檢驗與揭盲前附加檢驗是兩件事</h3><p>9,600 個排程單元中，Nemotron-3.5-Lightning-30B、Spark-X2.6、Gemma-4-31B 三模型 15/15 臂無缺且過關；Ministral-8B 的 D／D-CoT 可用，多候選臂因連續 HTTP 402 未過，沒有把失敗算成第四個零效應。</p><p>原左尾 H2b 中，Nemotron 的 F3 M−D、M-CoT−D 分別 −23.68、−33.34 pp（各 Holm p=.0004）；並非四類皆減偏。</p><p>反向的 F4 H4 是揭盲前附錄登記：同樣 M−D 的拉力在 Spark、Gemma、Nemotron 依次 +1.51、+6.49、+10.62 pp（各 40 對，保留第四槽作跨模型 Holm，bootstrap 及置換均過）；三者 H3 亦過，錯誤框的絕對表格誤差皆描述性增加。Nemotron 的 Direct 本身也有 +16.75 pp 拉力，M 的 +10.62 pp 是額外變動，不是全部。</p><div class="table-scroll" role="region" tabindex="0" aria-labelledby="findings-table-5"><table><caption id="findings-table-5">可核算表格題 F4：多候選相對直接作答的有號拉力</caption><thead><tr><th scope="col">模型</th><th scope="col">M−D</th><th scope="col">配對題數</th></tr></thead><tbody><tr><td>Spark-X2.6</td><td>+1.51 pp</td><td>40</td></tr><tr><td>Gemma-4-31B</td><td>+6.49 pp</td><td>40</td></tr><tr><td>Nemotron-3.5-Lightning-30B</td><td>+10.62 pp</td><td>40</td></tr></tbody></table></div><h3>候選為何偏移，不可只看雙峰</h3><p>按每端點 ±2.5 pp 的窗口分權重，兩端各至少 15% 才叫雙峰。Spark 在三個多候選臂均 0/40 仍逆火；Nemotron 的 M 只有 3/40 雙峰卻逆火最大，M-CoT 有 20/40、相對 D 的 +1.12 pp 卻未顯著。這不排除單題偏移，也不支持「兩端都列出」是必要機制。</p><p>查核提醒的 F4 M-Vig−M-CoT 在 Nemotron、Gemma 為 −11.92、−8.84 pp；但 M-Vig−D 只有 Nemotron 確認改善，因此不可將理由對照的改善記作贏過 Direct。</p><p>另看 F3，D 下預設相對明說的極性對齊差為四模型皆正（含輔助 Mistral）；F1 未分層主對照不顯著，最後值調節在 35 個非平手題只有一模型過探索置換；F2 方向量近零而部分離中性框總變差非零，沒有獨立操弄檢查，不能判為模型不受影響。</p><h3>三段揭盲後擴充</h3><p>第二階段重做 7,200 單元：凍結等效的 gpt-4.1-mini 在 F4 M−D +16.74 pp（錯誤框絕對誤差 0→18.61 pp）；另採 low／2,048 completion tokens、無溫度與 logprobs 的 o3-2025-04-16 +5.77 pp，gpt-6.2-sol 則 40/40 加權標準差 0、真值權重 1；前者對備援解析比嚴格解析有更高通過率。</p><p>第三階段 S1 新增 8,640 單元，加入 D-Vig 及不准權重的 MCU／MCU-Vig，以同一 M 輸出重算等權平均拆出讀法、再以等權比較真正換提示。Spark 的 F4 拉力由 M 等權 +5.88 到 MCU +4.14 pp，並未消失；Gemma 有解析缺失，不能把其完整案例視為同等證據（復原 16/18 臂過關，嚴格 14/18）。</p><p>第四階段 S2-Core 的 1,440 單元只覆 D-Vig、MCU、MCU-Vig；Spark 同端點及逐位元相同提示、開 thinking 且把上限 1,024→16,384，MCU 的 F4 拉力 +4.14→0.00 pp（40/40 五候選皆為真值），F3 卻仍 +8.96 pp [3.12,14.48]。未重測 thinking 的 M−D，也不能將組合差異單歸於 thinking 或確認服務商權重不變。</p></section>
+    <section class="guide-section" id="limitations"><h2>限制</h2><p>F4 未拆數字錨定與順從權威，F3 同改句法和用字，F2 無獨立操弄檢查；詞元熵尤其不能當外部校準。</p></section>
+    <section class="guide-section" id="implications"><h2>意義與後續問題</h2><p>最強結果是同一 M 介面可減少某些語用拉力，又使唯一可核算的答案偏到錯誤摘要。</p><ul><li>確定題優先保留直接計數對照，另報拉力、絕對誤差與解析失敗。</li><li>跨題族、模型與不同預算不宜合成單一效果。</li></ul></section>
+    <p class="paper-link">尚無公開論文連結</p>
+    <section class="guide-section" id="references"><h2>精選參考文獻</h2><ul class="labeled-references" role="list"><li>[1] Tversky, A., &amp; Kahneman, D. (1981). The Framing of Decisions and the Psychology of Choice. Science, 211(4481), 453–458.</li><li><a href="https://aclanthology.org/2026.acl-long.736/">[2] Cheng, M., Hawkins, R. D., &amp; Jurafsky, D. (2026). Accommodation and Epistemic Vigilance: A Pragmatic Account of Why LLMs Fail to Challenge Harmful Beliefs. ACL 2026, 16181–16203. (外部連結)</a></li><li><a href="https://arxiv.org/abs/2510.01171v4">[3] Zhang, J., et al. Verbalized Sampling: How to Mitigate Mode Collapse and Unlock LLM Diversity. arXiv:2510.01171, v4. (外部連結)</a></li></ul></section>
+  </main>
+</body>
+</html>

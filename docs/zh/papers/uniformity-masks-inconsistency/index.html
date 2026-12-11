@@ -1,0 +1,32 @@
+<!-- asj-generated-detail-v1 sha256=5481f85f1fae6db8639135506a68da15f12401f539bae1a41d942bb00a6bf4f1 -->
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>均勻掩蓋不一致：多輪淘汰中口述機率與詞元對數機率的分歧</title>
+  <link rel="stylesheet" href="../../../style.css">
+  <link rel="canonical" href="https://asj.stoneware.tech/zh/papers/uniformity-masks-inconsistency/">
+  <link rel="alternate" hreflang="en" href="https://asj.stoneware.tech/papers/uniformity-masks-inconsistency/">
+  <link rel="alternate" hreflang="zh-Hant" href="https://asj.stoneware.tech/zh/papers/uniformity-masks-inconsistency/">
+  <link rel="alternate" hreflang="x-default" href="https://asj.stoneware.tech/papers/uniformity-masks-inconsistency/">
+</head>
+<body>
+  <header>
+    <nav aria-label="導覽"><a href="../../../papers/uniformity-masks-inconsistency/" lang="en" hreflang="en">English</a> <a href="../../#uniformity-masks-inconsistency">回研究索引</a></nav>
+    <h1>均勻掩蓋不一致：多輪淘汰中口述機率與詞元對數機率的分歧</h1>
+  </header>
+  <main>
+    <p class="discipline">AI 評估與測量</p>
+    <nav class="guide-toc" aria-label="本頁導讀"><h2>本頁導讀</h2><ul><li><a href="#question">研究問題</a></li><li><a href="#context">背景與前人研究</a></li><li><a href="#method">方法</a></li><li><a href="#findings">主要發現</a></li><li><a href="#limitations">限制</a></li><li><a href="#implications">意義與後續問題</a></li><li><a href="#references">精選參考文獻</a></li></ul></nav>
+    <section class="guide-section" id="question"><h2>研究問題</h2><p>刪除一個選項若沒有提供其餘選項的新資訊，語言模型是否維持原有的機率比？口述機率、重複抽樣與首詞元對數機率，會給出相同答案嗎？ [4]</p></section>
+    <section class="guide-section" id="context"><h2>背景與前人研究</h2><p>外部全文： Tsujimura 等用沒有唯一正答的多輪選擇，把「能不能解題」從「刪除選項後是否保持比例」拆開。先用重複抽樣估選擇傾向，再比較排除前後的二元比例、三元一致性及留在無效選項上的質量。在他們的主結果表，Llama 3.1 405B 的無效選項機率為 0.00%，二類一致性卻是 0.8531；這是外部研究的抽樣結果，不是本文的首詞元稽核。本文追問：抽樣的有限次數和模型自己口述的均分，是否會拉動同一項測驗的結論？ [12]（§§3–5、表1）；[4]（§§1–2）。</p><p>口述信心與詞元機率並非必然分離。Tian 等顯示特定問答條件下口述信心可以較校準；Williamson 等在自建、從頭訓練的受控資料下，頻率題的口述與內部讀值各自對已知目標機率的 CCC 為 0.91 與 0.99，並非兩讀值間的 Pearson 相關。本文反過來在沒有唯一真值的日常實體選擇中，比較報出來的分布、重抽頻率與在固定解碼位置讀到的選擇傾向。它們不必量到同一個對象。 [7]（§§2–3）；[10]（§5、表2）；[4]（§§4、6）。</p></section>
+    <section class="guide-section" id="method"><h2>方法</h2><p>設計與尺度（§2）。 50 組日常實體三元組、10 類別；每組一個先驗脈絡，加九個後驗脈絡（3 種單否定、6 種順序配對的雙肯定）。若排除本身不另提供剩餘兩項的差別資訊，理想後驗把被排除項設為零、其餘依原比率重正規化。p_invalid 量淘汰失敗；C2 = 1−JSD 比較先驗與後驗各自在存活兩項上的正規化分布；斜率 β 把後驗偏離 0.5 對先驗偏離 0.5 作回歸，β=1 為保留、β=0 為均分重置。另有三項一致性與雙肯定順序不變性，不能和 C2 混稱。C1 是每脈絡批次抽 25 次的直接選項讀法，與口述中的 JSON、純文字、CoT、帶權多候選分開。16 個配置、81 次運行有 40,500 個規劃脈絡，40,091 個可解析；四個非推理 OpenAI 模型才各有後續首詞元對照。 [4]（§2、表5–7）。</p></section>
+    <section class="guide-section" id="findings"><h2>主要發現</h2><h3>均勻分配如何抬高一致性</h3><p>均勻上限（§3）。 若先報 1/3 各一、淘汰後報 50/50，C2 就等於 1，無法識別是否只是每輪都均分；先報 33/33/34 再均分，C2 也至少 0.99997。77 次口述運行，精確或四捨五入均分的逐運行均值為 52.78%；合併先驗逐筆算是 2,024/3,813（53.08%），兩分母不同。口述全樣本表面上贏重抽 23/24；要求口述先驗最大最小差 ≥0.10 且至少五組，14/24 不能估，剩下贏 8/10。剩下的收益是真正值得追查的局部現象，不是普遍領先；可估子集也非原全集。 [4]（§3、表1、圖1）。</p><h3>首詞元稽核</h3><p>首詞元稽核（§4）。 C0 讀取單次解碼的 top-20 logprobs；以實體名首詞元對位，Direct-48 留下 48 個不碰撞三元組，每模型 480/480 個脈絡通過事先設定的質量／殘餘門檻。這去掉 C1 有限抽樣的蒙地卡羅誤差，不是讀取完整的內部信念。四模型 β=0.3389–0.6706，皆只部分保留比例；下表對照兩個代表模型：GPT-4.1 幾乎清零無效選項，卻比 GPT-4o 保留更少的原比率。直接重抽與 C0 的逐項 r 為 0.859–0.969，和口述對照不是同一統計比較。 [4]（表2、圖2、附錄C）。</p><div class="table-scroll" role="region" tabindex="0" aria-labelledby="findings-table-5"><table><caption id="findings-table-5">首詞元稽核的兩個代表模型：清零與保持比例並非一回事 [4]</caption><thead><tr><th scope="col">模型</th><th scope="col">淘汰選項上的機率質量</th><th scope="col">比率保留斜率 β</th></tr></thead><tbody><tr><td>GPT-4.1</td><td>0.0011</td><td>0.3389</td></tr><tr><td>GPT-4o</td><td>0.3331</td><td>0.5454</td></tr></tbody></table></div><h3>口述對齊、字母控制與探索結果</h3><p>口述對齊與字母控制（§§4–5）。 32 個口述–首詞元比較的全脈絡 JSD 為 0.1108–0.2200 bits；在先驗非均分且至少 12 組的可檢驗格，Turn-0 Pearson r 介於 −0.222 與 +0.217。兩者的子集和統計量不同；GPT-4o 的各臂至多 4 組，不能獨立判定，其他格也沒做零相關等效檢驗。換 ABC 循環標籤後，4/4 有固定字母偏好；GPT-4.1 的 C2 若先按輪換算分再平均是 0.7775，若先平均分布再算分則成 0.9543。後者把偏向不同實體的字母先混平，不是測到更好的一致性。CoT 與候選內容重複為探索性：GPT-5-mini 的該 MCW-CoT 設定有 89.00% 回覆五列相同；跨 16 配置的極端比率 CoT 交互作用仍未確立。 [4]（表3–4、圖3–4、附錄D）。</p></section>
+    <section class="guide-section" id="limitations"><h2>限制</h2><p>五個開源權重配置×臂次未過缺值門檻，歷史日誌沒有可核的首次解析或截斷原因。四個非推理模型以外沒有同規格的直接首詞元橋接。§6 另引本研究系列的 NLI 候選共同漂移和客觀貝氏題診斷，只作跨任務邊界，不能合併為淘汰效應。 [4]（§6、Limitations、附錄A–D）。</p></section>
+    <section class="guide-section" id="implications"><h2>意義與後續問題</h2><p> 先問先驗是否足以讓模型「有比例可守」，再分開報「是否清零」與「是否守住比例」。若都只看一個接近滿分的一致性讀數，就看不見兩種不同的失效。 [4]（§6、Limitations、附錄A–D）。</p></section>
+    <p class="paper-link"><a href="https://arxiv.org/abs/2612.10724">閱讀公開預印本（外部連結）</a></p>
+    <section class="guide-section" id="references"><h2>精選參考文獻</h2><ul class="labeled-references" role="list"><li>[4] 本文（非第三方文獻） — Jhang, An-Sheng (2026). Uniformity Masks Inconsistency: Stated vs. Logprob-Revealed Dissociation in Multi-Turn Elimination. arXiv:2612.10724v1.</li><li><a href="https://aclanthology.org/2026.acl-long.1860/">[12] Tsujimura, Tomoki; Matīss Rikters; Masaki Asada; Shusaku Egami; Tatsuya Ishigaki; Ken Yano; and Hiroya Takamura (2026). Assessing the Belief Consistency of Large Language Models on the Logical Conversation Process. ACL 2026, Long Papers. DOI 10.18653/v1/2026.acl-long.1860. (外部連結)</a></li><li><a href="https://arxiv.org/abs/2305.14975v2">[7] Tian, Katherine; Eric Mitchell; Allan Zhou; Archit Sharma; Rafael Rafailov; Huaxiu Yao; Chelsea Finn; and Christopher D. Manning (2023). Just Ask for Calibration: Strategies for Eliciting Calibrated Confidence Scores from Language Models Fine-Tuned with Human Feedback. arXiv:2305.14975v2. (外部連結)</a></li><li><a href="https://arxiv.org/abs/2610.00827v1">[10] Williamson, Sinead; Jiaxuan Li; Nick Foti; Russ Webb; and Masha Fedzechkina (2026). Verbalized and Internal Probabilities Are Coupled in Large Language Models. arXiv:2610.00827v1. (外部連結)</a></li></ul></section>
+  </main>
+</body>
+</html>

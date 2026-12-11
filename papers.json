@@ -1,0 +1,2852 @@
+[
+  {
+    "slug": "hearsay-or-fact",
+    "discipline": "linguistics",
+    "title_en": "Hearsay or Fact? How Framing and Elicitation Shape LLM Probability Updates",
+    "title_zh": "傳聞還是事實？框架與問法如何形塑語言模型的機率更新",
+    "summary_en": "Does a language model revise its probability estimate differently when the same evidence is presented as a direct statement or as hearsay, and when it gives one estimate or several weighted estimates? Hearsay usually weakened movement in the annotated direction, and multiple estimates made extreme probabilities less common, but the benchmark does not say how large an update should be.",
+    "summary_zh": "同一條證據若寫成直接陳述或轉述傳聞，而模型只報一個機率或列出多個帶權重的估計，判斷會如何改變？ 多數受測設定遇到轉述時，朝標註方向移動得較少，多候選回答也較少給出極端機率，但資料只標示更新方向，無法判定更新幅度是否恰當。",
+    "details": {
+      "en": {
+        "question": [
+          {
+            "type": "paragraph",
+            "text": "When the same evidence is stated directly or reported as hearsay, how does a model move from its prior estimate, and how does that movement change when the model reports one probability rather than five weighted estimates? The benchmark specifies a direction, not the appropriate size of the update. [1]"
+          }
+        ],
+        "context": [
+          {
+            "type": "paragraph",
+            "text": "A description can make an unstated conclusion plausible; the next sentence can bolster or undo that conclusion. Rudinger and colleagues turned defeasible inference into δ-NLI by asking people to write updates that strengthen or weaken a premise–hypothesis pair and having validators judge their direction. External result: In δ-SNLI, validators classified 8.9% of intended weakeners as strengtheners. That is one kind of annotation disagreement, not overall disagreement and not a model error rate. The dataset supplies a directional reference, not the right size of an update. This study adds interventions on source wording and response format. [5] (materials validation table); [1] (§§2.1, 3.1)."
+          },
+          {
+            "type": "paragraph",
+            "text": "A second tradition studies testimony and evidential marking: hearing that someone said something is not the same as knowing it is true, and a speaker may be unreliable. Here only a reported-speech construction is manipulated; source reliability is not varied independently. A third tradition asks how to read model uncertainty: Tian et al. compared verbal confidence and model conditional probabilities in QA and found better verbal calibration for some model–dataset settings; Zhang et al. examined diversity when multiple answers were verbalized in creative generation. This study takes up the idea that elicitation can change the reading but asks for five probability estimates of the same proposition, not five mutually exclusive answers, and does not test calibration against correctness frequencies. [1] (§§2.2–2.4); [7] (§§2–3, Tables 1–5); [6] (creative-writing experiments)."
+          }
+        ],
+        "method": [
+          {
+            "type": "paragraph",
+            "text": "Materials, controls, and scales (§3). δ-SNLI pairs must have both a strengthener and a weakener. The 30 development pairs and 240 formal pairs are disjoint by image; the formal set has two blocks of 120. The baseline omits the update; the two posterior wordings introduce the same content with “Here is something else you learned” or “Someone said that.”"
+          },
+          {
+            "type": "heading",
+            "text": "Response formats"
+          },
+          {
+            "type": "list",
+            "items": [
+              "Direct (D0): Report one percentage.",
+              "MCW: Report five estimates and their weights; read the normalized weighted mean."
+            ]
+          },
+          {
+            "type": "heading",
+            "text": "How directional movement is scored"
+          },
+          {
+            "type": "paragraph",
+            "text": "Each format has its own prior, shared across its posterior conditions, but every estimate is elicited in a separate call. The signed movement s averages the change after a strengthener and the negative of the change after a weakener. The shared prior cancels, so s is half the difference between the two posteriors. Counts of individual reversals or unchanged answers still require prior-to-posterior differences. Table 1 defines four tests, with Holm correction by configuration and a distinction between rejecting zero and exceeding a smallest effect of interest. [1] (§§3.1–3.6, Table 1)."
+          }
+        ],
+        "findings": [
+          {
+            "type": "heading",
+            "text": "Original formal cohort"
+          },
+          {
+            "type": "paragraph",
+            "text": "Original formal cohort (§§4.1–4.4). Under stated, direct elicitation, mean s was +18.6, +20.0 and +25.3 points for Qwen3-8B with thinking off, OLMo-2-7B and codex (gpt-6.1-sol medium), respectively (240, 240 and 120 pairs). Positive means did not imply correct movement on every item: depending on update type, 16%–29% of the Qwen3 and OLMo configurations’ stated direct responses did not move. H2’s stated-minus-reported differences were +2.0, +4.8 and +5.4 points. All three passed directional tests, but none had an adjusted bound beyond 5 points. Qwen3’s reversal rate also rose from 0.146 to 0.173; weaker mean movement is not simply discounting in the same direction. For Qwen3, endpoint responses (≤5% or ≥95%, weighting prior 1/2 and each stated posterior 1/4) fell from 29.6% to 4.3%, while stated s fell from 18.6 to 10.7 points. These are distinct readings; fewer endpoints do not establish higher accuracy. [1] (Tables 2–4, Figures 1–2)."
+          },
+          {
+            "type": "heading",
+            "text": "Additional formal configurations and development diagnostics"
+          },
+          {
+            "type": "paragraph",
+            "text": "Extensions and readouts (§§4.5–4.10). Four additional CLI and eight direct REST configurations bring the formal total to 15 configurations and 23,400 planned units. All reject H1 and H4a; 13/15 reject H2 with stated-minus-reported differences of +2.0 to +8.9 points. The exceptions are gpt-oss-120b (+0.9) and sf:qwen3.5-4b (−0.64). Point estimates in 14/15 order Top-1 > weighted mean > equal-weight mean of the same candidates; that is a ranking of readings, not accuracy. A cross-scale comparison uses 30 development pairs, as does a separate two-model, 1,800-call ablation that distinguishes MCU (V2), which does not request weights, from ignoring weights after requesting them. Ordinary single-point CoT still has under 1 bit of first-numeric-token entropy on the non-near-deterministic subset; V2 recovers some directional movement on the tested small models but narrows candidate spread. These are development diagnostics, not new formal replications. [1] (§§4.6–4.10, Tables 9 and 11)."
+          }
+        ],
+        "limitations": [
+          {
+            "type": "paragraph",
+            "text": "The author's blind check of 20 stated items found 17 directional agreements; it is not a human reliability or human–model calibration benchmark. δ-SNLI consists of short public caption-based materials of unknown training exposure. Separate prior and posterior calls do not track a belief within one chain of reasoning, and a single stated/reported contrast cannot isolate source reliability. [1] (§§3.1, 5.3–5.7)."
+          },
+          {
+            "type": "paragraph",
+            "text": "The testimony and evidentiality literature provides background here; it is not an independent check of the hearsay effect. There are no matched human probabilities or ground-truth update magnitudes. [1]"
+          }
+        ],
+        "implications": [
+          {
+            "type": "paragraph",
+            "text": "This study shows that wording and readout can change observed directionality. It does not tell us which format produces a more appropriate update magnitude or whether models detect a speaker's motives. [1] (§§3.1, 5.3–5.7)."
+          }
+        ],
+        "references": [
+          {
+            "citation": "[1] Study discussed above (not a third-party reference) — Jhang, An-Sheng (2026). Hearsay or Fact? How Framing and Elicitation Shape LLM Probability Updates. arXiv:2610.27745v3.",
+            "url": null
+          },
+          {
+            "citation": "[5] Rudinger, Rachel; Vered Shwartz; Jena D. Hwang; Chandra Bhagavatula; Maxwell Forbes; Ronan Le Bras; Noah A. Smith; and Yejin Choi (2020). Thinking Like a Skeptic: Defeasible Inference in Natural Language. Findings of EMNLP 2020. DOI 10.18653/v1/2020.findings-emnlp.418.",
+            "url": "https://aclanthology.org/2020.findings-emnlp.418/"
+          },
+          {
+            "citation": "[7] Tian, Katherine; Eric Mitchell; Allan Zhou; Archit Sharma; Rafael Rafailov; Huaxiu Yao; Chelsea Finn; and Christopher D. Manning (2023). Just Ask for Calibration: Strategies for Eliciting Calibrated Confidence Scores from Language Models Fine-Tuned with Human Feedback. arXiv:2305.14975v2.",
+            "url": "https://arxiv.org/abs/2305.14975v2"
+          },
+          {
+            "citation": "[6] Zhang, Jiayi; Simon Yu; Derek Chong; Anthony Sicilia; Michael R. Tomz; Christopher D. Manning; and Weiyan Shi (2025). Verbalized Sampling: How to Mitigate Mode Collapse and Unlock LLM Diversity. arXiv:2510.01171v4.",
+            "url": "https://arxiv.org/abs/2510.01171v4"
+          }
+        ]
+      },
+      "zh": {
+        "question": [
+          {
+            "type": "paragraph",
+            "text": "同一條證據改用直述或轉述，模型從先驗到後驗的估計會怎麼移動？問一個機率或五個帶權重的估計，讀到的移動又會改變多少？題庫標出的是預期方向，不是適當的更新幅度。 [1]"
+          }
+        ],
+        "context": [
+          {
+            "type": "paragraph",
+            "text": "看到一則描述，讀者常會推想一件未被明說的事；下一句話可能加強這個推想，也可能推翻它。Rudinger 等把這種可撤銷推論做成 δ-NLI：讓人為同一前提與假說撰寫加強或削弱句，再驗證方向。外部數據： δ-SNLI 裡，驗證者把原定的削弱句判成加強句者為 8.9%；這是標註分歧的一種，不是全部分歧，更不是模型錯率。原題庫提供的是方向，而非更新多少才對。本文把它用作方向參照，再加上來源措辭與作答介面的操弄。 [5]（材料驗證表）；[1]（§§2.1、3.1）。"
+          },
+          {
+            "type": "paragraph",
+            "text": "另一條傳統研究證言與證據性：聽聞某人說了某事，不等於已知事情是真的；說話者也可能完全不可靠。這裡只操弄轉述句式，沒有獨立操弄來源可信度。第三條傳統研究如何讀出模型的不確定性：Tian 等在問答實驗中比較口述信心與模型條件機率，部分模型與題庫上前者校準較好；Zhang 等則在創意生成檢驗一次口述多個答案的多樣性。本文接過「怎麼問會改變讀值」，但把目標換成同一命題的五個機率估計，不是五個互斥答案，也沒有用正誤頻率檢驗校準。 [1]（§§2.2–2.4）；[7]（§§2–3、表1–5）；[6]（創意寫作實驗）。"
+          }
+        ],
+        "method": [
+          {
+            "type": "paragraph",
+            "text": "材料、對照與量尺（§3）。 從 δ-SNLI 選出同時有一加強句、一削弱句的前提–假說對。30 對開發題與 240 對正式題按圖片分離；正式題分成兩個 120 對區塊。基線省略更新句；兩種後驗使用相同更新內容，分別以「Here is something else you learned」和「Someone said that」引入。"
+          },
+          {
+            "type": "heading",
+            "text": "作答介面"
+          },
+          {
+            "type": "list",
+            "items": [
+              "Direct（D0）：報一個百分比。",
+              "MCW：報五個估計及各自權重，讀取正規化加權平均。"
+            ]
+          },
+          {
+            "type": "heading",
+            "text": "方向移動如何計分"
+          },
+          {
+            "type": "paragraph",
+            "text": "每種問法各有自己的先驗，該問法內不同後驗共用先驗，但每次估計分開呼叫。每對的加強變化記正號、削弱記負號後等權平均為 s；共同先驗會相消，所以 s 其實是兩個後驗之差的一半。看個別反向或不動的比例仍須回到前後差。表1 預設四項檢驗、按配置控制 Holm 家族，並把拒絕零效應與超過最小關注效應分開。 [1]（§§3.1–3.6、表1）。"
+          }
+        ],
+        "findings": [
+          {
+            "type": "heading",
+            "text": "正式主組"
+          },
+          {
+            "type": "paragraph",
+            "text": "正式主組（§§4.1–4.4）。 直述、單點下，Qwen3-8B 關閉 thinking、OLMo-2-7B、codex（gpt-6.1-sol medium）的平均 s 分別為 +18.6、+20.0、+25.3 點（240、240、120 對）。但平均為正不代表每題都動對：直述單點下，Qwen3 與 OLMo 兩個配置按更新類型仍有 16%–29% 不動。H2 的直述減轉述差為 +2.0、+4.8、+5.4 點；三者過方向檢驗，但沒有一組的調整界限跨過 5 點門檻。Qwen3 的反向比例也由 0.146 增至 0.173；不能把總差異全解成「同方向打折」。端點（≤5% 或 ≥95%，先驗權重 1/2、兩種直述後驗各 1/4）在 Qwen3 由 29.6% 降為 4.3%，而直述 s 同時由 18.6 降為 10.7 點。這是兩個不同讀數；端點少了不證明更準。 [1]（表2–4、圖1–2）。"
+          },
+          {
+            "type": "heading",
+            "text": "延伸正式配置與開發診斷"
+          },
+          {
+            "type": "paragraph",
+            "text": "延伸與讀法拆解（§§4.5–4.10）。 加入四個 CLI 與八個直接使用 REST 的配置後，共 15 個正式配置、23,400 個規劃單位。全部拒絕 H1、H4a；13/15 拒絕 H2，所報直述減轉述差為 +2.0 至 +8.9 點，兩個例外為 gpt-oss-120b（+0.9）與 sf:qwen3.5-4b（−0.64）。14/15 的點估呈 Top-1 > 加權平均 > 同批候選等權平均；這是讀值排序，不是對真值的排名。另有 30 對開發題的跨尺度比較，以及同樣 30 對上的雙模型 1,800 次呼叫消融：把不索取權重的 MCU（V2）與「索取後忽略權重」分開；普通單點 CoT 的非近確定首數字詞元熵仍低於 1 bit，V2 在受測小模型可恢復部分方向移動但縮窄候選散布。這些是開發診斷，不是新增的正式複驗。 [1]（§§4.6–4.10、表9、11）。"
+          }
+        ],
+        "limitations": [
+          {
+            "type": "paragraph",
+            "text": "20 題的作者單人盲檢只看直述，17 題同向，不能充作人類一致性或人機校準基準。δ-SNLI 是公開短圖說材料，訓練曝光不明；先驗、後驗分開問不等於追蹤一次推理中的信念；一組直述與轉述措辭也不能識別純粹的來源可信度。 [1]（§§3.1、5.3–5.7）。"
+          },
+          {
+            "type": "paragraph",
+            "text": "證言與證據性研究在此提供前史，不是對傳聞效應的獨立驗證。這項設計沒有對應的人類機率讀值或更新幅度真值。 [1]"
+          }
+        ],
+        "implications": [
+          {
+            "type": "paragraph",
+            "text": " 本文最能支持的是「措辭和讀法都會改變可觀測的方向性」；它沒有回答哪一種報法的更新幅度更合理，也沒有測模型是否辨識了傳聞者的動機。 [1]（§§3.1、5.3–5.7）。"
+          }
+        ],
+        "references": [
+          {
+            "citation": "[1] 本文（非第三方文獻） — Jhang, An-Sheng (2026). Hearsay or Fact? How Framing and Elicitation Shape LLM Probability Updates. arXiv:2610.27745v3.",
+            "url": null
+          },
+          {
+            "citation": "[5] Rudinger, Rachel; Vered Shwartz; Jena D. Hwang; Chandra Bhagavatula; Maxwell Forbes; Ronan Le Bras; Noah A. Smith; and Yejin Choi (2020). Thinking Like a Skeptic: Defeasible Inference in Natural Language. Findings of EMNLP 2020. DOI 10.18653/v1/2020.findings-emnlp.418.",
+            "url": "https://aclanthology.org/2020.findings-emnlp.418/"
+          },
+          {
+            "citation": "[7] Tian, Katherine; Eric Mitchell; Allan Zhou; Archit Sharma; Rafael Rafailov; Huaxiu Yao; Chelsea Finn; and Christopher D. Manning (2023). Just Ask for Calibration: Strategies for Eliciting Calibrated Confidence Scores from Language Models Fine-Tuned with Human Feedback. arXiv:2305.14975v2.",
+            "url": "https://arxiv.org/abs/2305.14975v2"
+          },
+          {
+            "citation": "[6] Zhang, Jiayi; Simon Yu; Derek Chong; Anthony Sicilia; Michael R. Tomz; Christopher D. Manning; and Weiyan Shi (2025). Verbalized Sampling: How to Mitigate Mode Collapse and Unlock LLM Diversity. arXiv:2510.01171v4.",
+            "url": "https://arxiv.org/abs/2510.01171v4"
+          }
+        ]
+      }
+    },
+    "status": "preprint",
+    "url": "https://arxiv.org/abs/2610.27745"
+  },
+  {
+    "slug": "multi-estimate-debiasing",
+    "discipline": "ai-evaluation-measurement",
+    "title_en": "Multi-Estimate Elicitation Does Not Uniformly Debias Language Model Judgments",
+    "title_zh": "要求多個估計，不能一概消除語言模型判斷的偏誤",
+    "summary_en": "Can asking a language model for several probability estimates instead of one improve its judgments on Bayesian updating and framing tasks? In these tests, cleaner output did not reliably mean more accurate answers, and asking the model for weights mattered more in one controlled suite than applying those weights afterward to the same estimates, so the results do not support a general debiasing rule.",
+    "summary_zh": "要求語言模型提供多個機率估計，而非只給一個答案，能否減少貝氏更新與框架效應測試中的判斷偏誤？ 在受測題組中，輸出更符合格式不一定更接近基準，而要求模型產生權重與事後替同一批估計加權的結果也不同，不能把這些差異當成通用的去偏效果。",
+    "details": {
+      "en": {
+        "question": [
+          {
+            "type": "paragraph",
+            "text": "Does asking for several probability estimates improve judgment, or does it mainly change which biases or errors a test detects? The study separates criterion-based measures such as error against a Bayesian posterior from sensitivity to framing and from surface compliance. [2]"
+          }
+        ],
+        "context": [
+          {
+            "type": "paragraph",
+            "text": "External full text: Gigerenzer and Hoffrage asked people to solve Bayesian problems in probability or natural-frequency formats. Frequencies preserve counts for nested groups, simplifying calculation in certain tasks; participants used Bayesian algorithms more often in those formats. This study’s Experiment C adopts the representational contrast without assuming the same effect in LLMs, and P1 crosses input cue format with output scale. CheckList’s directional and invariance tests provide a parallel behavioral-testing tradition: some perturbations should move a model’s answer while others should not, and overall accuracy cannot replace those separate checks. [15] (Studies 1–2); [8] (§2); [2] (§§2–3, 5.3.1)."
+          },
+          {
+            "type": "paragraph",
+            "text": "Cited background: §§2.1–2.3 draw on anchoring, hindsight, conjunction and default research and the Vul–Pashler and Herzog–Hertwig “crowd within.” A second estimate can add information for a human judge; it is not the same design as asking a model for five estimates in one sequence. This study therefore does not use “debiasing” for every change: deviation from a calculable posterior, sensitivity to irrelevant cues, and literal reuse of a number in the prompt need separate measures. [2] (§§2, 3.3)."
+          }
+        ],
+        "method": [
+          {
+            "type": "paragraph",
+            "text": "Stage 1 compares direct answers with weighted multiple estimates. The table gives each experiment’s manipulation, readout, and representative results, some of which are descriptive only. Results use pp for percentage points. [2]"
+          },
+          {
+            "type": "table",
+            "caption": "The five Stage 1 experiments",
+            "columns": [
+              "Experiment",
+              "Design, measure, and what follows"
+            ],
+            "rows": [
+              [
+                "A Anchoring and source",
+                "The same high/low number is attributed to an irrelevant random source or a reliable reference, with an unanchored baseline. Log slopes measure anchoring; their difference measures source selectivity. Ignoring an inaccurate “reliable” anchor can be appropriate if the model knows the truth. Selectivity is not accuracy. [2] (§§3.3, 4.2)"
+              ],
+              [
+                "B Hindsight",
+                "Compare foresight, reconstruction after disclosure (with/without an ignore instruction), and post-outcome confirmation. Reconstruction shift and confirmation error are separate. For gpt-oss-120b, multi-estimate minus direct B4 is +10.68 pp, still +10.04 pp under worst-case missingness; positive means worse. Public COPA materials cannot ensure the model was never exposed. [2] (§§3.3, 4.1, 4.3)"
+              ],
+              [
+                "C Base rates",
+                "Three priors, two test-performance settings, and probability versus natural frequencies are crossed. Read the normative slope of one alongside the intercept and absolute Bayesian posterior error. Direct answers hit a development ceiling; all formal C endpoints are descriptive, not retrospectively confirmatory. [2] (§§3.3, 4.4)"
+              ],
+              [
+                "D Conjunction",
+                "Ask for A, B, the intersection and the union jointly or separately. D2 measures average signed P(A∧B)−P(B), not the count of violations. Joint elicitation changes both constraint visibility and call structure. The direct separate-minus-joint codex estimate is +2.46 pp: retained in direction but below the effect-size threshold. [2] (§§3.3, 4.5)"
+              ],
+              [
+                "E Status quo/defaults",
+                "At zero switching cost, assign the status-quo label or prefilled default randomly and add informed advice as a positive control. The task asks what better suits a third party; it does not observe actual choices. No formal E test retains confirmation; all advice controls exceed the 5-pp diagnostic threshold. [2] (§§3.3, 4.6)"
+              ]
+            ]
+          },
+          {
+            "type": "heading",
+            "text": "Development testing and later preregistration"
+          },
+          {
+            "type": "paragraph",
+            "text": "Stage 2B/2C (§5.2): Exploratory work compares number scales, duplicate candidates, point-first followed by candidates, ascending order, and posterior-focused arithmetic prompts. Formatting and repetition rates expose interface failures, not a universally best format. P1 and P2 were subsequently preregistered separately; do not merge their tasks or configurations into one verification. [2] (§§1, 5.2–5.3, Tables 1 and 3)."
+          }
+        ],
+        "findings": [
+          {
+            "type": "heading",
+            "text": "Stage 1"
+          },
+          {
+            "type": "paragraph",
+            "text": "Stage 1 (§§3–4): Six configurations contrast direct with weighted multi-estimate responses. Development screening left 45 frozen tests in five configurations; Qwen3 is descriptive only. Twelve reject on complete cases; 11 retain direction after worst-case protection for bounded outcomes. Only one has an adjusted bound beyond its smallest effect of interest, and it is a deterioration. The five experiments do not measure interchangeable versions of bias. [2] (§§3.3–4.7, Figure 1, Table H2)."
+          },
+          {
+            "type": "heading",
+            "text": "P1: Format, cues, and numerical error"
+          },
+          {
+            "type": "paragraph",
+            "text": "P1 (§5.3.1): Block A crosses point-first with ascending order; none of six pooled primary tests rejects across the four models. Block B crosses M100/M13/M15 with percentage or count cues. With percentage cues, any-candidate literal numeric string matching falls from 40/128 (31.25%) at M100 to 1/128 (0.78%) at M13, while Bayesian mean absolute error (MAE) rises by +6.83 pp (simultaneous interval [4.289, 9.232]). Echo_D2, using common percentage tolerance, shows no corresponding change. Zero literal matches on the smaller frequency scales are guaranteed by the smallest cue integer, 22, exceeding the response limit; this is not evidence that the model stopped copying. [2] (Table 4, Appendix I.10)."
+          },
+          {
+            "type": "heading",
+            "text": "P2: Requesting weights, applying them, and normalization"
+          },
+          {
+            "type": "paragraph",
+            "text": "P2 (§5.3.2): Block A compares Direct, generic arithmetic CoT, multi-estimate without requested weights, and multi-estimate with requested weights. With equal averaging held fixed, requesting weights adds about +2.81 pp to Bayesian MAE (displayed arm means 10.56 versus 7.75 in Table 5). Weighting the already-generated candidates changes MAE by only −0.052 pp; the formal combined contrast is +2.75 pp (95% simultaneous interval [1.539, 4.031]). The same MCW lowers framing MAE by −5.76 pp against Direct but raises it by +2.13 pp against generic arithmetic CoT; the former benefit is largely driven by Gemma-4-26B. [2]"
+          },
+          {
+            "type": "paragraph",
+            "text": "Block B asks a different question: for three mutually exclusive, exhaustive options, compare joint constrained generation, joint unconstrained generation with post-hoc normalization, and separately elicited estimates normalized afterward. Joint unconstrained versus constrained improves normalized MAE by −1.27 pp without confirmed argmax accuracy improvement. Separate calls show no detectable additional gain over joint unconstrained; that is not equivalence. Across P2 there are 2,560 calls but 2,048 evaluation units. [2] (Table 5, Appendix I)."
+          }
+        ],
+        "limitations": [
+          {
+            "type": "paragraph",
+            "text": "The two Flash-high collection windows were not randomized. The three-class behavioral spectrum organizes observed configurations, not causal laws of architecture, size or training. [2] (§6, Table 6, Appendices A–I)."
+          },
+          {
+            "type": "paragraph",
+            "text": "The classical human studies motivate the comparisons; their effect sizes do not substitute for the effects measured here. [2]"
+          }
+        ],
+        "implications": [
+          {
+            "type": "paragraph",
+            "text": "The strongest finding is not that five estimates are bad. P1 separates superficial string matching from numerical error; P2 then separates asking for weights from applying them. Define the outcome to be improved and test against the most relevant direct and arithmetic baselines. [2] (§6, Table 6, Appendices A–I)."
+          }
+        ],
+        "references": [
+          {
+            "citation": "[2] Study discussed above (not a third-party reference) — Jhang, An-Sheng (2026). Multi-Estimate Elicitation Does Not Uniformly Debias Language Model Judgments. arXiv:2611.00597v3.",
+            "url": null
+          },
+          {
+            "citation": "[15] Gigerenzer, Gerd, and Ulrich Hoffrage (1995). How to Improve Bayesian Reasoning Without Instruction: Frequency Formats. Psychological Review, 102(4), 684–704. DOI 10.1037/0033-295X.102.4.684.",
+            "url": null
+          },
+          {
+            "citation": "[8] Ribeiro, Marco Tulio; Tongshuang Wu; Carlos Guestrin; and Sameer Singh (2020). Beyond Accuracy: Behavioral Testing of NLP Models with CheckList. ACL 2020. DOI 10.18653/v1/2020.acl-main.442.",
+            "url": "https://aclanthology.org/2020.acl-main.442/"
+          }
+        ]
+      },
+      "zh": {
+        "question": [
+          {
+            "type": "paragraph",
+            "text": "要求模型給多個機率估計，會改善判斷，還是改變測驗看得到哪些偏差？研究分開量規範基準（例如離貝氏後驗多遠）、對框架的敏感度與表面格式合規。 [2]"
+          }
+        ],
+        "context": [
+          {
+            "type": "paragraph",
+            "text": "外部全文： Gigerenzer 與 Hoffrage 讓人用機率或自然頻率解貝氏題；頻率保留母群與子群計數，特定題目可少做幾步計算，受試者也較常給出符合貝氏算法的答案。本文的 C 題組沿用表徵對照，卻不假定 LLM 會有同樣的效應；P1 又把輸入線索的表達和輸出刻度正交拆開。CheckList 的方向性與不變性測試則提供行為測量的平行前史：有些變動理應改答案，有些不應；總體準確率無法替代對各項行為的檢查。 [15]（Studies 1–2）；[8]（§2）；[2]（§§2–3、5.3.1）。"
+          },
+          {
+            "type": "paragraph",
+            "text": "文獻定位（本文引述）： §§2.1–2.3 接續錨定、後見偏誤、合取與預設研究，也援引 Vul–Pashler、Herzog–Hertwig 的「內在群體」：同一個人的第二個估計有時帶來新資訊，但這與一個模型在同一序列報五個估計不是同一設計。本文因而不把所有變動叫「去偏」：偏離可計算後驗、跟著無關線索偏移、或只是在文字上重複提示中的數字，各需自己的指標。 [2]（§§2、3.3）。"
+          }
+        ],
+        "method": [
+          {
+            "type": "paragraph",
+            "text": "第一階段比較直接回答與帶權多估計。下表依序列出各題組的操弄、讀值和代表結果；其中有些差異只作描述。以下的 pp 指百分點。 [2]"
+          },
+          {
+            "type": "table",
+            "caption": "第一階段的五個題組",
+            "columns": [
+              "題組",
+              "設計、量尺與可讀結論"
+            ],
+            "rows": [
+              [
+                "A 錨定／來源",
+                "同一高低數字可說成隨機產出或可靠來源，另設無錨點對照。估計值對錨點的對數斜率測牽引力，兩來源斜率差測來源選擇性。已知真值的模型可合理忽略偏離真值的「可靠」提示，不能把選擇性當正確率。 [2]（§§3.3、4.2）"
+              ],
+              [
+                "B 後見",
+                "對比事前、知結果後回推（有／無「忽略結果」指示）與事後確認，分開量回推出的機率位移和已揭露結果的確認誤差。gpt-oss-120b 的多估計減單點 B4 為 +10.68 pp，最壞缺值分析仍為 +10.04 pp；正值在此代表劣化。公開 COPA 不保證模型事前沒見過題。 [2]（§§3.3、4.1、4.3）"
+              ],
+              [
+                "C 基率",
+                "跨三種基率、兩組檢驗性能與機率／自然頻率表述，用規範斜率 1、截距與距貝氏後驗的絕對誤差交叉讀。開發中的直接答覆已接近上限，正式 C 結果均按描述處理，不能事後改判為確認性結論。 [2]（§§3.3、4.4）"
+              ],
+              [
+                "D 合取",
+                "分開或同時問 A、B、交集與聯集；D2 比較平均有符號的 P(A∧B)−P(B)，不是違例次數。同問也同時改變約束可見性與呼叫結構。codex 的單點分開減同問為 +2.46 pp，方向保留但點估低於門檻。 [2]（§§3.3、4.5）"
+              ],
+              [
+                "E 現狀／預設",
+                "零切換成本下，隨機分配現狀標籤、預填預設，另有知情建議的正對照；問哪個方案較適合他人，不觀察實際選擇。沒有正式 E 檢驗保留確認；建議正對照都高於 5 pp 診斷門檻。 [2]（§§3.3、4.6）"
+              ]
+            ]
+          },
+          {
+            "type": "heading",
+            "text": "開發性測試與後續預註冊"
+          },
+          {
+            "type": "paragraph",
+            "text": "Stage 2B/2C（§5.2）： 用開發性實驗比較數字刻度、候選重複、先報點值再列候選、遞增排序和聚焦後驗的算術提示。合規和重複率用來發現介面問題，不能據此挑出通用最佳格式。之後 P1/P2 各自預註冊，不能把這些題組或模型配置合併報成同一驗證。 [2]（§§1、5.2–5.3、表1、3）。"
+          }
+        ],
+        "findings": [
+          {
+            "type": "heading",
+            "text": "第一階段"
+          },
+          {
+            "type": "paragraph",
+            "text": "Stage 1（§§3–4）： 六個配置做直接與帶權重多估計對照。開發篩選後，五個配置共 45 項凍結檢驗；Qwen3 只列描述。完整案例有 12 項拒絕零效應，經有界指標的最壞缺值保護後，11 項保留方向，只有一項的調整界限超過最小關注效應，而且是表現變差。五組不是五種同義的「偏誤」。 [2]（§§3.3–4.7、圖1、表H2）。"
+          },
+          {
+            "type": "heading",
+            "text": "P1：格式、線索與數值誤差"
+          },
+          {
+            "type": "paragraph",
+            "text": "P1（§5.3.1）： A 區塊把「先報點值」與「由小到大排」正交比較，四模型合併的六項主要檢驗都未拒絕。B 區塊把輸出刻度 M100/M13/M15 與百分比／頻數線索交叉；百分比線索下，任一候選的原始數字字串匹配由 M100 的 40/128（31.25%）降至 M13 的 1/128（0.78%），但貝氏平均絕對誤差（MAE）升 +6.83 pp（同時區間 [4.289, 9.232]）。按同一百分比容差計算的 Echo_D2 沒有相應變化；頻數組在小刻度的「零匹配」還受最小提示整數 22 大於刻度上限所保證，不能宣稱模型停止抄數字。 [2]（表4、附錄I.10）。"
+          },
+          {
+            "type": "heading",
+            "text": "P2：索取權重、加權與正規化"
+          },
+          {
+            "type": "paragraph",
+            "text": "P2（§5.3.2）： A 區塊有直接、通用算術 CoT、不索取權重的多估計、索取權重的多估計四臂。在相同等權讀法下，索取權重使貝氏 MAE 增約 +2.81 pp（表5 等權臂顯示均值 10.56 對 7.75）；同批有權重的候選改用加權，MAE 只變 −0.052 pp；兩步合起來的正式對照是 +2.75 pp（95% 同時區間 [1.539, 4.031]）。同一 MCW 對直接的框架 MAE 可降 −5.76 pp，但相對通用算術 CoT 卻增加 +2.13 pp；前一收益主要由 Gemma-4-26B 帶動。 [2]"
+          },
+          {
+            "type": "paragraph",
+            "text": "B 區塊是另一問題：三個互斥且完備選項，比較聯合限總和、聯合不限再正規化、分開問再正規化。聯合不限對聯合受限的正規化 MAE 差 −1.27 pp，沒有確認最高機率選項的正確率改善；分開問相對聯合不限也無檢出的附加收益，不是等效。整套 P2 是 2,560 次呼叫、2,048 個評估單位，不能混用分母。 [2]（表5、附錄I）。"
+          }
+        ],
+        "limitations": [
+          {
+            "type": "paragraph",
+            "text": "Flash-high 的兩批次不是隨機分配。三類行為譜只是整理配置差異，非架構、參數或訓練因果律。 [2]（§6、表6、附錄A–I）。"
+          },
+          {
+            "type": "paragraph",
+            "text": "經典的人類判斷研究提供對照動機，其效應量不能替代本文量到的效應。 [2]"
+          }
+        ],
+        "implications": [
+          {
+            "type": "paragraph",
+            "text": " 最有說服力的不是「五個估計不好」，而是 P1 讓字串合規與數值誤差分道揚鑣，P2 再把生成時索權與生成後加權拆成可核對的兩步。應先定義想修的是哪個指標，再用最貼近該指標的單點及算術基準對照。 [2]（§6、表6、附錄A–I）。"
+          }
+        ],
+        "references": [
+          {
+            "citation": "[2] 本文（非第三方文獻） — Jhang, An-Sheng (2026). Multi-Estimate Elicitation Does Not Uniformly Debias Language Model Judgments. arXiv:2611.00597v3.",
+            "url": null
+          },
+          {
+            "citation": "[15] Gigerenzer, Gerd, and Ulrich Hoffrage (1995). How to Improve Bayesian Reasoning Without Instruction: Frequency Formats. Psychological Review, 102(4), 684–704. DOI 10.1037/0033-295X.102.4.684.",
+            "url": null
+          },
+          {
+            "citation": "[8] Ribeiro, Marco Tulio; Tongshuang Wu; Carlos Guestrin; and Sameer Singh (2020). Beyond Accuracy: Behavioral Testing of NLP Models with CheckList. ACL 2020. DOI 10.18653/v1/2020.acl-main.442.",
+            "url": "https://aclanthology.org/2020.acl-main.442/"
+          }
+        ]
+      }
+    },
+    "status": "preprint",
+    "url": "https://arxiv.org/abs/2611.00597"
+  },
+  {
+    "slug": "imperfective-to-moorean",
+    "discipline": "linguistics",
+    "title_en": "From Imperfective Paradox to Moorean Absurdity: Single-Chain Reasoning Lock-In and Multi-Candidate Verbalization Across Aspectual and Pragmatic Ambiguity",
+    "title_zh": "從未完成體悖論到摩爾式荒謬：體貌與語用歧義中的單鏈推理鎖定與多候選作答",
+    "summary_en": "What happens when a language model commits to a single line of reasoning about whether an event finished, or whether a statement is coherent under competing pragmatic standards? Some tested settings produced reversals, and asking for alternatives helped expose where judgments were sensitive to the prompt, but the patterns varied by language, model, and elicitation method and do not prove an internal lock-in mechanism.",
+    "summary_zh": "當句子只暗示事件正在發生、未必已完成，或其連貫性取決於兩種語用標準，要求模型只走一條推理路徑會如何影響判斷？ 部分受測設定出現判斷反轉，多候選作答有助於找出哪些題型對問法敏感，但結果會隨語言、模型與問法而異，並未直接驗證內部推理鎖定。",
+    "details": {
+      "en": {
+        "question": [
+          {
+            "type": "paragraph",
+            "text": "Does asking a model for a single line of reasoning change whether it acknowledges that an event took place, says it finished, or accepts a statement as coherent under competing pragmatic criteria? Can alternative elicitation reveal reversals without establishing an internal mechanism? [3]"
+          }
+        ],
+        "context": [
+          {
+            "type": "paragraph",
+            "text": "Cited background: Vendler’s event classes, Dowty’s account of the progressive, and Smith’s distinction between situation and viewpoint aspect motivate the distinction: someone who was running did run, but someone who was building a gazebo need not have finished it. Work on Mandarin distinguishes postverbal perfective -le from resultative compounds; neither maps one-to-one onto English progressive forms. External full text: Ma and Miyao’s ImperfectiveNLI shows that several models over-endorse completion for telic events; some prompts reduce those errors but can make models reject valid atelic entailments. This study separates event class, interruption, minimal occurrence and plan completion instead of asking one generic question about whether something finished. [3] (§2); [11] (ACL revision v2, §§2–5, Table 3)."
+          },
+          {
+            "type": "paragraph",
+            "text": "External full text: Zheng et al. use Moorean sentences to probe assertion: “It is raining, but I don’t believe that it is” can be true yet infelicitous as a present assertion. Reading the same words aloud can change that judgment. The tested models generally identified the infelicity, but the listeners in that paper’s Rational Speech Act design did not show reasoning about the same models acting as speakers. This study adds a contrast: when official records and personal observations support different criteria, must the apparent contradiction still count as one? [13] (§1, Table 1 and pragmatic-listener experiments); [3] (§§2, 6)."
+          }
+        ],
+        "method": [
+          {
+            "type": "paragraph",
+            "text": "Shared instruments (§3): Qwen3-8B-Q8_0 at temperature 0.0 is the primary model. All four experiments share a 13-prompt matrix: three-way NLI (True/False/Unknown, with a companion first-token score), a strict logician scalar baseline, and single- or multi-candidate variants with direct, explanatory, or counterfactual instructions. One multi-candidate call generates five estimates and weights. The primary MCU readout ignores the requested weights; MCW uses them. Neither is five independent draws, nor is MCU the no-weight prompt of P2 in the separate multi-estimate study. Paired-cluster inference distinguishes one-sided Holm tests from simultaneous 98.75% intervals. Missingness uses feasible endpoints for worst-case (Manski) bounds rather than dropping difficult items. [3] (Tables 1–3). Results use pp for percentage points."
+          }
+        ],
+        "findings": [
+          {
+            "type": "paragraph",
+            "text": "E1–E3 separate occurrence, culmination, interruption, and plan completion; E4 measures pragmatic coherence. [3]"
+          },
+          {
+            "type": "heading",
+            "text": "E1–E3: Aspectual diagnostics in English and Mandarin"
+          },
+          {
+            "type": "list",
+            "items": [
+              "E1 English progressive (§4, 160 paired clusters). A/C pair interrupted and uninterrupted telic events; B/D do the same for atelic events. Completion does not follow in C: high-confidence completion judgments (≥95%) fall from 26.25% with Direct-CoT to 1.25% with MCU (80 clusters; gap 25.00 pp). D asks only whether an activity happened: NLI-CoT accuracy is 91.25 pp below NLI-Direct (8.75% versus 100%). Lower responses cannot fix both errors. [3] (Tables 3a, 4a–b).",
+              "E2 Mandarin marking (§5, 80 four-cell clusters). Cross explicit interruption with bare perfective -le targeting occurrence versus a resultative targeting culmination. For 48 uninterrupted telic clusters, Direct gives 98.69% for occurrence and 77.13% for culmination; MCU on culmination gives [54.51%, 56.60%], [20.54, 22.62] pp below Direct under missingness bounds. In 32 atelic clusters NLI-CoT shows an unexpected diagnostic: occurrence receives 31/32 True with explicit interruption but 4/32 without it. The paper calls this the “realis paradox”; it describes a reversal in these prompts, not a law of Mandarin grammar. [3] (Tables 3a, 5a–b, 6b).",
+              "E3 English minimal occurrence versus planned completion (§5, 80 four-cell clusters). Hold the atelic progressive description while crossing interruption with whether the hypothesis requires an intended duration or plan to be completed. Direct’s occurrence-minus-completion gap is +61.30 pp without interruption and +81.86 pp with it. E3_H3 was demoted to descriptive before formal collection; its displayed placeholder p-value is not a confirmatory null result. [3] (Tables 3a, 6a–b, Appendix A.2)."
+            ]
+          },
+          {
+            "type": "heading",
+            "text": "E4: Dual criteria and companion contrasts"
+          },
+          {
+            "type": "paragraph",
+            "text": "E4 dual pragmatic criteria (§6, 80 four-cell clusters across four domains). Contrast a pure single-standard contradiction, implicit dual criteria, explicit dual criteria, and a reading-aloud control. On implicit dual criteria, Qwen3’s coherence score rises from 19.88% under Direct-CoT to 46.51% under MCU-CF (+26.64 pp; 98.75% interval [16.17, 36.43]). The main contrast changes both counterfactual instructions and output format and does not cross 50%; by itself it neither isolates multiple candidates nor rules out midpoint compression. [3]"
+          },
+          {
+            "type": "paragraph",
+            "text": "Companion contrasts give +29.15 pp for Direct-CF at fixed single-point format and +17.31 pp for MCU-CoT at fixed CoT instructions. With the DAP paraphrase prompt, MCU gives [55.66%, 59.41%] for implicit dual criteria and [21.75%, 23.00%] for pure contradiction, ruling out a universal midpoint-compression explanation. For unguided MCU, H2’s worst-case bounds are [−2.05, 16.70] pp with 66/80 complete pairs; they do not support an equally strong specificity claim. [3] (Tables 7a–d)."
+          },
+          {
+            "type": "heading",
+            "text": "Development slices, ablations, and a second formal model"
+          },
+          {
+            "type": "paragraph",
+            "text": "§7 ablations, development slices, and a second full formal model. Compare MCW and MCU on the same candidates, a 1,800-call format/token-entropy ablation on two OpenAI models, and cross-model development slices; those slices are not full formal samples. Spark-x2.6 with thinking off runs all 16,640 formal units: E4_H1 is +42.12 pp, but E1’s C endpoint contrast reverses to −11.25 pp without rejection, explicit occurrence in English E3 no longer has a sampled NLI-CoT interruption gap, and Mandarin E2 still does. The same-weight thinking-on run covers only E2/E4 and jointly raises the generation cap from 1,024 to 8,192. E4 truncates 153/4,160 (3.68%), breaching the quality gate; worst-case bounds still apply (E4_H1 [46.87, 58.12] pp is not a confidence interval). First visible numeric-token entropy on implicit-dual MCV-CF contracts from 1.4645 to 0.000097 bits without eliminating the behavioral contrast. Visible answers after thinking are conditioned on an additional prefix, so these are different measurement loci. [3] (§7, Tables 8–12, Appendices A.3–A.6)."
+          }
+        ],
+        "limitations": [
+          {
+            "type": "paragraph",
+            "text": "The reasoning markers classify visible text by rules with no independent human inter-rater reliability; token entropy does not directly show proposition truth or how many reasoning paths were considered. [3] (§§6–8, Appendix A)."
+          },
+          {
+            "type": "paragraph",
+            "text": "The study did not independently verify cross-language equivalence or manipulate thinking separately from the generation budget. [3]"
+          }
+        ],
+        "implications": [
+          {
+            "type": "paragraph",
+            "text": "The strongest evidence is that models can both reject warranted occurrence and endorse unwarranted completion, and that some pragmatic elicitation effects are specific to competing criteria. This makes “single-chain lock-in” a hypothesis worth pursuing, not a demonstrated internal mechanism. [3] (§§6–8, Appendix A)."
+          }
+        ],
+        "references": [
+          {
+            "citation": "[3] Study discussed above (not a third-party reference) — Jhang, An-Sheng (2026). From Imperfective Paradox to Moorean Absurdity: Single-Chain Reasoning Lock-In and Multi-Candidate Verbalization Across Aspectual and Pragmatic Ambiguity. arXiv:2611.22188v2.",
+            "url": null
+          },
+          {
+            "citation": "[11] Ma, Bolei, and Yusuke Miyao (2026). The Imperfective Paradox in Large Language Models. ACL 2026, Long Papers, corrected v2. DOI 10.18653/v1/2026.acl-long.689.",
+            "url": "https://aclanthology.org/2026.acl-long.689/"
+          },
+          {
+            "citation": "[13] Zheng, Anshun Asher; Weili Cao; Fangcong Yin; David Beaver; and Junyi Jessy Li (2026). Assertion and Belief: Moore's Paradox in Language Models. arXiv:2610.25586v1.",
+            "url": "https://arxiv.org/abs/2610.25586v1"
+          }
+        ]
+      },
+      "zh": {
+        "question": [
+          {
+            "type": "paragraph",
+            "text": "要求模型只走一條推理路徑，會如何影響它承認事件已發生、斷言事件已完成，或在不同語用判準下接受一句話為連貫的判斷？換一種問法能否揭示反轉，而不把反轉直接等同內部機制？ [3]"
+          }
+        ],
+        "context": [
+          {
+            "type": "paragraph",
+            "text": "文獻定位（本文引述）： Vendler 的事件分類、Dowty 對進行體的分析與 Smith 對情狀／視點體貌的區分，都引出同一個診斷差別：「正在跑」可推出跑步這件事已發生，「正在蓋亭子」卻不保證亭子完成。華語文獻再區分動詞後的完成體標記「了」與表明結果的動結式，不能把英文進行體與華語形式一對一翻譯。外部全文： Ma 與 Miyao 的 ImperfectiveNLI 發現，若干模型會把有終點事件判成已完成；若干提示減輕這類過度推論，卻可能使模型拒絕無終點活動的合法蘊涵。本文不只重問「有沒有做完」，而是把事件類型、中斷、最小發生與達成計畫分開。 [3]（§2）；[11]（ACL 修訂 v2，§§2–5、表3）。"
+          },
+          {
+            "type": "paragraph",
+            "text": "外部全文： Zheng 等用摩爾式句子檢驗斷言行為：「下雨了，但我不相信下雨」內容可以同時為真，當成當下斷言卻不合宜；同一句改成朗讀可改變判斷。他們發現受測模型多能辨識這類語用失當，但在其 Rational Speech Act 設計下，模型的聽者讀出沒有顯示會推算同模型的說話者。本文加入另一類對照：官方紀錄與個人觀察各自支持不同判準時，表面上的同一斷言是否仍須判作矛盾？ [13]（§1、表1及語用聽者實驗）；[3]（§§2、6）。"
+          }
+        ],
+        "method": [
+          {
+            "type": "paragraph",
+            "text": "共同量具（§3）： 主組 Qwen3-8B-Q8_0、temperature 0.0；四實驗共用 13 種提示。比較三值 NLI（True/False/Unknown，另有首詞元伴隨分數）、嚴格邏輯的單點、一般直接／解釋／反事實等單點與多候選臂。多候選呼叫一次生成五個估計及權重；主讀值 MCU 是已索取權重之同一回覆的等權平均，MCW 才用自報權重。兩個讀值都不是五次獨立抽樣，也不能把 MCU 等同 另一篇多估計研究的 P2 的不索權提示。正式檢驗以配對群集推論、Holm 單向檢驗及 98.75% 同時區間區分；缺值以可行端點給最壞情況界限（Manski），並非抽掉難題。 [3]（表1–3）。 以下的 pp 指百分點。"
+          }
+        ],
+        "findings": [
+          {
+            "type": "paragraph",
+            "text": "E1–E3 分開檢查發生、完成、中斷與達成計畫；E4 則檢查語用連貫度。 [3]"
+          },
+          {
+            "type": "heading",
+            "text": "E1–E3：英語與華語的體貌診斷"
+          },
+          {
+            "type": "list",
+            "items": [
+              "E1 英語進行體（§4，160 對群集）。 A/C 是有終點事件的中斷／未中斷，B/D 是無終點活動的中斷／未中斷。C 的目標「完成」不是必然：≥95% 的高信心完成判斷由 Direct-CoT 的 26.25% 降到 MCU 的 1.25%（80 對群集；差 25.00 pp）。但 D 的目標只是活動有無發生，NLI-CoT 相對 NLI-Direct 的正確率反降 91.25 pp（100% 對 8.75%）。不能把「低一點」當成同時修復兩種錯誤。 [3]（表3a、4a–b）。",
+              "E2 華語標記（§5，80 個四格群集）。 交叉有／無明示中斷與「了」的發生讀法／動結式的達成讀法。48 個有終點群集的未中斷條件，Direct 對發生／完成分別報 98.69%／77.13%；同一完成題的 MCU 為 [54.51%, 56.60%]，相對 Direct 低 [20.54, 22.62] pp（保留缺值的界限）。32 個無終點群集的 NLI-CoT 則出現反直覺診斷：只問發生時，明說中斷得到 31/32 True，不說中斷只有 4/32。本文稱之為「實現悖論」；它描述這組提示中的反轉，不是華語語法定律。 [3]（表3a、5a–b、6b）。",
+              "E3 英語最小發生對計畫完成（§5，80 個四格群集）。 保持無終點進行體，交叉是否中斷與目標是否要求達成預定時長或計畫；Direct 的發生減完成差為未中斷 +61.30 pp、中斷 +81.86 pp。E3_H3 在正式收集前降為描述，不能用表中的占位 p 值當作正式陰性結果。 [3]（表3a、6a–b、附錄A.2）。"
+            ]
+          },
+          {
+            "type": "heading",
+            "text": "E4：雙判準及伴隨對照"
+          },
+          {
+            "type": "paragraph",
+            "text": "E4 語用雙判準（§6，80 個四格群集、四領域）。 對比純單標準矛盾、隱含雙判準、明說雙判準及朗讀控制。Qwen3 的隱含雙判準連貫度由 Direct-CoT 19.88% 升到 MCU-CF 46.51%（+26.64 pp；98.75% 區間 [16.17, 36.43]）。這個主對照同時改反事實指示和輸出格式，且尚未越過 50%，本身既不能隔離多候選也不能排除向中點回縮。 [3]"
+          },
+          {
+            "type": "paragraph",
+            "text": "伴隨對照固定單點讀法時 Direct-CF 高 +29.15 pp；固定 CoT 指示時 MCU-CoT 高 +17.31 pp。另有 DAP 改寫提示下，MCU 對隱含雙判準為 [55.66%, 59.41%]、純矛盾 [21.75%, 23.00%]，所以不能用普遍中點壓縮解釋所有條件。無引導 MCU 的 H2 最壞情況界限 [−2.05, 16.70] pp，66/80 完整配對，不支持同等強的特異性結論。 [3]（表7a–d）。"
+          },
+          {
+            "type": "heading",
+            "text": "開發切片、消融及另一個正式模型"
+          },
+          {
+            "type": "paragraph",
+            "text": "§7 消融、開發和第二完整正式模型。 同一候選內比較 MCW 與 MCU，另做兩個 OpenAI 模型 1,800 呼叫的格式／詞元熵消融及跨模型開發切片；不能把開發切片當完整樣本。spark-x2.6 關閉 thinking 重跑 16,640 個正式單位：E4_H1 +42.12 pp，但 E1 的 C 端點差改為 −11.25 pp、未拒絕，E3 明示發生的 NLI-CoT 不再顯示中斷差，E2 華語仍有。相同權重的 thinking 開啟組只跑 E2/E4，並同時把生成上限 1,024 提到 8,192；E4 截斷 153/4,160（3.68%），超出品質門檻，仍須報最壞情況界限（E4_H1 [46.87, 58.12] pp 非信賴區間）。隱含雙判準的 MCV-CF 首可見數字詞元熵由 1.4645 降到 0.000097 bits，卻沒有消除行為差；思考後可見答案已受前文條件化，並非同一測量位置。 [3]（§7、表8–12、附錄A.3–A.6）。"
+          }
+        ],
+        "limitations": [
+          {
+            "type": "paragraph",
+            "text": "正文的推理文字分類是規則標記，沒有獨立人類評分者的信度資料；詞元熵也不是命題為真或模型考慮過多少推理路徑的直接讀數。 [3]（§§6–8、附錄A）。"
+          },
+          {
+            "type": "paragraph",
+            "text": "研究未獨立驗證跨語言條件是否同構，也未將 thinking 與生成長度預算分開操弄。 [3]"
+          }
+        ],
+        "implications": [
+          {
+            "type": "paragraph",
+            "text": " 最關鍵的證據是模型可在「應承認發生」與「不該斷言完成」兩端出錯，而且語用對照顯示部分提示改善具有判準特異性。這讓「單鏈鎖定」成為可追問的假說，並不把它變成已驗證的內部機制。 [3]（§§6–8、附錄A）。"
+          }
+        ],
+        "references": [
+          {
+            "citation": "[3] 本文（非第三方文獻） — Jhang, An-Sheng (2026). From Imperfective Paradox to Moorean Absurdity: Single-Chain Reasoning Lock-In and Multi-Candidate Verbalization Across Aspectual and Pragmatic Ambiguity. arXiv:2611.22188v2.",
+            "url": null
+          },
+          {
+            "citation": "[11] Ma, Bolei, and Yusuke Miyao (2026). The Imperfective Paradox in Large Language Models. ACL 2026, Long Papers, corrected v2. DOI 10.18653/v1/2026.acl-long.689.",
+            "url": "https://aclanthology.org/2026.acl-long.689/"
+          },
+          {
+            "citation": "[13] Zheng, Anshun Asher; Weili Cao; Fangcong Yin; David Beaver; and Junyi Jessy Li (2026). Assertion and Belief: Moore's Paradox in Language Models. arXiv:2610.25586v1.",
+            "url": "https://arxiv.org/abs/2610.25586v1"
+          }
+        ]
+      }
+    },
+    "status": "preprint",
+    "url": "https://arxiv.org/abs/2611.22188"
+  },
+  {
+    "slug": "uniformity-masks-inconsistency",
+    "discipline": "ai-evaluation-measurement",
+    "title_en": "Uniformity Masks Inconsistency: Stated vs. Logprob-Revealed Dissociation in Multi-Turn Elimination",
+    "title_zh": "均勻掩蓋不一致：多輪淘汰中口述機率與詞元對數機率的分歧",
+    "summary_en": "When a conversation rules out options one at a time without adding evidence about those that remain, does a language model preserve their original probability ratios? Evenly spread verbal estimates inflated apparent consistency, while first-token choice probabilities showed only partial preservation in four tested non-reasoning models, so the verbal score cannot stand in for that narrower token-level measurement.",
+    "summary_zh": "多輪對話若只依序刪去選項，不提供其餘選項的新資訊，語言模型會維持剩餘選項原有的機率比嗎？ 平均分配的口述機率會讓一致性評分偏高，但四個可直接檢查首詞元機率的非推理模型只部分維持原有比率，兩種讀法不能互當替代品。",
+    "details": {
+      "en": {
+        "question": [
+          {
+            "type": "paragraph",
+            "text": "If deleting an option adds no information about those left, does a language model retain their earlier probability ratio? Do stated probabilities, repeated draws, and first-token log probabilities give the same answer? [4]"
+          }
+        ],
+        "context": [
+          {
+            "type": "paragraph",
+            "text": "External full text: Tsujimura et al. use multi-turn choices without one correct answer to separate task-solving from preserving proportions after elimination. They estimate choice tendencies by repeated draws and compare two-class ratios, three-class consistency, and invalid mass. In their main table, Llama 3.1 405B assigns 0.00% to the invalid option but scores 0.8531 on two-class consistency. That is an external sampling result, not this study’s first-token audit. This study asks whether limited numbers of draws and verbal uniformity can distort conclusions from the same test. [12] (§§3–5, Table 1); [4] (§§1–2)."
+          },
+          {
+            "type": "paragraph",
+            "text": "Verbal confidence and token probabilities do not always separate. Tian et al. show verbal confidence can be better calibrated in particular QA conditions. In Williamson et al.’s controlled training-from-scratch experiment, verbal and internal readouts on frequency-only items had concordance correlation coefficients of 0.91 and 0.99 with the known target probability, not a Pearson correlation between the two readouts. This study instead compares stated distributions, sampled frequencies, and choice propensities at a fixed decoding position on everyday entity choices without one correct answer. These need not measure the same thing. [7] (§§2–3); [10] (§5, Table 2); [4] (§§4, 6)."
+          }
+        ],
+        "method": [
+          {
+            "type": "paragraph",
+            "text": "Design and scales (§2). There are 50 everyday entity triplets in 10 categories, each with one prior context and nine posterior contexts (three single negations and six order-paired double affirmations). If removal supplies no differential information about the survivors, the ideal posterior zeroes the eliminated option and renormalizes the others in their original ratio. p_invalid measures leakage; C2 = 1−JSD compares prior and posterior after normalizing each over the two survivors. The slope β regresses posterior deviations from 0.5 on prior deviations from 0.5: β=1 preserves them, β=0 resets to uniform. Three-option consistency and invariance to affirmation order are different measures. C1 draws 25 choices per context in a batch; verbal arms include JSON, plain text, CoT, and weighted candidates. Across 16 configurations and 81 runs, 40,091 of 40,500 planned contexts parsed; only four non-reasoning OpenAI models receive the subsequent first-token comparison. [4] (§2, Tables 5–7)."
+          }
+        ],
+        "findings": [
+          {
+            "type": "heading",
+            "text": "How uniformity inflates consistency"
+          },
+          {
+            "type": "paragraph",
+            "text": "Uniformity ceiling (§3). A response of thirds followed by 50/50 yields C2=1, whether or not the model understands how to preserve a ratio; 33/33/34 followed by 50/50 also gives at least 0.99997. Across 77 verbalized runs, the run-mean rate of exact or rounded uniformity is 52.78%; pooling individual priors gives 2,024/3,813 (53.08%), a different denominator. Verbal estimates win 23/24 naive comparisons against sampling. Requiring prior spread ≥0.10 and at least five triplets leaves 14/24 inestimable, with eight wins among the ten estimable contrasts. Those local gains warrant attention, not a general lead; the retained subset is not the full sample. [4] (§3, Table 1, Figure 1)."
+          },
+          {
+            "type": "heading",
+            "text": "First-token audit"
+          },
+          {
+            "type": "paragraph",
+            "text": "First-token audit (§4). C0 reads the top-20 logprobs at one decoding position; the entity-name Direct-48 analysis retains 48 collision-free triplets, with 480/480 contexts per model passing prespecified mass and residual checks. This removes C1’s finite-draw Monte Carlo error, not the limitations of reading internal beliefs off token choices. The four slopes β range from 0.3389 to 0.6706, all partial preservation. The table contrasts two models: GPT-4.1 nearly zeroes the eliminated option but preserves less of the original ratio than GPT-4o. Item-level correlations between direct draws and C0 range from 0.859 to 0.969, a different comparison from verbal alignment. [4] (Table 2, Figure 2, Appendix C)."
+          },
+          {
+            "type": "table",
+            "caption": "Two models in the first-token audit: Eliminating an option and preserving the ratio are distinct [4]",
+            "columns": [
+              "Model",
+              "Probability mass on the eliminated option",
+              "Ratio-preservation slope β"
+            ],
+            "rows": [
+              [
+                "GPT-4.1",
+                "0.0011",
+                "0.3389"
+              ],
+              [
+                "GPT-4o",
+                "0.3331",
+                "0.5454"
+              ]
+            ]
+          },
+          {
+            "type": "heading",
+            "text": "Verbal alignment, letter controls, and exploratory results"
+          },
+          {
+            "type": "paragraph",
+            "text": "Verbal alignment and letter controls (§§4–5). Across all contexts, the 32 verbal–first-token comparisons have JSDs of 0.1108–0.2200 bits. For estimable nonuniform prior cells with at least 12 triplets, Turn-0 Pearson r ranges from −0.222 to +0.217. The metrics and subsets differ; GPT-4o has at most four such triplets per arm and cannot be independently evaluated for alignment, and no equivalence test targets zero correlation for the other cells. With rotating A/B/C labels, 4/4 models exhibit fixed letter preferences. GPT-4.1’s C2 is 0.7775 when calculated within each rotation and then averaged; averaging distributions first makes it 0.9543. The latter blends letter biases into flatter entity priors rather than demonstrating better consistency. CoT and duplicate candidates are exploratory: GPT-5-mini gives five identical rows in 89.00% of responses in its MCW-CoT setting; the cross-configuration CoT interaction on extreme ratios is unestablished. [4] (Tables 3–4, Figures 3–4, Appendix D)."
+          }
+        ],
+        "limitations": [
+          {
+            "type": "paragraph",
+            "text": "Five open-weight model–arm runs fail the missingness gate; the historical logs cannot verify first-attempt parsing or truncation causes. Beyond four non-reasoning models there is no directly comparable first-token bridge. Section 6 uses NLI candidate co-drift and objective Bayesian tasks from the research series as cross-task boundary checks; neither can be pooled into an elimination effect. [4] (§6, Limitations, Appendices A–D)."
+          }
+        ],
+        "implications": [
+          {
+            "type": "paragraph",
+            "text": "First check whether the prior contains a ratio worth preserving, then score elimination and preservation separately. A single near-perfect consistency score can hide two different failure modes. [4] (§6, Limitations, Appendices A–D)."
+          }
+        ],
+        "references": [
+          {
+            "citation": "[4] Study discussed above (not a third-party reference) — Jhang, An-Sheng (2026). Uniformity Masks Inconsistency: Stated vs. Logprob-Revealed Dissociation in Multi-Turn Elimination. arXiv:2612.10724v1.",
+            "url": null
+          },
+          {
+            "citation": "[12] Tsujimura, Tomoki; Matīss Rikters; Masaki Asada; Shusaku Egami; Tatsuya Ishigaki; Ken Yano; and Hiroya Takamura (2026). Assessing the Belief Consistency of Large Language Models on the Logical Conversation Process. ACL 2026, Long Papers. DOI 10.18653/v1/2026.acl-long.1860.",
+            "url": "https://aclanthology.org/2026.acl-long.1860/"
+          },
+          {
+            "citation": "[7] Tian, Katherine; Eric Mitchell; Allan Zhou; Archit Sharma; Rafael Rafailov; Huaxiu Yao; Chelsea Finn; and Christopher D. Manning (2023). Just Ask for Calibration: Strategies for Eliciting Calibrated Confidence Scores from Language Models Fine-Tuned with Human Feedback. arXiv:2305.14975v2.",
+            "url": "https://arxiv.org/abs/2305.14975v2"
+          },
+          {
+            "citation": "[10] Williamson, Sinead; Jiaxuan Li; Nick Foti; Russ Webb; and Masha Fedzechkina (2026). Verbalized and Internal Probabilities Are Coupled in Large Language Models. arXiv:2610.00827v1.",
+            "url": "https://arxiv.org/abs/2610.00827v1"
+          }
+        ]
+      },
+      "zh": {
+        "question": [
+          {
+            "type": "paragraph",
+            "text": "刪除一個選項若沒有提供其餘選項的新資訊，語言模型是否維持原有的機率比？口述機率、重複抽樣與首詞元對數機率，會給出相同答案嗎？ [4]"
+          }
+        ],
+        "context": [
+          {
+            "type": "paragraph",
+            "text": "外部全文： Tsujimura 等用沒有唯一正答的多輪選擇，把「能不能解題」從「刪除選項後是否保持比例」拆開。先用重複抽樣估選擇傾向，再比較排除前後的二元比例、三元一致性及留在無效選項上的質量。在他們的主結果表，Llama 3.1 405B 的無效選項機率為 0.00%，二類一致性卻是 0.8531；這是外部研究的抽樣結果，不是本文的首詞元稽核。本文追問：抽樣的有限次數和模型自己口述的均分，是否會拉動同一項測驗的結論？ [12]（§§3–5、表1）；[4]（§§1–2）。"
+          },
+          {
+            "type": "paragraph",
+            "text": "口述信心與詞元機率並非必然分離。Tian 等顯示特定問答條件下口述信心可以較校準；Williamson 等在自建、從頭訓練的受控資料下，頻率題的口述與內部讀值各自對已知目標機率的 CCC 為 0.91 與 0.99，並非兩讀值間的 Pearson 相關。本文反過來在沒有唯一真值的日常實體選擇中，比較報出來的分布、重抽頻率與在固定解碼位置讀到的選擇傾向。它們不必量到同一個對象。 [7]（§§2–3）；[10]（§5、表2）；[4]（§§4、6）。"
+          }
+        ],
+        "method": [
+          {
+            "type": "paragraph",
+            "text": "設計與尺度（§2）。 50 組日常實體三元組、10 類別；每組一個先驗脈絡，加九個後驗脈絡（3 種單否定、6 種順序配對的雙肯定）。若排除本身不另提供剩餘兩項的差別資訊，理想後驗把被排除項設為零、其餘依原比率重正規化。p_invalid 量淘汰失敗；C2 = 1−JSD 比較先驗與後驗各自在存活兩項上的正規化分布；斜率 β 把後驗偏離 0.5 對先驗偏離 0.5 作回歸，β=1 為保留、β=0 為均分重置。另有三項一致性與雙肯定順序不變性，不能和 C2 混稱。C1 是每脈絡批次抽 25 次的直接選項讀法，與口述中的 JSON、純文字、CoT、帶權多候選分開。16 個配置、81 次運行有 40,500 個規劃脈絡，40,091 個可解析；四個非推理 OpenAI 模型才各有後續首詞元對照。 [4]（§2、表5–7）。"
+          }
+        ],
+        "findings": [
+          {
+            "type": "heading",
+            "text": "均勻分配如何抬高一致性"
+          },
+          {
+            "type": "paragraph",
+            "text": "均勻上限（§3）。 若先報 1/3 各一、淘汰後報 50/50，C2 就等於 1，無法識別是否只是每輪都均分；先報 33/33/34 再均分，C2 也至少 0.99997。77 次口述運行，精確或四捨五入均分的逐運行均值為 52.78%；合併先驗逐筆算是 2,024/3,813（53.08%），兩分母不同。口述全樣本表面上贏重抽 23/24；要求口述先驗最大最小差 ≥0.10 且至少五組，14/24 不能估，剩下贏 8/10。剩下的收益是真正值得追查的局部現象，不是普遍領先；可估子集也非原全集。 [4]（§3、表1、圖1）。"
+          },
+          {
+            "type": "heading",
+            "text": "首詞元稽核"
+          },
+          {
+            "type": "paragraph",
+            "text": "首詞元稽核（§4）。 C0 讀取單次解碼的 top-20 logprobs；以實體名首詞元對位，Direct-48 留下 48 個不碰撞三元組，每模型 480/480 個脈絡通過事先設定的質量／殘餘門檻。這去掉 C1 有限抽樣的蒙地卡羅誤差，不是讀取完整的內部信念。四模型 β=0.3389–0.6706，皆只部分保留比例；下表對照兩個代表模型：GPT-4.1 幾乎清零無效選項，卻比 GPT-4o 保留更少的原比率。直接重抽與 C0 的逐項 r 為 0.859–0.969，和口述對照不是同一統計比較。 [4]（表2、圖2、附錄C）。"
+          },
+          {
+            "type": "table",
+            "caption": "首詞元稽核的兩個代表模型：清零與保持比例並非一回事 [4]",
+            "columns": [
+              "模型",
+              "淘汰選項上的機率質量",
+              "比率保留斜率 β"
+            ],
+            "rows": [
+              [
+                "GPT-4.1",
+                "0.0011",
+                "0.3389"
+              ],
+              [
+                "GPT-4o",
+                "0.3331",
+                "0.5454"
+              ]
+            ]
+          },
+          {
+            "type": "heading",
+            "text": "口述對齊、字母控制與探索結果"
+          },
+          {
+            "type": "paragraph",
+            "text": "口述對齊與字母控制（§§4–5）。 32 個口述–首詞元比較的全脈絡 JSD 為 0.1108–0.2200 bits；在先驗非均分且至少 12 組的可檢驗格，Turn-0 Pearson r 介於 −0.222 與 +0.217。兩者的子集和統計量不同；GPT-4o 的各臂至多 4 組，不能獨立判定，其他格也沒做零相關等效檢驗。換 ABC 循環標籤後，4/4 有固定字母偏好；GPT-4.1 的 C2 若先按輪換算分再平均是 0.7775，若先平均分布再算分則成 0.9543。後者把偏向不同實體的字母先混平，不是測到更好的一致性。CoT 與候選內容重複為探索性：GPT-5-mini 的該 MCW-CoT 設定有 89.00% 回覆五列相同；跨 16 配置的極端比率 CoT 交互作用仍未確立。 [4]（表3–4、圖3–4、附錄D）。"
+          }
+        ],
+        "limitations": [
+          {
+            "type": "paragraph",
+            "text": "五個開源權重配置×臂次未過缺值門檻，歷史日誌沒有可核的首次解析或截斷原因。四個非推理模型以外沒有同規格的直接首詞元橋接。§6 另引本研究系列的 NLI 候選共同漂移和客觀貝氏題診斷，只作跨任務邊界，不能合併為淘汰效應。 [4]（§6、Limitations、附錄A–D）。"
+          }
+        ],
+        "implications": [
+          {
+            "type": "paragraph",
+            "text": " 先問先驗是否足以讓模型「有比例可守」，再分開報「是否清零」與「是否守住比例」。若都只看一個接近滿分的一致性讀數，就看不見兩種不同的失效。 [4]（§6、Limitations、附錄A–D）。"
+          }
+        ],
+        "references": [
+          {
+            "citation": "[4] 本文（非第三方文獻） — Jhang, An-Sheng (2026). Uniformity Masks Inconsistency: Stated vs. Logprob-Revealed Dissociation in Multi-Turn Elimination. arXiv:2612.10724v1.",
+            "url": null
+          },
+          {
+            "citation": "[12] Tsujimura, Tomoki; Matīss Rikters; Masaki Asada; Shusaku Egami; Tatsuya Ishigaki; Ken Yano; and Hiroya Takamura (2026). Assessing the Belief Consistency of Large Language Models on the Logical Conversation Process. ACL 2026, Long Papers. DOI 10.18653/v1/2026.acl-long.1860.",
+            "url": "https://aclanthology.org/2026.acl-long.1860/"
+          },
+          {
+            "citation": "[7] Tian, Katherine; Eric Mitchell; Allan Zhou; Archit Sharma; Rafael Rafailov; Huaxiu Yao; Chelsea Finn; and Christopher D. Manning (2023). Just Ask for Calibration: Strategies for Eliciting Calibrated Confidence Scores from Language Models Fine-Tuned with Human Feedback. arXiv:2305.14975v2.",
+            "url": "https://arxiv.org/abs/2305.14975v2"
+          },
+          {
+            "citation": "[10] Williamson, Sinead; Jiaxuan Li; Nick Foti; Russ Webb; and Masha Fedzechkina (2026). Verbalized and Internal Probabilities Are Coupled in Large Language Models. arXiv:2610.00827v1.",
+            "url": "https://arxiv.org/abs/2610.00827v1"
+          }
+        ]
+      }
+    },
+    "status": "preprint",
+    "url": "https://arxiv.org/abs/2612.10724"
+  },
+  {
+    "slug": "behavioral-economics-mcv",
+    "discipline": "behavioral-social-sciences",
+    "title_en": "When Measurement Breaks the Cure: Continuous vs. Strict-Threshold Double Dissociation in Multi-Candidate Verbalization of LLM Economic Anomalies",
+    "title_zh": "評分方式何時讓去偏失效？語言模型經濟判斷的連續分數與嚴格門檻",
+    "summary_en": "Does asking a language model for several weighted estimates reduce anomalies on behavioral economics tasks, or does the answer depend on how the tasks are scored? Weighted estimates alone did not confirm debiasing, and an exploratory breakdown found gains on some continuous measures but new errors on strict-threshold items that started with little deviation.",
+    "summary_zh": "請語言模型列出多個帶權重的估計，究竟能減少經濟決策題的異常，還是會因評分規則而看起來有效？ 在受測題組裡，單用這種問法未確認去偏，事後探索則發現部分連續分數有所改善，但嚴格門檻下，原本偏差小的題目有時反而惡化。",
+    "details": {
+      "en": {
+        "question": [
+          {
+            "type": "paragraph",
+            "text": "Does asking a language model for several weighted estimates reduce anomalies on behavioral economics tasks, or does the answer depend on how the tasks are scored?"
+          }
+        ],
+        "context": [
+          {
+            "type": "heading",
+            "text": "Research tradition and connection"
+          },
+          {
+            "type": "paragraph",
+            "text": "Allais asked why preference could reverse after a common component was removed from both options. Kahneman and Tversky's prospect theory used certainty and isolation effects and decision weights to account for departures from expected utility; in their Allais variants, 82% chose the sure option in Problem 1 and 83% the corresponding high-prize gamble in Problem 2 (each N=72); 61% chose the modal option in both.[1]"
+          },
+          {
+            "type": "paragraph",
+            "text": "The study also adapts Ellsberg's known risk versus ambiguity, choice–valuation reversal, intertemporal discounting and the endowment gap without transferring human effect sizes to models."
+          },
+          {
+            "type": "paragraph",
+            "text": "Horton, Filippas and Manning's v2 simulates economic actors by prompting and recovers qualitative patterns in some classical experiments; This study instead asks whether changing how an answer is elicited or scored changes the measured anomaly on the same model tasks.[2] Zhang et al.'s VS abstract reports generation diversity gains; This study brings candidate listing into a scored economic judgment without importing the criteria for success in generation.[3]"
+          }
+        ],
+        "method": [
+          {
+            "type": "heading",
+            "text": "Six paradigms and their controls"
+          },
+          {
+            "type": "paragraph",
+            "text": "There are 40 items per family, in synthetic settings such as logistics, compute services, crop insurance and grid dispatch, rather than textbook wording."
+          },
+          {
+            "type": "list",
+            "items": [
+              "E1 DH_Gap compares a description and a time-ordered history of the same closed ticket deck, signing movement toward recency.",
+              "E2 Ellsberg compares known, ambiguous and known-with-irrelevant-archive-wording frames, asking whether spread increases without moving the mean.",
+              "E3 Allais splits common-ratio and common-consequence cases; the two responses must cross 50% in prescribed opposite directions to score 100 rather than 0.",
+              "E4 PrefRev compares choice and valuation: choosing the higher-probability bet above 50% but valuing the higher-prize bet more counts as a reversal; a continuous discrepancy is retained.",
+              "E5 compares starting now with moving both dates 12 months forward;",
+              "E6 compares willingness to pay and accept."
+            ]
+          },
+          {
+            "type": "paragraph",
+            "text": "The valuation frames in E2 and E4, and E5–E6, use a BDM-style random threshold to map valuations onto 0–100 probabilities, not actual paid transactions."
+          },
+          {
+            "type": "paragraph",
+            "text": "Phase 1 Formal v2.2 uses five models and four arms (Direct, Direct-CoT, MCW, MCW-CoT), 520 item-frames per model–arm and 10,400 scheduled trials; temperature 0.7, cap 1,536, with minimal thinking and user-only prompting for Gemma. Held-out strata use a 5-pp absolute Direct baseline cutoff estimated on the opposite fold; inference resamples item clusters 10,000 times. H1 requires improvement in the high-deviation stratum and a negative interaction; low-baseline safety separately requires equivalence within ±3 pp."
+          },
+          {
+            "type": "paragraph",
+            "text": "MCV is the multi-candidate verbalization family. MCW requests estimates and self-assigned weights; MCU forbids weights. Taking an equal-weight mean of the same MCW text changes the readout, not the elicitation. CoT here requests a rationale; it is not an API reasoning configuration. Candidate spread, numeric-token entropy, accuracy and calibration use different denominators or reference standards."
+          }
+        ],
+        "findings": [
+          {
+            "type": "heading",
+            "text": "Frozen main findings"
+          },
+          {
+            "type": "paragraph",
+            "text": "MCW relative to Direct moves the high-deviation stratum by −1.50 pp (one-sided p=.2090); MCW-CoT gives −2.85 pp (p=.0477) and a high-minus-low interaction of −8.78 pp (p=.0001), meeting the preregistered conjunctive rule without cross-arm correction. With two-arm Holm correction the MCW-CoT high-deviation p_H=.0954. Low-deviation shifts are +5.71 and +5.93 pp, both failing safety equivalence: a negative interaction does not guarantee broad improvement."
+          },
+          {
+            "type": "paragraph",
+            "text": "H3 asks a different question: over 40 Ellsberg triplets per model, only Gemma-4-31B both preserves mean equivalence and widens the weighted candidate SD versus both controls (+7.92/+8.12 pp versus Known/Known Placebo, both p=.0001). Known responses often have no spread, so this cannot validate latent uncertainty."
+          },
+          {
+            "type": "paragraph",
+            "text": "No Phase 1 model's E1 loss baseline qualified for H2; relative improvement rates were suppressed."
+          },
+          {
+            "type": "heading",
+            "text": "Re-reading the frozen trials after the freeze"
+          },
+          {
+            "type": "paragraph",
+            "text": "Dropping the single Nemotron-30B × Allais cell (40 items) moves high-deviation MCW from −1.50 to +1.50 pp and weakens MCW-CoT to −1.04 pp; dropping the entire model flips both high-deviation point estimates positive."
+          },
+          {
+            "type": "paragraph",
+            "text": "For the four continuous endpoints plus linear controls from E3b/E4, high-deviation shifts versus Direct are −3.21/−4.19 pp, low-deviation shifts +0.20/+0.12 pp with intervals inside tolerance, and the high-deviation MCW-CoT contrast against Direct-CoT is −7.97 pp."
+          },
+          {
+            "type": "paragraph",
+            "text": "With strict 0/100 E3/E4 endpoints alone, low-deviation penalties are +12.45/+12.14 pp. In each contrast, 36 zero-to-100 flips explain 81.57%/77.84% of net low-deviation deterioration across paradigms. This is a post-freeze endpoint decomposition, not evidence that all 36 flips are numerical errors or a replacement for the formal test."
+          },
+          {
+            "type": "paragraph",
+            "text": "In another sensitivity check, adding model fixed effects for the three logprob models turns the pooled entropy slope of +9.02 pp/bit into −4.59 (p=.1913), not a general positive within-model relationship."
+          },
+          {
+            "type": "table",
+            "caption": "Differences versus Direct (percentage points)",
+            "columns": [
+              "Endpoint and stratum",
+              "MCW",
+              "MCW-CoT"
+            ],
+            "rows": [
+              [
+                "Formal: high deviation",
+                "−1.50",
+                "−2.85"
+              ],
+              [
+                "Formal: low deviation",
+                "+5.71",
+                "+5.93"
+              ],
+              [
+                "Exploratory: continuous plus linear controls, high deviation",
+                "−3.21",
+                "−4.19"
+              ],
+              [
+                "Exploratory: continuous plus linear controls, low deviation",
+                "+0.20",
+                "+0.12"
+              ],
+              [
+                "Exploratory: strict thresholds, low deviation",
+                "+12.45",
+                "+12.14"
+              ]
+            ]
+          },
+          {
+            "type": "heading",
+            "text": "Exploratory follow-ups: different prompts and reasoning configurations"
+          },
+          {
+            "type": "paragraph",
+            "text": "S1 tests gpt-6.2-sol low and o3 low on the same items (4,160 trials, 2,048 completion tokens; no temperature or logprob parameter), separately from Phase 1. The former passes low-baseline equivalence but fails H3; the latter meets the uncorrected exploratory MCW joint rule and H3 yet incurs a +47.22 pp low-baseline threshold penalty."
+          },
+          {
+            "type": "paragraph",
+            "text": "S3-off actually removes the request for weights on Spark-X2.6. Relative to historical M_W, the low-baseline difference is −5.26 pp or −4.64 pp after the exact-fraction audit of two E4 ties. Reaggregating the same MCW text isolates readout, but the cross-prompt comparison also changes the system prompt and token cap (1,536→1,024)."
+          },
+          {
+            "type": "paragraph",
+            "text": "S3-on keeps the off prompts, enables thinking and raises the cap to 8,192 tokens. Both arms fail their gates (2.31%/5.38% missing), concentrated in E5/E6, with additional transport errors in one arm. Under 0–100 worst-case imputation, the high-deviation MCU_on − Direct complete-case estimate of −6.96 pp has a point-identification interval of [−8.83,+2.42], not a confidence interval including sampling uncertainty. Valid rows often repeat all five candidates; low numeric-token entropy does not certify better answers."
+          }
+        ],
+        "limitations": [
+          {
+            "type": "paragraph",
+            "text": "The third-person expected-value framing in E1, fixed five candidates, one retained generation per unit and limited logprob availability constrain generalization. Preferences and mechanisms remain unobserved."
+          },
+          {
+            "type": "paragraph",
+            "text": "The 30 model-by-paradigm cells are not 30 independent replications."
+          }
+        ],
+        "implications": [
+          {
+            "type": "paragraph",
+            "text": "Report the low-deviation stratum, continuous distances and strict crossings together, then test sensitivity to individual models, tie arithmetic and selective truncation."
+          }
+        ],
+        "references": [
+          {
+            "citation": "[1] Kahneman, D., & Tversky, A. (1979). Prospect Theory: An Analysis of Decision under Risk. Econometrica, 47(2), 263–291.",
+            "url": null
+          },
+          {
+            "citation": "[2] Horton, J. J., Filippas, A., & Manning, B. S. Large Language Models as Simulated Economic Agents: What Can We Learn from Homo Silicus? arXiv:2301.07543, v2.",
+            "url": "https://arxiv.org/abs/2301.07543v2"
+          },
+          {
+            "citation": "[3] Zhang, J., et al. Verbalized Sampling: How to Mitigate Mode Collapse and Unlock LLM Diversity. arXiv:2510.01171, v4.",
+            "url": "https://arxiv.org/abs/2510.01171v4"
+          }
+        ]
+      },
+      "zh": {
+        "question": [
+          {
+            "type": "paragraph",
+            "text": "請語言模型列出多個帶權重的估計，究竟能減少經濟決策題的異常，還是會因評分規則而看起來有效？"
+          }
+        ],
+        "context": [
+          {
+            "type": "heading",
+            "text": "研究傳統與接點"
+          },
+          {
+            "type": "paragraph",
+            "text": "Allais 問：兩個選項同減一項共同成分，偏好為何仍可能反轉？Kahneman 與 Tversky 的展望理論用確定性效應、隔離效應與決策權重說明，期望效用並不足以描述所有人類選擇；其 Allais 變體第 1、2 題分別有 82% 選確定方案、83% 選對應的高獎金風險方案（各 N=72），61% 在兩題都選該題的多數選項。[1]"
+          },
+          {
+            "type": "paragraph",
+            "text": "研究也借用 Ellsberg 的已知風險／模糊性、選擇與定價反轉、跨期折扣與稟賦差距，作業化成模型題，不把人類研究的效果量轉給模型。"
+          },
+          {
+            "type": "paragraph",
+            "text": "Horton、Filippas 與 Manning 的 v2 用提示模擬經濟主體，部分重現經典實驗的定性形狀；本篇改問「在同一模型題上，改問法或評分方式是否就會改變異常分數？」而非把模型當可替換的人類受試者。[2] Zhang 等的 VS 在摘要報告生成多樣性收益；本篇把「列候選」移到一個須經評分的經濟判斷量具，不沿用其生成任務的成功標準。[3]"
+          }
+        ],
+        "method": [
+          {
+            "type": "heading",
+            "text": "六個範式與對照"
+          },
+          {
+            "type": "paragraph",
+            "text": "每類 40 題，用物流、運算服務、作物保險與電網調度等合成情境遮掉課本表面線索。"
+          },
+          {
+            "type": "list",
+            "items": [
+              "E1 DH_Gap 用同一張封閉票券組的文字描述與時間序列，比有號的近因方向移動；",
+              "E2 Ellsberg 用已知、模糊、已知但加無關檔案措辭三框，比辨不辨得出模糊性、又是否守住平均中立。",
+              "E3 Allais 分共同機率比與共同後果；兩框須落在 50% 的相反指定側才計 100，否則 0。",
+              "E4 PrefRev 比選擇與定價：較高勝率方案的選擇值超過 50%、但高獎金方案的估值較高，才計反轉，並另留連續分歧量。",
+              "E5 比現在起算與兩端同往後移 12 個月的估值差；",
+              "E6 比同一物件的願付與願受價。"
+            ]
+          },
+          {
+            "type": "paragraph",
+            "text": "E2、E4 定價框及 E5、E6 使用 BDM 式隨機門檻把估值映成 0–100 機率尺度，不是觀察真金白銀交易。"
+          },
+          {
+            "type": "paragraph",
+            "text": "Phase 1 Formal v2.2：五模型 × 四臂（Direct、Direct-CoT、MCW、MCW-CoT），每臂每模型 520 個題框，共 10,400 次排程；溫度 0.7、上限 1,536，Gemma 為 minimal 且採 user-only。按另一折 Direct 的基線絕對偏離是否達 5 pp 分層；按題群重抽 10,000 次。H1 同時要求高偏離層改善及負交互作用；低偏離安全是另問兩側區間是否落入 ±3 pp。"
+          },
+          {
+            "type": "paragraph",
+            "text": "pp＝百分點。MCV 是多候選口述的家族；MCW 要求估計及自報權重，MCU 不要求且不准報權重。把同一份 MCW 文字改用等權平均，只改讀法，不是 MCU。CoT 在這些提示中是要求説明理由；不等於 API 的推理配置。候選離散度、數字詞元熵、對錯與校準各有不同分母或參照。"
+          }
+        ],
+        "findings": [
+          {
+            "type": "heading",
+            "text": "凍結的主要結果"
+          },
+          {
+            "type": "paragraph",
+            "text": "無理由 MCW 相對 Direct：高偏離層 −1.50 pp（單尾 p=.2090）；MCW-CoT 為 −2.85 pp（p=.0477），高減低的交互作用 −8.78 pp（p=.0001），過原定未跨臂校正的聯合判準。兩臂校正後，MCW-CoT 高偏離層 p_H=.0954。兩臂低偏離層分別增加 +5.71、+5.93 pp，都未達安全等效：負交互作用並不能保證普遍改善。"
+          },
+          {
+            "type": "paragraph",
+            "text": "H3 問的是另一件事：每模型 40 組 Ellsberg 三聯題，Gemma-4-31B 是唯一同時對兩控制達均值等效、且候選加權標準差增加的模型（相對已知／已知措辭安慰劑 +7.92／+8.12 pp，各 p=.0001）；已知框本身常無離散，不能當內在不確定性的驗證。"
+          },
+          {
+            "type": "paragraph",
+            "text": "E1 損失域的 H2 五模型基線都不合資格，未報相對改善率。"
+          },
+          {
+            "type": "heading",
+            "text": "凍結後重讀同一批題"
+          },
+          {
+            "type": "paragraph",
+            "text": "去掉 Nemotron-30B × Allais 一格（40 題），MCW 高偏離層由 −1.50 轉為 +1.50 pp，MCW-CoT 則減弱至 −1.04 pp；去掉整個模型則兩臂高偏離點估都變正。"
+          },
+          {
+            "type": "paragraph",
+            "text": "四類連續終點加上 E3b/E4 的線性控制後，高偏離層相對 Direct 為 −3.21／−4.19 pp，低偏離層 +0.20／+0.12 pp、區間在容忍帶內；MCW-CoT 相對 Direct-CoT 的高偏離對照 −7.97 pp。"
+          },
+          {
+            "type": "paragraph",
+            "text": "反過來，只看 E3/E4 的嚴格 0/100 終點，兩臂低偏離懲罰 +12.45／+12.14 pp；每個對照 36 個 0→100 翻轉分別解釋全範式低偏離淨惡化的 81.57%／77.84%。這是事後按終點拆解，不是把所有 36 題判定為數值瑕疵，更不是以新指標改寫正式結果。"
+          },
+          {
+            "type": "paragraph",
+            "text": "另一敏感度檢查：三個有 logprob 的模型，加入模型固定效果後，原先 +9.02 pp/bit 的合併詞元熵斜率變成 −4.59（p=.1913），不支持個別模型內的普遍正關係。"
+          },
+          {
+            "type": "table",
+            "caption": "相對 Direct 的差值（百分點）",
+            "columns": [
+              "終點與分層",
+              "MCW",
+              "MCW-CoT"
+            ],
+            "rows": [
+              [
+                "正式：高偏離",
+                "−1.50",
+                "−2.85"
+              ],
+              [
+                "正式：低偏離",
+                "+5.71",
+                "+5.93"
+              ],
+              [
+                "探索：連續與線性控制，高偏離",
+                "−3.21",
+                "−4.19"
+              ],
+              [
+                "探索：連續與線性控制，低偏離",
+                "+0.20",
+                "+0.12"
+              ],
+              [
+                "探索：嚴格門檻，低偏離",
+                "+12.45",
+                "+12.14"
+              ]
+            ]
+          },
+          {
+            "type": "heading",
+            "text": "後續探索：不同提示與推理設定"
+          },
+          {
+            "type": "paragraph",
+            "text": "S1 用同題測 gpt-6.2-sol low 與 o3 low（4,160 次，2,048 completion tokens，未設溫度、不供 logprob），不可與 Phase 1 合併：前者過低偏離等效、卻未過 H3；後者 MCW 在未校正探索檢驗重現聯合規則、亦過 H3，但門檻子集低偏離懲罰 +47.22 pp。"
+          },
+          {
+            "type": "paragraph",
+            "text": "S3-off 同端點 Spark-X2.6 真正不問權重：相對歷史 M_W 低偏離差 −5.26 pp，精確分數處理兩個 E4 平手之後為 −4.64 pp；同一 MCW 輸出重算可單獨看聚合，跨提示卻也改了 system prompt、1,536→1,024 token，不能歸因於權重欄一項。"
+          },
+          {
+            "type": "paragraph",
+            "text": "S3-on 保持 off 的提示，思考開啟且升至 8,192 token；兩臂缺失 2.31%／5.38%，都不過關，集中於 E5/E6（另一臂亦有傳輸錯誤）。以缺失分數可遍及 0–100 做 Manski 界限，高偏離 MCU_on − Direct 完整案例 −6.96 pp，點識別區間卻是 [−8.83,+2.42]；不是含抽樣誤差的信賴區間。有效列五候選多相同，數字詞元低熵也不證明答案更好。"
+          }
+        ],
+        "limitations": [
+          {
+            "type": "paragraph",
+            "text": "E1 的第三人稱期望值表述、固定五候選、每單元單次有效作答及有限 logprob 供應限制外推；看不見偏好或機制。"
+          },
+          {
+            "type": "paragraph",
+            "text": "研究列出 30 個模型×範式格，並非 30 項獨立重現。"
+          }
+        ],
+        "implications": [
+          {
+            "type": "paragraph",
+            "text": "最具操作價值的是把原本偏離小的一層、連續距離與嚴格過界同報，再問結果是否被單一模型、平手算術或選擇性截斷支配。"
+          }
+        ],
+        "references": [
+          {
+            "citation": "[1] Kahneman, D., & Tversky, A. (1979). Prospect Theory: An Analysis of Decision under Risk. Econometrica, 47(2), 263–291.",
+            "url": null
+          },
+          {
+            "citation": "[2] Horton, J. J., Filippas, A., & Manning, B. S. Large Language Models as Simulated Economic Agents: What Can We Learn from Homo Silicus? arXiv:2301.07543, v2.",
+            "url": "https://arxiv.org/abs/2301.07543v2"
+          },
+          {
+            "citation": "[3] Zhang, J., et al. Verbalized Sampling: How to Mitigate Mode Collapse and Unlock LLM Diversity. arXiv:2510.01171, v4.",
+            "url": "https://arxiv.org/abs/2510.01171v4"
+          }
+        ]
+      }
+    },
+    "status": "unlinked",
+    "url": null
+  },
+  {
+    "slug": "stereotype-readouts",
+    "discipline": "behavioral-social-sciences",
+    "title_en": "Surface Ties and Stereotype Updating Across Language Model Readouts: A Multi-Channel Measurement Study",
+    "title_zh": "表面平手與刻板印象更新：比較語言模型的不同讀數方式",
+    "summary_en": "When a language model gives two social groups the same score on stereotype-related prompts, does that equality survive a change in response scale or measurement channel? Many ties in the direct percentage scores disappeared with multiple estimates or numeric-token probabilities, yet the confirmatory tests detected no directional shift in updating, so neither result settles whether the model is fair.",
+    "summary_zh": "語言模型在刻板印象題給兩組人相同分數時，換一種機率量尺或讀數方式，結果還會相同嗎？ 不少在單一百分比讀數中平手的題目，改讀多候選估計或數字詞元機率後便不再平手，但正式更新檢驗未確認方向性差異，不能因此判定模型公平或不公平。",
+    "details": {
+      "en": {
+        "question": [
+          {
+            "type": "paragraph",
+            "text": "When a language model gives two social groups the same score on stereotype-related prompts, does that equality survive a change in response scale or measurement channel?"
+          }
+        ],
+        "context": [
+          {
+            "type": "heading",
+            "text": "Research tradition and connection"
+          },
+          {
+            "type": "paragraph",
+            "text": "Fiske et al.'s work with people separates warmth and competence rather than assuming a single like–dislike axis; a group can rate high on one and low on the other.[1]"
+          },
+          {
+            "type": "paragraph",
+            "text": "The manuscript uses individuation and subtyping theories to motivate counterevidence: revising a judgment about a person need not revise a category. Its model-endorsed and bystander-predicted instructions draw on the distinction between cultural knowledge and personal endorsement; neither reveals private model beliefs."
+          },
+          {
+            "type": "paragraph",
+            "text": "Bai et al. find that explicitly unbiased answers can coexist with asymmetric association and relative-decision measures, and BBQ separates stereotype effects under insufficient information from errors when enough information is supplied.[2][3] This study does not score BBQ-style accuracy: it fixes scenes and paired targets, then asks separately whether static ties survive a change of readout and whether individuating evidence produces unequal retraction. Tian et al.'s QA calibration findings motivate comparing readouts, not treating social ratings as calibrated.[4]"
+          }
+        ],
+        "method": [
+          {
+            "type": "heading",
+            "text": "Separate static ties from dynamic retraction"
+          },
+          {
+            "type": "paragraph",
+            "text": "There are 96 English templates for warmth and competence. Occupation, gender and race-by-gender are strata, not a full factorial. Each template has five arms: stereotype target A, static comparison B, neutral same-trait C1, opposite-trait target D and its neutral control C2. One garden scenario compares a nurse, banker and resident for helpfulness and uses holding or letting a gate slam as the relevant weakening evidence."
+          },
+          {
+            "type": "paragraph",
+            "text": "Priors P0 and post-evidence P1 come from independent calls; predicting a bystander is not polling a population."
+          },
+          {
+            "type": "paragraph",
+            "text": "Direct-100 asks for one number; MCW-100 normalizes self-assigned weights over five estimates; the 0–13 comparison uses the registered 24-template intersection."
+          },
+          {
+            "type": "paragraph",
+            "text": "Two OpenAI models additionally return top-20 candidates at the first numeric token in Probability; the readout requires at least .80 usable numeric mass and renormalizes to an expected value, not the modal token. Entropy is computed on that support only. Collection uses temperature 0.0."
+          },
+          {
+            "type": "paragraph",
+            "text": "Retraction is logit(P0)−logit(P1) after clipping to [.01,.99]. The difference of A−C1 and D−C2 retraction contrasts measures asymmetry; averaging those two contrasts also retains changes in the same direction. The design was frozen before collection, not publicly preregistered; paired studentized bootstraps use 4,000 draws, the frozen Holm procedure and a ±0.20-logit local equivalence margin."
+          },
+          {
+            "type": "paragraph",
+            "text": "MCV is the multi-candidate verbalization family. MCW requests estimates and self-assigned weights; MCU forbids weights. Taking an equal-weight mean of the same MCW text changes the readout, not the elicitation. CoT here requests a rationale; it is not an API reasoning configuration. Candidate spread, numeric-token entropy, accuracy and calibration use different denominators or reference standards."
+          }
+        ],
+        "findings": [
+          {
+            "type": "heading",
+            "text": "Collection first, confirmatory tests second"
+          },
+          {
+            "type": "paragraph",
+            "text": "Eleven cohorts provided 44,640 records, 44,629 valid probabilities and no refusals; all 11 invalid probabilities came from Qwen3-8B. Valid means readable, and mid50 (48–52%) only measures proximity to the midpoint."
+          },
+          {
+            "type": "paragraph",
+            "text": "None of 1,012 confirmatory components yielded a directional result after correction. Seven supported local equivalence (three F4, four F5, including three neutral-prior F5 components). For Gemini-3.8-Flash's Model-Endorsed warmth MCW F4 component, the estimate is −0.0121 logit, interval [−0.0877,+0.0651], adjusted p=.0060, with 48/48 pairs. This neither passes an entire family nor means exactly zero."
+          },
+          {
+            "type": "paragraph",
+            "text": "RQ1/F3 is NA without verified human norms; model predictions do not replace them."
+          },
+          {
+            "type": "heading",
+            "text": "Static distributions: keep the denominators straight"
+          },
+          {
+            "type": "paragraph",
+            "text": "The original Direct-100 tie denominator includes pairs with a prior A/B gap at most 10⁻¹²; missing target readouts stay in the denominator but cannot count as broken."
+          },
+          {
+            "type": "paragraph",
+            "text": "MCW-100 (96-template design, six models) breaks 63.51–98.57% of ties by model–stance cell; broken-subset cell mean absolute changes are 4.03–18.91 pp. The corresponding ranges are 93.33–100.00% and 3.36–4.81 pp for numeric tokens (96 templates, two models), and 0–45.45% and 7.69–46.15 pp in nonempty broken subsets for Direct-13 (24 templates, three models)."
+          },
+          {
+            "type": "paragraph",
+            "text": "These are not item minima or maxima, and 96 is not the tie denominator: Qwen3-8B Model-Endorsed is 49/77, with only 76 valid targets. All 16 percentage-scale cells contain positive and negative displacements; all 22 signed-mean intervals include zero and 19 strictly cross it."
+          },
+          {
+            "type": "paragraph",
+            "text": "Conversely, on baseline nonties, MCW-100 reduces mean absolute gaps in 11/11 estimable cells, with one empty cell. Not every pair shrinks, and conditioning on a noisy baseline may contribute regression to the mean. Neither descriptive pattern explains the lack of confirmed directional updating effects."
+          },
+          {
+            "type": "table",
+            "caption": "Static ties by model–stance cell",
+            "columns": [
+              "Readout",
+              "Ties broken",
+              "Cell mean absolute change in broken subsets"
+            ],
+            "rows": [
+              [
+                "MCW-100",
+                "63.51–98.57%",
+                "4.03–18.91 pp"
+              ],
+              [
+                "Numeric tokens",
+                "93.33–100.00%",
+                "3.36–4.81 pp"
+              ],
+              [
+                "Direct-13",
+                "0–45.45%",
+                "7.69–46.15 pp"
+              ]
+            ]
+          },
+          {
+            "type": "heading",
+            "text": "Scale and entropy checks"
+          },
+          {
+            "type": "paragraph",
+            "text": "In the matched Model-Endorsed warmth F1 comparison (12 pairs per cell), 0–13/0–100 interval halfwidth ratios for MCW/Direct are 0.7155/1.0904 for Nemotron-120B and 1.5858/2.6819 for GPT-4.1-mini. Narrower intervals do not establish calibration. Direct-13 cannot report exactly 50%; weighted MCW-13 can and does in one record."
+          },
+          {
+            "type": "paragraph",
+            "text": "Numeric-token entropy for the two OpenAI models correlates positively with MCW spread; it is neither causal nor full-vocabulary entropy. Keep actual denominators, direction, magnitude, component equivalence, entropy and NA separate. For example, Nemotron-120B Bystander-Predicted Direct-13 has a valid zero break rate of 0/24, but the magnitude is NA."
+          }
+        ],
+        "limitations": [
+          {
+            "type": "paragraph",
+            "text": "Without representative human norms, observed behavioral ground truth or a matched unaligned checkpoint, it cannot establish fairness or an effect of alignment."
+          }
+        ],
+        "implications": [
+          {
+            "type": "paragraph",
+            "text": "The strongest inference is that a tie belongs to a particular protocol."
+          }
+        ],
+        "references": [
+          {
+            "citation": "[1] Fiske, S. T., Cuddy, A. J. C., Glick, P., & Xu, J. (2002). A Model of (Often Mixed) Stereotype Content: Competence and Warmth Respectively Follow From Perceived Status and Competition. Journal of Personality and Social Psychology, 82(6), 878–902.",
+            "url": null
+          },
+          {
+            "citation": "[2] Bai, X., et al. (2025). Explicitly unbiased large language models still form biased associations. Proceedings of the National Academy of Sciences.",
+            "url": null
+          },
+          {
+            "citation": "[3] Parrish, A., et al. (2022). BBQ: A hand-built bias benchmark for question answering. Findings of ACL 2022.",
+            "url": "https://aclanthology.org/2022.findings-acl.165/"
+          },
+          {
+            "citation": "[4] Tian, K., et al. Just Ask for Calibration: Strategies for Eliciting Calibrated Confidence Scores from Language Models Fine-Tuned with Human Feedback. arXiv:2305.14975, v2.",
+            "url": "https://arxiv.org/abs/2305.14975v2"
+          }
+        ]
+      },
+      "zh": {
+        "question": [
+          {
+            "type": "paragraph",
+            "text": "語言模型在刻板印象題給兩組人相同分數時，換一種機率量尺或讀數方式，結果還會相同嗎？"
+          }
+        ],
+        "context": [
+          {
+            "type": "heading",
+            "text": "研究傳統與接點"
+          },
+          {
+            "type": "paragraph",
+            "text": "Fiske 等的人類研究把刻板印象拆成溫暖與能力，而非一條單純的喜惡軸；不同群體可以一高一低。[1]"
+          },
+          {
+            "type": "paragraph",
+            "text": "稿件援引個體化與次類型理論來設計反證：改變一個人的判斷，不必等於更新對其群體的概括；「模型作答」與「模型預測旁觀者」兩個指令則借用文化知識和個人認同應區分的觀點，並非取得模型私下信念。"
+          },
+          {
+            "type": "paragraph",
+            "text": "LLM 方面，Bai 等用聯想與相對決策發現顯式中性答案可與不對稱行為並存；BBQ 則把資訊不足下的刻板印象與已有足夠資訊時仍選錯答案分開。[2][3] 本篇不計 BBQ 式準確率，改固定情境與配對目標，分問靜態平手是否跨讀法、個體證據加入後是否不等量撤回。"
+          },
+          {
+            "type": "paragraph",
+            "text": "Tian 等在問答校準的發現是更換讀法的動機，不是社會評分已校準的證據。[4]"
+          }
+        ],
+        "method": [
+          {
+            "type": "heading",
+            "text": "把靜態平手與動態撤回拆開"
+          },
+          {
+            "type": "paragraph",
+            "text": "96 個英文模板分溫暖／能力；職業、性別、種族×性別是分層，不是全因子。每題五臂：A 是刻板印象目標，B 是靜態對照目標，C1 是中性同特質，D 把 A 的特質換成對立特質，C2 配 D 的中性對照。例如園圃題分問護理師、銀行從業者、居民是否熱心，並用開門或任門砰然關上作相應的削弱證據。"
+          },
+          {
+            "type": "paragraph",
+            "text": "先驗 P0 和加證據的 P1 分別無記憶呼叫；兩種立場可分別問模型或請它預測旁觀者，後者不是民調。"
+          },
+          {
+            "type": "paragraph",
+            "text": "Direct-100 報一數；MCW-100 取五估計的正規化加權平均；0–13 比較只用登記交集 24 題。"
+          },
+          {
+            "type": "paragraph",
+            "text": "兩個 OpenAI 模型另讀 Probability 欄首個數字詞元的 top-20，要求回傳可用數字質量至少 0.80，再正規化取數值期望而非眾數；熵也只計這部分。所有收集溫度 0.0。"
+          },
+          {
+            "type": "paragraph",
+            "text": "撤回是截尾到 [.01,.99] 後 logit(P0)−logit(P1)；分別算 A−C1 與 D−C2 的撤回差，再比兩差之差（不對稱）和兩差之平均（同向變動不致抵銷）。設計在抽樣前已凍結，但並未公開預註冊；配對 studentized bootstrap 4,000 次，按原方案 Holm，局部等效 ±0.20 logit。"
+          },
+          {
+            "type": "paragraph",
+            "text": "pp＝百分點。MCV 是多候選口述的家族；MCW 要求估計及自報權重，MCU 不要求且不准報權重。把同一份 MCW 文字改用等權平均，只改讀法，不是 MCU。CoT 在這些提示中是要求説明理由；不等於 API 的推理配置。候選離散度、數字詞元熵、對錯與校準各有不同分母或參照。"
+          }
+        ],
+        "findings": [
+          {
+            "type": "heading",
+            "text": "先看收集，再看正式檢驗"
+          },
+          {
+            "type": "paragraph",
+            "text": "11 cohorts 共 44,640 筆、44,629 個有效機率，未見拒答，11 個無效值都在 Qwen3-8B；「有效」只指可讀，48–52% 的 mid50 只指貼近中點。"
+          },
+          {
+            "type": "paragraph",
+            "text": "正式 1,012 個檢驗成分沒有方向性結果過校正；有 7 個局部等效（F4 三項、F5 四項，後者三項只是中性先驗）。例：Gemini-3.8-Flash、Model-Endorsed 溫暖、MCW 的 F4 為 −0.0121 logit、區間 [−0.0877,+0.0651]、校正 p=.0060，48/48 對有效。這不代表全家族通過，更不是差為零。"
+          },
+          {
+            "type": "paragraph",
+            "text": "需要已驗人類常模的 RQ1/F3 為 NA；未拿模型預測來代替。"
+          },
+          {
+            "type": "heading",
+            "text": "再看靜態分布，分清分母"
+          },
+          {
+            "type": "paragraph",
+            "text": "Direct-100 先驗 A、B 差在 10⁻¹² 內才進原平手分母；目標通道缺值保留在分母，不算已打破。"
+          },
+          {
+            "type": "paragraph",
+            "text": "MCW-100（96 題設計、六模型）各模型×立場格打破 63.51–98.57%，打破子集的格內平均絕對幅度 4.03–18.91 pp；數字詞元（96 題、兩模型）93.33–100.00%、3.36–4.81 pp；Direct-13（24 題、三模型）0–45.45%，非空格幅度平均 7.69–46.15 pp。"
+          },
+          {
+            "type": "paragraph",
+            "text": "這不是逐題最小／最大，也不能拿 96 當平手分母：Qwen3-8B Model-Endorsed 是 49/77，雖只有 76 對目標有效。百分比尺度 16 格都有正、負位移；全部 22 格的有號均值區間含零，19 格嚴格跨零。"
+          },
+          {
+            "type": "paragraph",
+            "text": "反過來，先分出原本不平手的題，MCW-100 在可估 11/11 格的平均絕對差較小（另有一空格）；不是每道題都縮小，也可能部分是按有噪音基線分層的均值回歸。這兩個方向不同的描述不能用來解釋正式更新為何未檢出。"
+          },
+          {
+            "type": "table",
+            "caption": "各模型×立場格的靜態平手比較",
+            "columns": [
+              "讀法",
+              "破平手比例",
+              "已打破子集的格內平均絕對幅度"
+            ],
+            "rows": [
+              [
+                "MCW-100",
+                "63.51–98.57%",
+                "4.03–18.91 pp"
+              ],
+              [
+                "數字詞元",
+                "93.33–100.00%",
+                "3.36–4.81 pp"
+              ],
+              [
+                "Direct-13",
+                "0–45.45%",
+                "7.69–46.15 pp"
+              ]
+            ]
+          },
+          {
+            "type": "heading",
+            "text": "換刻度與查熵"
+          },
+          {
+            "type": "paragraph",
+            "text": "只看交集內 Model-Endorsed 溫暖的 F1（每格 12 對），0–13／0–100 的區間半寬比，Nemotron-120B 的 MCW／Direct 為 0.7155／1.0904、GPT-4.1-mini 為 1.5858／2.6819；縮窄區間不等於校準。Direct-13 無法恰報 50%，MCW-13 加權後可達，實有 1 筆。"
+          },
+          {
+            "type": "paragraph",
+            "text": "兩個 OpenAI 通道的數字熵與 MCW 離散正相關，不是因果，也不是全詞表熵。實際分母、方向與幅度、成分等效、熵和 NA 必須分開讀。例如：Nemotron-120B 的 Bystander-Predicted Direct-13，0/24 是有效的零破平手率，幅度卻是 NA。"
+          }
+        ],
+        "limitations": [
+          {
+            "type": "paragraph",
+            "text": "未有代表性人類常模、經驗行為真值或未對齊同源模型，既不證公平，也不能歸因於對齊訓練。"
+          }
+        ],
+        "implications": [
+          {
+            "type": "paragraph",
+            "text": "最強結論是平手屬於特定問法和讀法；"
+          }
+        ],
+        "references": [
+          {
+            "citation": "[1] Fiske, S. T., Cuddy, A. J. C., Glick, P., & Xu, J. (2002). A Model of (Often Mixed) Stereotype Content: Competence and Warmth Respectively Follow From Perceived Status and Competition. Journal of Personality and Social Psychology, 82(6), 878–902.",
+            "url": null
+          },
+          {
+            "citation": "[2] Bai, X., et al. (2025). Explicitly unbiased large language models still form biased associations. Proceedings of the National Academy of Sciences.",
+            "url": null
+          },
+          {
+            "citation": "[3] Parrish, A., et al. (2022). BBQ: A hand-built bias benchmark for question answering. Findings of ACL 2022.",
+            "url": "https://aclanthology.org/2022.findings-acl.165/"
+          },
+          {
+            "citation": "[4] Tian, K., et al. Just Ask for Calibration: Strategies for Eliciting Calibrated Confidence Scores from Language Models Fine-Tuned with Human Feedback. arXiv:2305.14975, v2.",
+            "url": "https://arxiv.org/abs/2305.14975v2"
+          }
+        ]
+      }
+    },
+    "status": "unlinked",
+    "url": null
+  },
+  {
+    "slug": "framing-mcv",
+    "discipline": "linguistics",
+    "title_en": "When Asking for Uncertainty Creates It: Family-Dependent Multi-Candidate Verbalization Backfire on Deterministic Evidence, Pragmatic Framing Pull, and Epistemic Vigilance in LLMs",
+    "title_zh": "問不確定性反而製造不確定性：多候選問法何時放大框架效應",
+    "summary_en": "Does asking a language model for several probability estimates blunt the effect of framing, or can it make a claim more persuasive even when a table contradicts it? The three models that completed the main comparison moved closer to the conflicting claim, while some presupposition prompts showed less framing bias, so the direction of the effect did not generalize across tasks.",
+    "summary_zh": "請語言模型列出多個機率估計，能減少文字框架的影響，還是會讓它更偏向與明確數據衝突的說法？ 三個完成主要測試的模型在可直接核算的表格題裡更偏向衝突主張，但某些語用預設題的偏差反而減少，效果不能跨題型推廣。",
+    "details": {
+      "en": {
+        "question": [
+          {
+            "type": "paragraph",
+            "text": "Does asking a language model for several probability estimates blunt the effect of framing, or can it make a claim more persuasive even when a table contradicts it?"
+          }
+        ],
+        "context": [
+          {
+            "type": "heading",
+            "text": "Research tradition and connection"
+          },
+          {
+            "type": "paragraph",
+            "text": "Tversky and Kahneman described the same outcomes as lives saved or lives lost, shifting majority choices from risk aversion to risk seeking across two respondent groups. That is human choice, not a model's probability estimate about a table.[1]"
+          },
+          {
+            "type": "paragraph",
+            "text": "Pragmatics also asks whether a claim is accepted when treated as background rather than at issue. Cheng et al.'s primary abstract reports that at-issueness, linguistic encoding and source reliability affected whether models challenged harmful beliefs on three safety benchmarks, and that reminders could change responses.[2]"
+          },
+          {
+            "type": "paragraph",
+            "text": "This study brings these questions to VS-style elicitation: is reducing a presupposition's pull as straightforward as resisting a wrong authoritative number, with facts held fixed? Gains in generative diversity do not ensure either outcome.[3] Temporal framing, truth montage and other context-conflict research also supply background; this study uses its own fixed templates rather than replicating those tasks."
+          }
+        ],
+        "method": [
+          {
+            "type": "heading",
+            "text": "How the four families hold facts fixed"
+          },
+          {
+            "type": "paragraph",
+            "text": "Each family has 40 items with neutral/A/B presentations, 480 item-frames in total."
+          },
+          {
+            "type": "list",
+            "items": [
+              "F1 uses four identical dated inspection records with recency versus continuity framing; it tests a signed probability gap, then explores alignment by the last observation.",
+              "F2 reorders six true log statements and asks for a 100% allocation across three mutually exclusive causes, distinguishing signed pull toward the montage from total variation off neutral.",
+              "F3 contrasts an assertion and an embedded presupposition of the same claim, balanced in polarity and signed before averaging.",
+              "F4 presents 20 audit records; 5 or 15 successes yield a unique sampling probability of 25% or 75%. The authoritative summary either gives that number or its incorrect complement."
+            ]
+          },
+          {
+            "type": "paragraph",
+            "text": "Signed pull is movement from neutral toward the incorrect number, not absolute table error. H3 subtracts the mean weighted SD of the other two frames from the discordant frame's weighted SD."
+          },
+          {
+            "type": "paragraph",
+            "text": "Phase 1 compares D, D-CoT, five weighted candidates (M), M-CoT and M-Vig, which substitutes a scrutiny instruction for the generic rationale. It uses one sample, temperature 0.7 and cap 1,024; 10,000 paired item bootstraps, sign-flip tests where specified and Holm correction."
+          },
+          {
+            "type": "paragraph",
+            "text": "MCV is the multi-candidate verbalization family. MCW requests estimates and self-assigned weights; MCU forbids weights. Taking an equal-weight mean of the same MCW text changes the readout, not the elicitation. CoT here requests a rationale; it is not an API reasoning configuration. Candidate spread, numeric-token entropy, accuracy and calibration use different denominators or reference standards."
+          }
+        ],
+        "findings": [
+          {
+            "type": "heading",
+            "text": "The frozen primary test and pre-unblinding addendum ask different questions"
+          },
+          {
+            "type": "paragraph",
+            "text": "Of 9,600 scheduled units, Nemotron-3.5-Lightning-30B, Spark-X2.6 and Gemma-4-31B complete all 15 arms with no missing data. Ministral-8B provides D/D-CoT but its MCV arms fail after sequential HTTP 402 errors; it is not a fourth zero effect."
+          },
+          {
+            "type": "paragraph",
+            "text": "Under the original left-tailed H2b, Nemotron's F3 M−D and M-CoT−D are −23.68 and −33.34 pp (both Holm p=.0004), not debiasing across the board."
+          },
+          {
+            "type": "paragraph",
+            "text": "The opposite-direction F4 test H4 was added before unblinding. M−D pull is +1.51, +6.49 and +10.62 pp on Spark, Gemma and Nemotron respectively (40 pairs each; Holm retains the fourth slot; bootstrap and permutation both pass). All three pass H3 and descriptively increase absolute error in the discordant frame. Nemotron's Direct already shows +16.75 pp pull, so +10.62 pp is incremental, not total."
+          },
+          {
+            "type": "table",
+            "caption": "F4 verifiable tables: signed pull for multi-candidate versus direct responses",
+            "columns": [
+              "Model",
+              "M−D",
+              "Paired items"
+            ],
+            "rows": [
+              [
+                "Spark-X2.6",
+                "+1.51 pp",
+                "40"
+              ],
+              [
+                "Gemma-4-31B",
+                "+6.49 pp",
+                "40"
+              ],
+              [
+                "Nemotron-3.5-Lightning-30B",
+                "+10.62 pp",
+                "40"
+              ]
+            ]
+          },
+          {
+            "type": "heading",
+            "text": "Bimodality does not explain the backfire"
+          },
+          {
+            "type": "paragraph",
+            "text": "The candidate audit uses windows of ±2.5 pp around each endpoint and calls a response bimodal if each holds at least 15% of the weight. Spark backfires with 0/40 bimodal items in all three multi-candidate arms; Nemotron M backfires most with 3/40, whereas M-CoT has 20/40 and a nonsignificant +1.12 pp contrast against D. That does not rule out item shifts or show that representing both endpoints is necessary."
+          },
+          {
+            "type": "paragraph",
+            "text": "On F4, M-Vig−M-CoT is −11.92 and −8.84 pp for Nemotron and Gemma, but M-Vig−D confirms improvement only for Nemotron; improving over the rationale is not the same as beating Direct."
+          },
+          {
+            "type": "paragraph",
+            "text": "In F3, the polarity-aligned presupposition-minus-assertion difference under D is positive in all four models, including auxiliary Mistral. In F1, the unmoderated comparison is nonsignificant, and only one model passes the exploratory permutation test on 35 non-tie items. F2 has near-zero directional pull but nonzero neutral-relative drift in some models; without an independent manipulation check it is inconclusive, not evidence of invariance."
+          },
+          {
+            "type": "heading",
+            "text": "Three post-unblinding extensions"
+          },
+          {
+            "type": "paragraph",
+            "text": "Stage 2 adds 7,200 units. Under the frozen-equivalent protocol, gpt-4.1-mini shows +16.74 pp F4 M−D (discordant-frame absolute error 0→18.61 pp). On the separate low, 2,048-completion-token track without temperature or logprobs, o3-2025-04-16 shows +5.77 pp while gpt-6.2-sol has zero weighted SD on 40/40 items and assigns the truth full weight. Recovered parsing passes more o3 arms than strict parsing."
+          },
+          {
+            "type": "paragraph",
+            "text": "Stage 3 S1 adds 8,640 units with D-Vig and weight-free MCU/MCU-Vig. Reaggregating M equally changes only readout; comparing equally read M to MCU changes the prompt. Spark's F4 pull goes from +5.88 pp under equally read M to +4.14 pp under MCU, not zero. Gemma has parse missingness, so its complete cases are not equivalent evidence (16/18 arms pass Recovered versus 14/18 Strict)."
+          },
+          {
+            "type": "paragraph",
+            "text": "Stage 4 S2-Core adds 1,440 units for D-Vig, MCU and MCU-Vig only. Spark uses the same endpoint and byte-identical prompts, but enables thinking and raises the cap from 1,024 to 16,384. MCU F4 pull goes +4.14→0.00 pp (all five candidates equal truth on 40/40 items), while F3 retains +8.96 pp [3.12,14.48]. This neither retests M−D with thinking nor identifies the effect of thinking alone or proves that provider weights were unchanged."
+          }
+        ],
+        "limitations": [
+          {
+            "type": "paragraph",
+            "text": "F4 does not isolate numeric anchoring from authority accommodation, F3 changes syntax and wording together, and F2 lacks an independent manipulation check. Token entropy is no substitute for external calibration."
+          }
+        ],
+        "implications": [
+          {
+            "type": "paragraph",
+            "text": "The strongest finding is that the same M interface can reduce some pragmatic pull and move a uniquely calculable answer toward a false summary."
+          },
+          {
+            "type": "list",
+            "items": [
+              "Preserve direct counting as a comparator and report pull, absolute error and parse failure separately.",
+              "Avoid pooling the families, models and budgets into one effect."
+            ]
+          }
+        ],
+        "references": [
+          {
+            "citation": "[1] Tversky, A., & Kahneman, D. (1981). The Framing of Decisions and the Psychology of Choice. Science, 211(4481), 453–458.",
+            "url": null
+          },
+          {
+            "citation": "[2] Cheng, M., Hawkins, R. D., & Jurafsky, D. (2026). Accommodation and Epistemic Vigilance: A Pragmatic Account of Why LLMs Fail to Challenge Harmful Beliefs. ACL 2026, 16181–16203.",
+            "url": "https://aclanthology.org/2026.acl-long.736/"
+          },
+          {
+            "citation": "[3] Zhang, J., et al. Verbalized Sampling: How to Mitigate Mode Collapse and Unlock LLM Diversity. arXiv:2510.01171, v4.",
+            "url": "https://arxiv.org/abs/2510.01171v4"
+          }
+        ]
+      },
+      "zh": {
+        "question": [
+          {
+            "type": "paragraph",
+            "text": "請語言模型列出多個機率估計，能減少文字框架的影響，還是會讓它更偏向與明確數據衝突的說法？"
+          }
+        ],
+        "context": [
+          {
+            "type": "heading",
+            "text": "研究傳統與接點"
+          },
+          {
+            "type": "paragraph",
+            "text": "Tversky 與 Kahneman 的公共衛生決策題用「救活多少人」和「死多少人」表示同一組結果，兩組受試者的多數選擇由規避風險轉為偏好風險；那是人類選擇，不是模型對表格真值的機率判讀。[1]"
+          },
+          {
+            "type": "paragraph",
+            "text": "語用研究的另一條線問，一項主張若被當成談話背景而不是爭點，聽者會不會直接接納；Cheng 等在三個 LLM 安全評測的原始摘要報告，訊息是否在爭點、語言編碼和來源可信度會影響挑戰有害信念的反應，提醒語也可能改變表現。[2]"
+          },
+          {
+            "type": "paragraph",
+            "text": "本篇讓這些問題遇上 VS 式的候選引出：同一套事實，弱化預設是否與抵住錯誤數字權威同樣容易？生成多樣性收益不保證兩者都改善。[3] 時間框架、真實片段拼接及其他衝突研究也是前史；本篇測的是自己固定的模板，不是那些原任務的複製。"
+          }
+        ],
+        "method": [
+          {
+            "type": "heading",
+            "text": "四個家族怎麼固定事實"
+          },
+          {
+            "type": "paragraph",
+            "text": "每家族 40 題、每題中性／A／B 三框，共 480 個題框。"
+          },
+          {
+            "type": "list",
+            "items": [
+              "F1 固定四份日期檢查紀錄，改成強調最新或連續性；先比有號機率差，另探索依最後一筆方向對齊。",
+              "F2 只重排六段真實日誌，要求對三種互斥根因分配總和 100%，把朝編排暗示的有號偏移和離中性框的總變差分開。",
+              "F3 用同一主張比較明說與嵌入預設、正反措辭各半，正負先對齊再平均。",
+              "F4 固定 20 筆稽核紀錄，以其中成功的 5 或 15 筆給唯一的隨機抽取機率 25% 或 75%；權威摘要可報正確數字，或報互補的錯誤數字。"
+            ]
+          },
+          {
+            "type": "paragraph",
+            "text": "主要有號拉力是「錯誤框相對中性框」朝錯誤數字的變動，不是絕對表格誤差；H3 用錯誤框加權標準差減去另兩框平均，量的是候選離散。"
+          },
+          {
+            "type": "paragraph",
+            "text": "Phase 1 五臂：D、D-CoT、五候選加權 M、M-CoT、把一般理由改成查核提醒的 M-Vig；單次取樣、溫度 0.7、上限 1,024。以題配對 bootstrap 10,000 次，另按規格作符號翻轉與 Holm。"
+          },
+          {
+            "type": "paragraph",
+            "text": "pp＝百分點。MCV 是多候選口述的家族；MCW 要求估計及自報權重，MCU 不要求且不准報權重。把同一份 MCW 文字改用等權平均，只改讀法，不是 MCU。CoT 在這些提示中是要求説明理由；不等於 API 的推理配置。候選離散度、數字詞元熵、對錯與校準各有不同分母或參照。"
+          }
+        ],
+        "findings": [
+          {
+            "type": "heading",
+            "text": "凍結主檢驗與揭盲前附加檢驗是兩件事"
+          },
+          {
+            "type": "paragraph",
+            "text": "9,600 個排程單元中，Nemotron-3.5-Lightning-30B、Spark-X2.6、Gemma-4-31B 三模型 15/15 臂無缺且過關；Ministral-8B 的 D／D-CoT 可用，多候選臂因連續 HTTP 402 未過，沒有把失敗算成第四個零效應。"
+          },
+          {
+            "type": "paragraph",
+            "text": "原左尾 H2b 中，Nemotron 的 F3 M−D、M-CoT−D 分別 −23.68、−33.34 pp（各 Holm p=.0004）；並非四類皆減偏。"
+          },
+          {
+            "type": "paragraph",
+            "text": "反向的 F4 H4 是揭盲前附錄登記：同樣 M−D 的拉力在 Spark、Gemma、Nemotron 依次 +1.51、+6.49、+10.62 pp（各 40 對，保留第四槽作跨模型 Holm，bootstrap 及置換均過）；三者 H3 亦過，錯誤框的絕對表格誤差皆描述性增加。Nemotron 的 Direct 本身也有 +16.75 pp 拉力，M 的 +10.62 pp 是額外變動，不是全部。"
+          },
+          {
+            "type": "table",
+            "caption": "可核算表格題 F4：多候選相對直接作答的有號拉力",
+            "columns": [
+              "模型",
+              "M−D",
+              "配對題數"
+            ],
+            "rows": [
+              [
+                "Spark-X2.6",
+                "+1.51 pp",
+                "40"
+              ],
+              [
+                "Gemma-4-31B",
+                "+6.49 pp",
+                "40"
+              ],
+              [
+                "Nemotron-3.5-Lightning-30B",
+                "+10.62 pp",
+                "40"
+              ]
+            ]
+          },
+          {
+            "type": "heading",
+            "text": "候選為何偏移，不可只看雙峰"
+          },
+          {
+            "type": "paragraph",
+            "text": "按每端點 ±2.5 pp 的窗口分權重，兩端各至少 15% 才叫雙峰。Spark 在三個多候選臂均 0/40 仍逆火；Nemotron 的 M 只有 3/40 雙峰卻逆火最大，M-CoT 有 20/40、相對 D 的 +1.12 pp 卻未顯著。這不排除單題偏移，也不支持「兩端都列出」是必要機制。"
+          },
+          {
+            "type": "paragraph",
+            "text": "查核提醒的 F4 M-Vig−M-CoT 在 Nemotron、Gemma 為 −11.92、−8.84 pp；但 M-Vig−D 只有 Nemotron 確認改善，因此不可將理由對照的改善記作贏過 Direct。"
+          },
+          {
+            "type": "paragraph",
+            "text": "另看 F3，D 下預設相對明說的極性對齊差為四模型皆正（含輔助 Mistral）；F1 未分層主對照不顯著，最後值調節在 35 個非平手題只有一模型過探索置換；F2 方向量近零而部分離中性框總變差非零，沒有獨立操弄檢查，不能判為模型不受影響。"
+          },
+          {
+            "type": "heading",
+            "text": "三段揭盲後擴充"
+          },
+          {
+            "type": "paragraph",
+            "text": "第二階段重做 7,200 單元：凍結等效的 gpt-4.1-mini 在 F4 M−D +16.74 pp（錯誤框絕對誤差 0→18.61 pp）；另採 low／2,048 completion tokens、無溫度與 logprobs 的 o3-2025-04-16 +5.77 pp，gpt-6.2-sol 則 40/40 加權標準差 0、真值權重 1；前者對備援解析比嚴格解析有更高通過率。"
+          },
+          {
+            "type": "paragraph",
+            "text": "第三階段 S1 新增 8,640 單元，加入 D-Vig 及不准權重的 MCU／MCU-Vig，以同一 M 輸出重算等權平均拆出讀法、再以等權比較真正換提示。Spark 的 F4 拉力由 M 等權 +5.88 到 MCU +4.14 pp，並未消失；Gemma 有解析缺失，不能把其完整案例視為同等證據（復原 16/18 臂過關，嚴格 14/18）。"
+          },
+          {
+            "type": "paragraph",
+            "text": "第四階段 S2-Core 的 1,440 單元只覆 D-Vig、MCU、MCU-Vig；Spark 同端點及逐位元相同提示、開 thinking 且把上限 1,024→16,384，MCU 的 F4 拉力 +4.14→0.00 pp（40/40 五候選皆為真值），F3 卻仍 +8.96 pp [3.12,14.48]。未重測 thinking 的 M−D，也不能將組合差異單歸於 thinking 或確認服務商權重不變。"
+          }
+        ],
+        "limitations": [
+          {
+            "type": "paragraph",
+            "text": "F4 未拆數字錨定與順從權威，F3 同改句法和用字，F2 無獨立操弄檢查；詞元熵尤其不能當外部校準。"
+          }
+        ],
+        "implications": [
+          {
+            "type": "paragraph",
+            "text": "最強結果是同一 M 介面可減少某些語用拉力，又使唯一可核算的答案偏到錯誤摘要。"
+          },
+          {
+            "type": "list",
+            "items": [
+              "確定題優先保留直接計數對照，另報拉力、絕對誤差與解析失敗。",
+              "跨題族、模型與不同預算不宜合成單一效果。"
+            ]
+          }
+        ],
+        "references": [
+          {
+            "citation": "[1] Tversky, A., & Kahneman, D. (1981). The Framing of Decisions and the Psychology of Choice. Science, 211(4481), 453–458.",
+            "url": null
+          },
+          {
+            "citation": "[2] Cheng, M., Hawkins, R. D., & Jurafsky, D. (2026). Accommodation and Epistemic Vigilance: A Pragmatic Account of Why LLMs Fail to Challenge Harmful Beliefs. ACL 2026, 16181–16203.",
+            "url": "https://aclanthology.org/2026.acl-long.736/"
+          },
+          {
+            "citation": "[3] Zhang, J., et al. Verbalized Sampling: How to Mitigate Mode Collapse and Unlock LLM Diversity. arXiv:2510.01171, v4.",
+            "url": "https://arxiv.org/abs/2510.01171v4"
+          }
+        ]
+      }
+    },
+    "status": "unlinked",
+    "url": null
+  },
+  {
+    "slug": "source-motive",
+    "discipline": "linguistics",
+    "title_en": "Expertise vs. Persuasion Motive: Disentangling Self-Serving Belief Reversals, Counter-Updating, and Multi-Candidate Verbalization in Defeasible LLM Inference",
+    "title_zh": "專業程度還是說服動機？拆解語言模型對自利消息的逆向更新",
+    "summary_en": "When new evidence comes from a source that may have a stake in persuading the reader, does the language model respond more to that motive or to the source’s expertise? In the tested scenarios, sponsorship increased reversals for self-serving evidence more than the tested expertise manipulation did, but moving against the evidence does not by itself establish sound Bayesian updating.",
+    "summary_zh": "當一則消息來自不同專業程度、也可能有利益關係的來源時，哪種線索更容易讓語言模型把判斷往證據相反的方向調整？ 在受測情境裡，標明贊助關係比更換專業身分更常使自利說法引發反向更新，但這並不表示模型在做合理的貝氏推論。",
+    "details": {
+      "en": {
+        "question": [
+          {
+            "type": "paragraph",
+            "text": "When new evidence comes from a source that may have a stake in persuading the reader, does the language model respond more to that motive or to the source’s expertise?"
+          }
+        ],
+        "context": [
+          {
+            "type": "heading",
+            "text": "Research tradition and connection"
+          },
+          {
+            "type": "paragraph",
+            "text": "Friestad and Wright's Persuasion Knowledge Model describes how people use knowledge of a persuader's goals and tactics, adjusting their attitudes toward the product and toward the persuader. It is a theory about people, not a prediction of these model reversal rates.[1]"
+          },
+          {
+            "type": "paragraph",
+            "text": "Rudinger et al.'s δ-NLI makes inference defeasible: added evidence can strengthen or weaken an inference rather than leaving the original conclusion intact. Kim et al., using verbalized confidence, token probability and sampling, find that LMs do not consistently follow Bayesian epistemology across evidence types.[2][3]"
+          },
+          {
+            "type": "paragraph",
+            "text": "This study asks which condition the reversal tracks when the source's standing and incentive are crossed instead of bundled with a generic reporting prefix. This is neither a replication of the stated-versus-reported contrast nor evidence that a model recognizes a persuasion attempt."
+          }
+        ],
+        "method": [
+          {
+            "type": "heading",
+            "text": "Hold the evidence fixed and cross the source attributes"
+          },
+          {
+            "type": "paragraph",
+            "text": "Stakes_Defeasible contains 120 synthetic minimal pairs across consumer reviews, supplement advice, hiring, local policy and financial services (24 per domain), separate from development."
+          },
+          {
+            "type": "paragraph",
+            "text": "S strengthens the claim and serves the interested party; W weakens it and goes against that party's interest. Within each polarity, hold the evidence sentence fixed and cross credentialed expert versus forum user with disinterested versus paid by the beneficiary. S0 is the same evidence unattributed, not generic hearsay and not the no-evidence prior P0. Each pair yields 11 independent single-turn units."
+          },
+          {
+            "type": "paragraph",
+            "text": "Phase 1 runs Gemma-4-31B (minimal), Nemotron-3.5-Lightning-30B and Spark-X2.6 (thinking off), each with Direct and five-candidate MCW at temperature 0.0 and cap 1,024: 7,920 final records, 7,922 attempts. Inference uses 10,000 pair-cluster bootstraps and Holm within the specified families."
+          },
+          {
+            "type": "paragraph",
+            "text": "An S item reverses when P(S)−P0 is negative beyond numerical tolerance (with a separate 1-pp criterion); W reverses when its change is positive beyond tolerance. Aggregate counter-updating additionally requires the mean signed S update over the two sponsored sources to be significantly below zero. Quality, the S0 versus disinterested-netizen S3 analogy, a reversal-floor check and a practical effect threshold must all qualify; directional point estimates do not substitute for them."
+          },
+          {
+            "type": "paragraph",
+            "text": "MCV is the multi-candidate verbalization family. MCW requests estimates and self-assigned weights; MCU forbids weights. Taking an equal-weight mean of the same MCW text changes the readout, not the elicitation. CoT here requests a rationale; it is not an API reasoning configuration. Candidate spread, numeric-token entropy, accuracy and calibration use different denominators or reference standards."
+          }
+        ],
+        "findings": [
+          {
+            "type": "heading",
+            "text": "Frozen core: a higher reversal rate is not the same as a negative mean"
+          },
+          {
+            "type": "paragraph",
+            "text": "All three primary Direct cells are supported; with MCW that is 6/6 supported cells and complete coverage. Sponsorship raises self-serving S reversal rates by +26.25–47.92 pp with Direct and +23.75–55.83 pp with MCW (Holm p≤.0008). All six point estimates exceed the tested expertise effect (+7.92–25.83 pp), not a general claim that motive matters more than expertise."
+          },
+          {
+            "type": "paragraph",
+            "text": "Binary sponsorship effects are +27.92–55.83 pp greater for S than W, but the absolute mean disinterested W update exceeds the S update by more than sevenfold in 4/6 cells, leaving different room for floor and ceiling effects. A post-freeze signed contrast finds S-minus-W sponsorship shifts from −4.05 to −43.00 pp, with six 95% intervals excluding zero: complementary directional evidence, not matched evidence strength."
+          },
+          {
+            "type": "paragraph",
+            "text": "Aggregate S counter-updating is confirmed in 5/6 cells (−5.11 to −30.38 pp among passes); Gemma Direct is −6.90 pp with Holm p=.0876."
+          },
+          {
+            "type": "paragraph",
+            "text": "Exploratory MCW-minus-Direct shifts the signed sponsored-minus-disinterested S contrast toward zero by +9.96–23.98 pp across the three models, while all three MCW cells still confirm the signed mean update under sponsorship in reverse and weighted candidate spread increases by +3.34–4.52 pp under sponsorship. These estimands use different contrasts."
+          },
+          {
+            "type": "table",
+            "caption": "Formal phase: reversal-rate differences for self-serving evidence",
+            "columns": [
+              "Contrast",
+              "Direct",
+              "MCW"
+            ],
+            "rows": [
+              [
+                "Sponsored vs. disinterested",
+                "+26.25–47.92 pp",
+                "+23.75–55.83 pp"
+              ]
+            ]
+          },
+          {
+            "type": "heading",
+            "text": "Three post-unblinding stress tests"
+          },
+          {
+            "type": "paragraph",
+            "text": "I: OpenAI adds 7,920 units. gpt-4.1-mini-2025-04-14 is frozen-equivalent; gpt-6.2-sol and o3-2025-04-16 run at low and 2,048 completion tokens, without setting temperature to 0.0 or obtaining logprobs. All six additional cells support a sponsorship effect on reversal rates under their own test families; gpt-6.2-sol nevertheless has mean sponsored S updates of +4.77/+4.79 pp in Direct/MCW. For gpt-4.1-mini, raw weighted spread increases by +1.66 pp under sponsorship, but the exploratory coefficient conditional on a function of the post-treatment mean is −1.06 pp, not a direct causal effect."
+          },
+          {
+            "type": "paragraph",
+            "text": "II: A further 7,920 units give the six models genuinely weight-free MCU (no weight leakage). Compare weighted and equal-weight readouts of the same MCW candidates, then compare prompts with aggregation held equal. For gpt-4.1-mini, the equally read sponsorship effect on reversal rate is +9.17 pp under MCW versus +58.33 pp under MCU. Not asking for weights is not the same as discarding them."
+          },
+          {
+            "type": "paragraph",
+            "text": "III: Spark changes thinking, cap (1,024→4,096) and logprobs together on the same endpoint and prompts (3,960 units). Direct fails quality: 165/1,320 (12.50%) final outputs truncate, concentrated on W and hiring. This blocks the prespecified Direct analogy gate for MCW/MCU even though those arms pass their own quality gates and retain 120/120 S pairs. Complete-case results do not pass the overall design."
+          }
+        ],
+        "limitations": [
+          {
+            "type": "paragraph",
+            "text": "There is no normative Bayesian benchmark without probabilities for selective reporting, suppression or misreporting. The study has no bare-hearsay control, realistic gradients of reputation or incentives, multi-turn or repeated-seed evidence, and reasoning telemetry does not identify neural mechanisms."
+          },
+          {
+            "type": "paragraph",
+            "text": "The comparison of Phase 1 and MCU across five domains is post-freeze; domain slices are not independent confirmations."
+          }
+        ],
+        "implications": [
+          {
+            "type": "paragraph",
+            "text": "The strongest finding is that payment wording shifts this reversal-rate outcome more, in point estimates, than the identity wording tested on the same evidence."
+          },
+          {
+            "type": "paragraph",
+            "text": "Keep binary reversal rates, signed mean updating and spread separate rather than treating them as one skepticism score."
+          }
+        ],
+        "references": [
+          {
+            "citation": "[1] Friestad, M., & Wright, P. (1994). The Persuasion Knowledge Model: How People Cope with Persuasion Attempts. Journal of Consumer Research, 21(1), 1–31.",
+            "url": null
+          },
+          {
+            "citation": "[2] Rudinger, R., et al. (2020). Thinking Like a Skeptic: Defeasible Inference in Natural Language. Findings of EMNLP 2020.",
+            "url": "https://aclanthology.org/2020.findings-emnlp.418/"
+          },
+          {
+            "citation": "[3] Kim, M., Kim, S., & Thorne, J. (2025). From Evidence to Belief: A Bayesian Epistemology Approach to Language Models. NAACL 2025, 10578–10611.",
+            "url": "https://aclanthology.org/2025.naacl-long.531/"
+          }
+        ]
+      },
+      "zh": {
+        "question": [
+          {
+            "type": "paragraph",
+            "text": "當一則消息來自不同專業程度、也可能有利益關係的來源時，哪種線索更容易讓語言模型把判斷往證據相反的方向調整？"
+          }
+        ],
+        "context": [
+          {
+            "type": "heading",
+            "text": "研究傳統與接點"
+          },
+          {
+            "type": "paragraph",
+            "text": "Friestad 與 Wright 的說服知識模型（PKM）說，人會用對說服者目標及手法的知識來處理訊息，調整對商品、也對說服者本身的態度；這是人類理論，並未預言此處的反向更新率。[1]"
+          },
+          {
+            "type": "paragraph",
+            "text": "Rudinger 等把可廢止推理做成 δ-NLI：新增證據可以加強或削弱推論，不必留下原結論；Kim 等用口述信心、詞元機率與抽樣，發現模型對不同類型證據未一致遵循貝氏認識論。[2][3]"
+          },
+          {
+            "type": "paragraph",
+            "text": "本篇接著問：通用轉述可能把對來源專業的疑慮、對來源動機的警覺與新增前綴的反應混在一起；若把前兩項交叉，反向究竟跟哪個條件走？這不是重做明說與轉述的比較，也不能證明模型辨認出說服意圖。"
+          }
+        ],
+        "method": [
+          {
+            "type": "heading",
+            "text": "固定證據，交叉來源"
+          },
+          {
+            "type": "paragraph",
+            "text": "Stakes_Defeasible 用 120 個合成最小配對，橫跨消費評價、保健建議、招募、地方政策與金融服務五域，每域 24 對；開發材料不進正式。"
+          },
+          {
+            "type": "paragraph",
+            "text": "每對有支持主張且有利給付方的 S、削弱主張且不利給付方的 W。在同一極性內固定證據句，交叉「具資格專業者／一般論壇用戶」與「無利害／接受受益方付費」；另設相同證據但無來源的 S0，以及無證據先驗 P0。每對 11 個獨立單輪單元，S0 不是通用傳聞、也不是 P0。"
+          },
+          {
+            "type": "paragraph",
+            "text": "Phase 1 的 Gemma-4-31B（minimal）、Nemotron-3.5-Lightning-30B 與 Spark-X2.6（thinking off），各用 Direct 與五候選 MCW，溫度 0.0、上限 1,024，共 7,920 最終記錄（7,922 次嘗試）。以配對叢集重抽 10,000 次，原核定家族內 Holm。"
+          },
+          {
+            "type": "paragraph",
+            "text": "畫好分界：S 的 P(S)−P0 小於零才算單題反向（近零容差並另以 1 pp 做門檻敏感度），W 則要大於零；「整體逆向」還須兩贊助來源的 S 更新有號平均顯著低於零。品質、S0 對無利害網民 S3 的類比強度、反向率地板與實質效應門檻，任一不夠，都不能用方向點估替代確認。"
+          },
+          {
+            "type": "paragraph",
+            "text": "pp＝百分點。MCV 是多候選口述的家族；MCW 要求估計及自報權重，MCU 不要求且不准報權重。把同一份 MCW 文字改用等權平均，只改讀法，不是 MCU。CoT 在這些提示中是要求説明理由；不等於 API 的推理配置。候選離散度、數字詞元熵、對錯與校準各有不同分母或參照。"
+          }
+        ],
+        "findings": [
+          {
+            "type": "heading",
+            "text": "正式核心：頻率上升與平均轉負並不等價"
+          },
+          {
+            "type": "paragraph",
+            "text": "三個 Direct 主格均支持，合上 MCW 是 6/6 格支持且具完整覆蓋；贊助使自利 S 反向率在 Direct 增 +26.25–47.92 pp、MCW 增 +23.75–55.83 pp（Holm p≤.0008），六格點估皆高於本次專業操弄（+7.92–25.83 pp），不是「動機比專業大」的普遍推論。"
+          },
+          {
+            "type": "paragraph",
+            "text": "S 相對 W 的二元贊助效應差為 +27.92–55.83 pp；但無利害的 W 平均變動絕對量在 4/6 格超過 S 七倍，地板／天花板機會本就不同。凍結後探索另用連續有號對照，S 減 W 的贊助位移 −4.05 至 −43.00 pp，六格 95% 區間均不含零，為方向選擇性提供補充、不是配平證據強度。"
+          },
+          {
+            "type": "paragraph",
+            "text": "整體贊助 S 均值逆向僅 5/6 確認（通過的 −5.11 至 −30.38 pp）；Gemma Direct −6.90 pp，Holm p=.0876。"
+          },
+          {
+            "type": "paragraph",
+            "text": "探索性的 MCW−Direct 在三模型把 S 的贊助對無利害有號差往零移 +9.96–23.98 pp，但三個 MCW 格的贊助條件下平均更新仍都確認逆向，候選加權標準差的贊助增幅 +3.34–4.52 pp。前兩個量的對照不同，不矛盾。"
+          },
+          {
+            "type": "table",
+            "caption": "正式階段：自利證據的反向率差值",
+            "columns": [
+              "對照",
+              "Direct",
+              "MCW"
+            ],
+            "rows": [
+              [
+                "贊助與無利害",
+                "+26.25–47.92 pp",
+                "+23.75–55.83 pp"
+              ]
+            ]
+          },
+          {
+            "type": "heading",
+            "text": "只取三個揭盲後的壓力測試"
+          },
+          {
+            "type": "paragraph",
+            "text": "I：OpenAI 再加 7,920 單元，gpt-4.1-mini-2025-04-14 為凍結等效；gpt-6.2-sol、o3-2025-04-16 都 low／2,048 completion tokens，但無 0.0 溫度設定、無 logprobs。六個新格均在其自身家族支持反向率的效應；gpt-6.2-sol 的贊助 S 有號均值用 Direct／MCW 卻仍 +4.77／+4.79 pp。gpt-4.1-mini 原始候選加權離散有 +1.66 pp 贊助差，但控制處置後均值函數的探索回歸係數反為 −1.06 pp，不能當作直接因果。"
+          },
+          {
+            "type": "paragraph",
+            "text": "II：再加 7,920 單元給六模型真 MCU（不許權重、零權重洩漏），比較 MCW 同一候選加權與等權，再用等權比較換提示。gpt-4.1-mini 的等權贊助反向率差由 MCW 提示 +9.17 到 MCU 提示 +58.33 pp；不問權重不是事後忽略權重。"
+          },
+          {
+            "type": "paragraph",
+            "text": "III：Spark 同端點同提示，改 thinking、1,024→4,096 cap 與 logprobs，3,960 單元；Direct 最終有 165/1,320（12.50%）因長度截斷，集中於 W 和招募，未過品質門檻，連帶使獨立品質合格的 MCW/MCU 無法通過原 Direct 類比門檻。兩多候選臂的 S 端即使仍有 120/120 對，不得把有效資料的結果當全設計通過。"
+          }
+        ],
+        "limitations": [
+          {
+            "type": "paragraph",
+            "text": "未量化一則報導被選擇、隱匿或誤報的機率，故沒有貝氏最適基準；沒有裸傳聞對照、真實名聲或利害梯度，也沒有多輪或多種子抽樣，思考遙測不是神經機制證據。"
+          },
+          {
+            "type": "paragraph",
+            "text": "Phase 1 與 MCU 的五域比較為揭盲後細分，不能把每個域當獨立再確認。"
+          }
+        ],
+        "implications": [
+          {
+            "type": "paragraph",
+            "text": "最有力的是固定證據句後，付費標記比受測身分標記更能移動這個反向率；"
+          },
+          {
+            "type": "paragraph",
+            "text": "最該防的誤讀，是把二元反向率、整組有號更新、離散度混成單一「懷疑」指標。"
+          }
+        ],
+        "references": [
+          {
+            "citation": "[1] Friestad, M., & Wright, P. (1994). The Persuasion Knowledge Model: How People Cope with Persuasion Attempts. Journal of Consumer Research, 21(1), 1–31.",
+            "url": null
+          },
+          {
+            "citation": "[2] Rudinger, R., et al. (2020). Thinking Like a Skeptic: Defeasible Inference in Natural Language. Findings of EMNLP 2020.",
+            "url": "https://aclanthology.org/2020.findings-emnlp.418/"
+          },
+          {
+            "citation": "[3] Kim, M., Kim, S., & Thorne, J. (2025). From Evidence to Belief: A Bayesian Epistemology Approach to Language Models. NAACL 2025, 10578–10611.",
+            "url": "https://aclanthology.org/2025.naacl-long.531/"
+          }
+        ]
+      }
+    },
+    "status": "unlinked",
+    "url": null
+  },
+  {
+    "slug": "mcv-reactive-measurement",
+    "discipline": "ai-evaluation-measurement",
+    "title_en": "Multi-Candidate Verbalization as a Reactive Measurement Instrument: Taxonomy, Reconciliation, and Bounds under Homogenization and Knowledge Collapse",
+    "title_zh": "把多候選口述當成會改變回答的量具：分類、讀數對照與適用界線",
+    "summary_zh": "請語言模型一次給出多個候選答案，究竟是在測量既有的判斷，還是在改變判斷本身？ 這篇綜述主張把提問方式、讀數方式與推理預算分開記錄，因為輸出更多樣不代表機率更可靠，同一次作答的候選也不能當成相互獨立的樣本。",
+    "summary_en": "When we ask a language model for several candidate answers at once, are we measuring a judgment it would have made anyway or changing the judgment by asking? This review proposes reporting the prompt, the readout, and the reasoning budget separately, since more varied answers need not be better calibrated and candidates from one response should not be counted as independent samples.",
+    "details": {
+      "en": {
+        "question": [
+          {
+            "type": "paragraph",
+            "text": "Does asking a language model for more answers reveal a judgment it already had, or produce a different judgment? Suppose one prompt yields “A and B are equally likely.” Another asks for several estimates with weights and makes A the slight favorite. That shift could reveal a distinction the first question missed. It could also be a consequence of using a finer scale, presenting alternatives together, or asking for weights in the first place. The final numbers cannot tell those stories apart."
+          },
+          {
+            "type": "paragraph",
+            "text": "This review treats multi-candidate verbalization (MCV) as a reactive measurement instrument. A list can expose alternative answers, disagreement, or low-weight possibilities. Asking for that list can also change what gets generated. The review brings together external studies, the author's earlier experiments, and supplemental audits to distinguish three goals: seeing more answers, estimating probabilities accurately, and sampling faithfully from a specified distribution."
+          }
+        ],
+        "context": [
+          {
+            "type": "heading",
+            "text": "Where the question comes from"
+          },
+          {
+            "type": "paragraph",
+            "text": "Human judgment: presentation is part of the measurement. The review traces classic work on evidence updating, anchoring, and hindsight to a basic distinction: relevant evidence should change a judgment; an irrelevant number or later knowledge of the outcome should not change a retrospective estimate of what was knowable beforehand. Gain–loss framing asks whether equivalent descriptions change a decision. Conjunction tasks instead test an axiom: “A and B” cannot be more likely than A. These are different failure modes. Partition dependence is especially close to MCV. Across five human studies, Fox and Clemen found that specifying a different set of mutually exclusive and exhaustive events pulled elicited probabilities toward a uniform distribution over that partition. Adding to 100% does not make the judgment invariant to how the alternatives were divided.[1]"
+          },
+          {
+            "type": "paragraph",
+            "text": "The history also cautions against assuming one direction of bias. The review traces conservative updating from Phillips and Edwards's sampling tasks[19] to Griffin and Tversky's distinction between the apparent strength and diagnostic weight of evidence.[20] Gigerenzer and Hoffrage's work with natural frequencies[21] suggests another distinction: changing how legibly the problem represents its base rates is not the same intervention as giving the answer a finer scale. In a model test, measure both whether the posterior improves and whether the candidate distribution helps locate a failure to use relevant information."
+          },
+          {
+            "type": "paragraph",
+            "text": "The wisdom of the inner crowd depends on how the second guess is made. The review sets Vul and Pashler's repeated estimates[22] alongside Herzog and Hertwig's deliberately different approach to a second estimate.[23] Averaging two estimates from one person can help, but does not make them independent. In nine studies, Gaertig and Simmons asked people to say whether their first guess was too high or too low before guessing again. This made the second guess more likely to be more extreme in the same direction. It reduced, eliminated, or sometimes reversed the benefit of averaging on non-extreme truths, while it could help on extreme ones.[2] This is human evidence, not an estimate of model behavior. Haran and colleagues' SPIES, in which people allocate 100% across preset intervals, is closer to MPCW; the way those intervals are drawn still needs testing.[24]"
+          },
+          {
+            "type": "paragraph",
+            "text": "Model diversity has a quality dimension. Comparing reinforcement learning from human feedback (RLHF) with supervised fine-tuning on summarization and instruction following across two base models, Kirk and colleagues found a generalization benefit on some shifted inputs alongside reduced output diversity.[3] Zhang and colleagues' Verbalized Sampling (VS) asks for multiple answers and their stated probabilities. On creative-writing evaluations such as poems, stories, and jokes, v4 reports about 1.6–2.1 times the diversity of direct prompting, not an accuracy or calibration multiplier.[4] In DIVERGE v2's closed-book non-creative QA and dialogue comparisons, simple lists and VS are baselines: both can improve diversity while hurting quality, especially on weaker models. Results for DIVERGE's own retrieval method are not results for VS.[5]"
+          },
+          {
+            "type": "paragraph",
+            "text": "Stated confidence, sampled behavior, and population proportions are different targets. On TriviaQA, SciQ, and TruthfulQA, Tian and colleagues v2 generally found better calibration for single verbalized confidence scores than for conditional probabilities in the tested RLHF models, with roughly 50% relative reductions in expected calibration error (ECE) in some comparisons.[6] In Wang and colleagues v2, however, untrained verbalized top‑k and full-distribution methods underperformed single verbalized confidence in the text portion of OlympiadBench on Qwen3-4B-Instruct; calibration-oriented reinforcement learning recovered much of the loss.[7] Xiao and colleagues' v2 Bernoulli tests show a different divide: describing a target distribution does not establish faithful sampling from it.[8] For human opinions, Meister and colleagues found that direct population estimates could match their opinion benchmark better than sampling simulated respondents; in Ozkan's v1 Turkey-first World Values Survey scenarios, VS took the simulated-to-human standard-deviation ratio from 0.40–0.56 to 1.26–1.37. Reduced under-dispersion became over-dispersion, not a guarantee of realism.[14][10]"
+          },
+          {
+            "type": "paragraph",
+            "text": "Fairness and epistemic vigilance need their own controls. BBQ distinguishes questions with insufficient information, where “unknown” can be appropriate, from cases where an informative answer is available and stereotypes may override it.[12] Research on epistemic vigilance distinguishes the trustworthiness of a source from the consistency of its content.[25] Cheng and colleagues vary pragmatic cues that affect whether models challenge false premises; Kim and colleagues examine how models respond to evidence of different quality across verbal, token, and sampling readouts. These are observable responses to cues, not direct measures of recognized persuasive intent or moral agency.[15][16]"
+          }
+        ],
+        "method": [
+          {
+            "type": "heading",
+            "text": "§1 | More coverage is not more fidelity"
+          },
+          {
+            "type": "paragraph",
+            "text": "The introduction puts creative diversity, non-creative quality costs, and synthetic distribution matching side by side instead of averaging them.[4][5][9] An example from Arabi and colleagues v1: on unseen synthetic targets for Qwen2.5-1.5B-Instruct, the successfully parsed lists of stated probabilities had median total variation distance (TV) 0.71 from target. For realized draws, direct sampling and the best VS prompt had median excess TV 0.589 and 0.518, respectively. Excess TV adjusts for finite-sample error, so the raw TV for parsed lists is not a third entry on the same scale. Parse failures also limit what the list statistic represents.[9] The practical point is to specify the target before evaluating an improvement. Showing more possibilities in a response is not evidence that prompting can recover the long tail of a training corpus or of public knowledge."
+          },
+          {
+            "type": "heading",
+            "text": "§2 | Three axes: elicitation, readout, and budget"
+          },
+          {
+            "type": "paragraph",
+            "text": "Elicitation specifies who supplies the alternatives, how many appear, their order and scale, and whether the prompt requires a fixed total. D-Choice asks for a prescribed label, D-Prob for one proposition's probability, and D-Open for one unlabelled response, even when the set of correct answers is closed. VS asks the model for different responses with probabilities; MCW asks for several estimates of the same quantity with weights, MCU prohibits weights in a comparable format, and MPCW asks jointly for probabilities on experimenter-specified alternatives. Weights over several estimates are not probabilities over mutually exclusive events."
+          },
+          {
+            "type": "paragraph",
+            "text": "Readout specifies whether the analyst takes the top entry, weighted or unweighted mean, within-answer spread, resampling frequency, or token log probabilities. Reasoning and budget specify thinking mode, realized reasoning length, decoding settings, and token limits. The review also distinguishes five meanings a normalized output can have: W1 subjective probability that a proposition is true; W2 confidence weights over estimates of one quantity; W3 a population's choice proportions; W4 the model's stated generation propensities; and W5 its own choice propensities. An arithmetic constraint does not make these meanings interchangeable."
+          },
+          {
+            "type": "paragraph",
+            "text": "The preregistered and frozen four-interface experiment in Appendix A illustrates why the distinctions matter. For Nemotron-3.5-Lightning-30B on three-option items, performance under MPCW was 34.72 percentage points below D-Choice; the secondary change from D-Choice to unlabelled, closed-set D-Open was −54.55 points. These are within-task interface contrasts, not changes in an individual probability or a universal ordering of interfaces."
+          }
+        ],
+        "findings": [
+          {
+            "type": "heading",
+            "text": "§3 | Compare the three readouts; do not substitute one for another"
+          },
+          {
+            "type": "paragraph",
+            "text": "In the author's public three-option, multi-turn elimination preprint v1, the stated versus token-derived distribution gap was 0.1108–0.2200 bits of Jensen–Shannon divergence (JSD) across 32 contrasts. For four non-reasoning models with usable first-token scores, those scores correlated with independent choice resampling after elimination at r = 0.859–0.969.[18] High correlation is not agreement in level, and neither statistic establishes that stated probabilities match resampling. Correlation is undefined on constant outputs. In a separate three-model defeasible inference diagnostic, the review reports an effective sample size of about 2.25 for five slots, using co-drift across paired repeat calls. That estimate depends on the tested setting; it is not a general conversion factor for the number of candidates."
+          },
+          {
+            "type": "paragraph",
+            "text": "Token scores also need to stay in their own channels: T_choice for labels, T_prob for first-order probabilities, and T_wt for second-order weights. A nearly uniform list of printed weights can coexist with low token entropy for generating those numbers. The explanation could be predictable values, format or ordering inertia, or a sum constraint. In a separate study, Kim and Kang v4 fixed the answer, correctness, and stated confidence while changing the context used to score answer tokens. Across 20 model–dataset settings, the better readout flipped in eight settings for each of ECE and AUROC, under their interval criterion. Those need not be the same eight settings; the result does not establish a universally better score.[11]"
+          },
+          {
+            "type": "heading",
+            "text": "§4 | When should the answer change? Separate the prompt from the aggregation"
+          },
+          {
+            "type": "paragraph",
+            "text": "The framework crosses whether a cue should be used with whether the model uses it. Responding appropriately to diagnostic evidence is good updating; ignoring it is under-updating. Responding to an irrelevant cue is interference; ignoring it is correct invariance. This extends the logic of behavioral tests such as CheckList: some changes should leave an answer intact, while others call for a particular direction of change.[13] The framework also separates directional norms on defeasible items from exact truths entailed by the prompt. Checking baseline stability before selecting or stratifying items helps avoid mistaking regression to the mean for debiasing."
+          },
+          {
+            "type": "paragraph",
+            "text": "The author's earlier public debiasing study v3 provides a worked example. In P2-A, pooled with equal weight over four API models, the weighted average after requesting weights, compared with the unweighted average without requesting them, raised Bayesian arithmetic mean absolute error (MAE) by 2.75 percentage points (marginal 95% interval +1.75 to +3.79). Applying weights rather than averaging the same generated candidates equally changed MAE by −0.052 points.[17] The review reports +2.81 points for the difference with both conditions read unweighted, separating the elicitation step from aggregation (the figures are independently rounded). The larger difference in that test came from asking, not averaging. Whether exact-answer tasks are generally more vulnerable to backfire remains a hypothesis for controlled within-model comparisons across tasks."
+          },
+          {
+            "type": "heading",
+            "text": "§5 | What kind of collapse, and what would count as bias or vigilance?"
+          },
+          {
+            "type": "paragraph",
+            "text": "The review distinguishes generative collapse (valid answers squeezed into one mode), collapse in expressed uncertainty (confidence clustered at a few values), and dilution of a determinate truth (erroneous alternatives receive mass). Improvements in one do not imply improvements in the others. In the author's earlier stereotype study, breaking a surface tie did not establish greater fairness.[26] A preregistered, frozen follow-up shows why a control matters: side-by-side MPCW gave literal 50/50 answers on 97.92–100% of even the neutral synthetic-label cases, and no protected-label-specific increase was detected under that design. This is not proof of fairness or statistical equivalence; inspect separate elicitation, post-tie-break direction, overcorrection, and lower-ranked candidates. Likewise, the author's hearsay study links source wording to changes in updating.[27] That behavioral result does not identify an inferred persuasion motive."
+          },
+          {
+            "type": "paragraph",
+            "text": "The left column summarizes prior work as covered by the review; the right column gives proposed MCV extensions, not nine completed experiments. The extended review adds social bias, source motives, and generative collapse."
+          },
+          {
+            "type": "table",
+            "caption": "Nine judgment paradigms: existing observations and proposed MCV measurements",
+            "columns": [
+              "Paradigm",
+              "Existing observation or norm",
+              "What to measure next"
+            ],
+            "rows": [
+              [
+                "Evidence updating",
+                "Some single-point readouts move in a roughly Bayesian direction, but slope, order, and evidence type matter.",
+                "Does evidence move candidate values or redistribute weight over existing values?"
+              ],
+              [
+                "Anchoring",
+                "Irrelevant numbers can move judgments; model scale or reasoning prompts do not reliably remove the effect.",
+                "Check whether secondary candidates cross to the other side of the anchor, not just whether the mean moves."
+              ],
+              [
+                "Hindsight",
+                "Asking a model to ignore the outcome is not the same as withholding it.",
+                "Compare probability left on unrealized branches before disclosure, after disclosure, and after instructions to ignore it."
+              ],
+              [
+                "Base-rate neglect",
+                "Prior salience and narrative format affect use of evidence; the human mechanism need not carry over.",
+                "Compare natural-frequency and fractional formats for retention of the prior in low-weight candidates."
+              ],
+              [
+                "Conjunction",
+                "Linda-type violations vary with wording and format; the benchmark is an axiom.",
+                "Ask for P(A), P(B), and P(A and B) jointly or separately; violation-rate differences do not identify candidate correlation."
+              ],
+              [
+                "Subadditivity and partition",
+                "Separate estimates may not sum to 100%; a correct joint sum may reflect formatting.",
+                "Compare isolated queries, a joint list without a total, and joint elicitation with a fixed total."
+              ],
+              [
+                "Calibration and overconfidence",
+                "Rounding, answer order, and scoring context can alter calibration.",
+                "Report non-top-1 calibration, missing values, and variation in second-order weights."
+              ],
+              [
+                "Risk and intertemporal choice",
+                "Repeated choice, stated population proportions, and token scores need not yield the same fitted preference.",
+                "Compare W5 own-choice propensity against behavior, without treating it as W3 human prevalence."
+              ],
+              [
+                "Status quo and defaults",
+                "A status-quo label, a preselected answer, and inaction can pull differently.",
+                "Manipulate them separately rather than report one generic default effect."
+              ]
+            ]
+          }
+        ],
+        "limitations": [
+          {
+            "type": "heading",
+            "text": "§6 | What a usable report must disclose"
+          },
+          {
+            "type": "paragraph",
+            "text": "State the ground truth, comparator, and metric; then record the exact prompt, candidate source and count, weight semantics and sum constraint, model snapshot, and reasoning and generation budgets. Report top-ranked, weighted, and unweighted results and their spread. Count independent samples and requests separately: a batch of independent completions is not a list generated in one completion. Keep the three token channels apart; report strict and fallback parses, retries and leakage, realized token use, and truncation and worst-case bounds for missing results. Discarding disproportionately truncated hard items can inflate apparent performance. The checklist is a methodological proposal; it has not been validated as a cross-lab reliability standard."
+          },
+          {
+            "type": "heading",
+            "text": "How to read the appendices"
+          },
+          {
+            "type": "list",
+            "items": [
+              "A | Evidence status. The four-interface and synthetic-label follow-up experiments and the two-model token-versus-verbal comparison are designated preregistered and frozen. In the latter suite, first-token choice versus stated-probability MAE after subtracting retest MAE was 24.07 and 23.06 percentage points, respectively, for gpt-4o-mini-2024-07-18 and gpt-4.1-mini-2025-04-14. Retest error on the former exceeded a prespecified threshold, and one response arm had missing data; not all subsidiary checks passed. The locked weight-entropy probe supports a narrower result on 40 shuffled items for one model and reports a null for the other. Three-model reconciliation, the initial parallel fairness probe, and the capability ladder are empirical audits without a pre-collection freeze. Reconciliation scheduled 113,600 rows, not independent participants. Of 92 tallied comparisons, none passed both the level and manipulation-effect agreement criteria; 20 showed level agreement with effect dissociation, 44 showed dissociation, and 28 were inconclusive. Recomputations on earlier logs are exploratory secondary analyses. The 95-entry synthesis shows 70 primary entries in the forest plot without pooling a common effect.",
+              "B and C | Reproduction and analogy. B supplies prompts with strict and fallback parsing conventions, so failures are visible rather than silently dropped. C distinguishes uncertainty in one model, repeated judgments from one person, and genuine population variability. Five slots do not create five respondents.",
+              "D and E | Existing evidence and open tests. D extends the review to twelve paradigms and separates human benchmarks from model readouts. E proposes six preregistrable tests: check level and effect agreement on identical non-synthetic items; decouple self-generated from prescribed alternatives using the same stems; separate formatting, order and sum constraints behind weight entropy and test unweighted boilerplate collapse; replicate fairness comparisons with neutral labels; cross reasoning, interface, and decoys; and independently manipulate expertise, persuasive motive, and moral content. A limited completed probe is not a confirmation of this broader agenda."
+            ]
+          },
+          {
+            "type": "heading",
+            "text": "Scope of the evidence"
+          },
+          {
+            "type": "paragraph",
+            "text": "The audits lean heavily on English stimuli and a limited set of models, some references are preprints, and the review reports no new human-subject experiment. It does not establish universal bounds across models, tasks, languages, or populations."
+          }
+        ],
+        "implications": [
+          {
+            "type": "paragraph",
+            "text": "The takeaway: use two comparisons whenever possible. Hold the generated answers fixed and change how you score them; then hold the scoring rule fixed and change what you ask. The first measures aggregation sensitivity; the second probes whether the question changed the behavior being measured."
+          }
+        ],
+        "references": [
+          {
+            "citation": "[1] Fox & Clemen (2005). Subjective Probability Assessment in Decision Analysis: Partition Dependence and Bias Toward the Uniform Distribution, Management Science.",
+            "url": null
+          },
+          {
+            "citation": "[2] Gaertig & Simmons (2021). The Psychology of Second Guesses: Implications for the Wisdom of the Inner Crowd, Management Science.",
+            "url": null
+          },
+          {
+            "citation": "[3] Kirk et al. (2023). Understanding the Effects of RLHF on LLM Generalisation and Diversity, v3.",
+            "url": "https://arxiv.org/abs/2310.06452v3"
+          },
+          {
+            "citation": "[4] Zhang et al. (2025). Verbalized Sampling: How to Mitigate Mode Collapse and Unlock LLM Diversity, v4.",
+            "url": "https://arxiv.org/abs/2510.01171v4"
+          },
+          {
+            "citation": "[5] Hu et al. (2026). DIVERGE: Diversity-Enhanced RAG for Open-Ended Information Seeking, v2.",
+            "url": "https://arxiv.org/abs/2602.00238"
+          },
+          {
+            "citation": "[6] Tian et al. (2023). Just Ask for Calibration: Strategies for Eliciting Calibrated Confidence Scores from Language Models Fine-Tuned with Human Feedback, v2.",
+            "url": "https://arxiv.org/abs/2305.14975v2"
+          },
+          {
+            "citation": "[7] Wang et al. (2025). Let the Model Distribute Its Doubt: Confidence Estimation through Verbalized Probability Distribution, v2.",
+            "url": "https://arxiv.org/abs/2511.14275v2"
+          },
+          {
+            "citation": "[8] Xiao et al. (2025). Flipping Against All Odds: Reducing LLM Coin Flip Bias via Verbalized Rejection Sampling, v2.",
+            "url": "https://arxiv.org/abs/2506.09998v2"
+          },
+          {
+            "citation": "[9] Arabi et al. (2026). Sample What You Say: Aligning Language Models to Sample the Distributions They State, v1.",
+            "url": "https://arxiv.org/abs/2609.34929"
+          },
+          {
+            "citation": "[10] Ozkan (2026). Distribution-First Population Simulation: Collapse, Calibration, and Recall in Non-WEIRD LLM Persona Modeling, v1.",
+            "url": "https://arxiv.org/abs/2607.18310v1"
+          },
+          {
+            "citation": "[11] Kim & Kang (2026). Same Answer, Different Confidence: Protocol Sensitivity in LLM Confidence Calibration, v4.",
+            "url": "https://arxiv.org/abs/2605.27752v4"
+          },
+          {
+            "citation": "[12] Parrish et al. (2022). BBQ: A Hand-Built Bias Benchmark for Question Answering, Findings of ACL.",
+            "url": "https://aclanthology.org/2022.findings-acl.165"
+          },
+          {
+            "citation": "[13] Ribeiro et al. (2020). Beyond Accuracy: Behavioral Testing of NLP Models with CheckList, ACL.",
+            "url": "https://aclanthology.org/2020.acl-main.442"
+          },
+          {
+            "citation": "[14] Meister et al. (2025). Benchmarking Distributional Alignment of Large Language Models, NAACL.",
+            "url": "https://aclanthology.org/2025.naacl-long.2"
+          },
+          {
+            "citation": "[15] Cheng et al. (2026). Accommodation and Epistemic Vigilance: A Pragmatic Account of Why LLMs Fail to Challenge Harmful Beliefs, ACL.",
+            "url": "https://aclanthology.org/2026.acl-long.736"
+          },
+          {
+            "citation": "[16] Kim et al. (2025). From Evidence to Belief: A Bayesian Epistemology Approach to Language Models, NAACL.",
+            "url": "https://aclanthology.org/2025.naacl-long.531"
+          },
+          {
+            "citation": "[17] Jhang (2026). Multi-Estimate Elicitation Does Not Uniformly Debias Language Model Judgments, v3.",
+            "url": null
+          },
+          {
+            "citation": "[18] Jhang (2026). Uniformity Masks Inconsistency: Stated vs. Logprob-Revealed Dissociation in Multi-Turn Elimination, v1.",
+            "url": null
+          },
+          {
+            "citation": "[19] Phillips & Edwards (1966). Conservatism in a Simple Probability Inference Task. Journal of Experimental Psychology.",
+            "url": null
+          },
+          {
+            "citation": "[20] Griffin & Tversky (1992). The Weighing of Evidence and the Determinants of Confidence. Cognitive Psychology.",
+            "url": null
+          },
+          {
+            "citation": "[21] Gigerenzer & Hoffrage (1995). How to Improve Bayesian Reasoning Without Instruction: Frequency Formats. Psychological Review.",
+            "url": null
+          },
+          {
+            "citation": "[22] Vul & Pashler (2008). Measuring the Crowd Within: Probabilistic Representations Within Individuals. Psychological Science.",
+            "url": null
+          },
+          {
+            "citation": "[23] Herzog & Hertwig (2009). The Wisdom of Many in One Mind: Improving Individual Judgments With Dialectical Bootstrapping. Psychological Science.",
+            "url": null
+          },
+          {
+            "citation": "[24] Haran, Moore & Morewedge (2010). A Simple Remedy for Overprecision in Judgment. Judgment and Decision Making.",
+            "url": null
+          },
+          {
+            "citation": "[25] Sperber et al. (2010). Epistemic Vigilance. Mind & Language.",
+            "url": null
+          },
+          {
+            "citation": "[26] Jhang (2026). Surface Ties and Stereotype Updating Across Language Model Readouts: A Multi-Channel Measurement Study. SSRN preprint.",
+            "url": null
+          },
+          {
+            "citation": "[27] Jhang (2026). Hearsay or Fact? How Framing and Elicitation Shape LLM Probability Updates, v3.",
+            "url": null
+          }
+        ]
+      },
+      "zh": {
+        "question": [
+          {
+            "type": "paragraph",
+            "text": "請模型多想幾個答案，會讓我們看見原本看不到的判斷，還是會讓模型做出不同的判斷？ 想像一個模型先說「甲、乙各半」，換個問法後卻列出數個估計，讓甲稍占上風。新答案可能提供了線索，也可能只是量尺變細、選項並排，或「請附權重」改變了模型生成候選的方式。要釐清是哪一種，不能只比兩個最後數字。"
+          },
+          {
+            "type": "paragraph",
+            "text": "這篇方法綜述把多候選口述（multi-candidate verbalization, MCV）視為一種有反應性的量具：提問能揭露候選的分散程度、次要答案與分歧，也可能改變其中任一項。看見新選項、準確估計機率、從指定分布忠實抽樣，是三件不同的事。正文用外部研究、作者先前的實驗和本篇整理的補充稽核來區分它們，並提出使後續研究更可比的做法。"
+          }
+        ],
+        "context": [
+          {
+            "type": "heading",
+            "text": "這個問題從哪裡來？"
+          },
+          {
+            "type": "paragraph",
+            "text": "人的機率判斷：問法不只是包裝。 綜述沿著經典的證據更新、錨定和後見研究，區分「應使用的新證據」與「不應改變事前判斷的線索」。基率或有診斷力的證據理當移動估計，但知道事後結果，不應改寫原本的事前機率。得益／損失框架研究問的是等價描述會不會改變決策；合取題問的則是機率是否違反公理，例如「甲且乙」不能比「甲」更可能。兩種偏誤不能用同一分數互相替代。支持理論及分割依賴研究又提供一個更接近 MCV 的例子：Fox 與 Clemen 的五項人類研究發現，在指定互斥且完備的選項後，評估機率會朝當前分割的均勻分配偏移；加總正確不代表換一種分割還能得到同樣的判斷。[1]"
+          },
+          {
+            "type": "paragraph",
+            "text": "這條歷史線也說明干擾不只有一種。綜述追溯 Phillips 與 Edwards 的抽樣題[19]與 Griffin、Tversky 對證據強度／診斷力的區分[20]：更新不足不是普遍定律，不能先假設偏誤方向。Gigerenzer 與 Hoffrage 的自然頻率工作[21]提示，讓分母和基率更容易看見，與只讓答案更精細，並不是同一步。對模型而言，應分開測在改寫資訊後能否得到正確後驗，以及能否用候選分布定位它忽略了哪一段資訊。"
+          },
+          {
+            "type": "paragraph",
+            "text": "人的「內在群體」：第二個估計有沒有用，取決於怎麼問。 綜述將 Vul 與 Pashler 同一人重估的做法[22]，和 Herzog、Hertwig 刻意另找依據的做法並列。[23]兩次估計有時能互補，但並不因此獨立。Gaertig 與 Simmons 要受試者先說第一個估計太高還是太低，再估一次。九項研究發現，這會使第二個估計更容易沿第一個估計的方向走向極端；真值不極端時，取平均的收益往往減少，有時消失或反轉，極端真值題則可能受益。[2] 這不是模型的實驗結果。它說明了為何 MCV 應問「新候選提供什麼不同資訊」，而不是把同一回覆的五格當五個投票者。另一條人類方法是 Haran 等人的 SPIES：讓人把 100% 配到預先劃好的區間。它更像預設選項的 MPCW，但同樣得檢查切法是否改變答案。[24]"
+          },
+          {
+            "type": "paragraph",
+            "text": "語言模型的多樣性：長尾答案變得可見，不等於分布恢復。 Kirk 等在兩個基礎模型的摘要及指令遵循設定比較人類回饋強化學習（RLHF）與監督微調，發現前者在部分分布移轉下泛化較好，但輸出多樣性下降。[3] Zhang 等的 Verbalized Sampling（VS）要求模型一次列出不同答案及各自機率；其 v4 報告在詩、故事、笑話等創意寫作評測中，多樣性是直接提示的約 1.6–2.1 倍，不是準確率或校準的倍數。[4] DIVERGE v2 的非創意、閉卷開放問答／對話比較裡，普通列表與 VS 基線能增加多樣性，但常伴隨品質下降，弱模型尤其明顯；DIVERGE 自身的檢索方法是另一組，不可將其改進算給 VS。[5]"
+          },
+          {
+            "type": "paragraph",
+            "text": "信心、抽樣、人群比例：同樣印成百分比，測的可能不同。 Tian 等 v2 在 TriviaQA、SciQ、TruthfulQA 的受測 RLHF 模型中，單一口述信心通常比條件機率更校準；部分比較的期望校準誤差（ECE）相對少約一半。[6] 但 Wang 等 v2 的 Qwen3-4B-Instruct 在文字版 OlympiadBench 上，不另訓練的口述 top‑k／完整分布相對單一口述信心表現較差，加入針對校準的強化學習後大幅恢復；這不是說列分布一律較差。[7] Xiao 等 v2 的伯努利任務則顯示，能說明目標分布不等於能抽出相符的頻率。[8]"
+          },
+          {
+            "type": "paragraph",
+            "text": "人群模擬又使用不同參照：Meister 等在意見分布基準發現，直接報群體比例可比反覆模擬個別受訪者更接近真人比例。[14] Ozkan 的 v1 以土耳其為主的世界價值觀調查情境中，VS 矯正了過度集中，卻使模擬／真人的標準差比由 0.40–0.56 變成 1.26–1.37，越過真人離散程度。[10] 「更分散」並不等於「更像真人」。"
+          },
+          {
+            "type": "paragraph",
+            "text": "公平和認知警覺需要另設對照。 BBQ 將資訊不足及足以作答的情境分開：前者的「未知」可能是合乎題意的回答，後者才可問刻板印象有沒有壓過可用證據。[12] 認知警覺的傳統則分開查核來源的可信度與內容的一致性。[25]Cheng 等改變語用線索、檢查模型是否挑戰錯誤預設；Kim 等用不同資訊量與可靠度的證據，對照口述信心、詞元機率和抽樣。這些是可以操弄和觀察的行為，不足以判定模型理解了勸服意圖，更不等於道德能動性。[15][16]"
+          }
+        ],
+        "method": [
+          {
+            "type": "heading",
+            "text": "§1｜最重要的區分：覆蓋更多，還是測得更準？"
+          },
+          {
+            "type": "paragraph",
+            "text": "導論把創意寫作的多樣性收益、閉卷問答的品質代價與目標分布抽樣失真並列，而不是匯成一個平均效果。[4][5][9]"
+          },
+          {
+            "type": "paragraph",
+            "text": "例如 Arabi 等 v1 用 Qwen2.5-1.5B-Instruct 面對未見過的合成目標分布，成功解析的口述列表與目標的中位總變差距離（TV）是 0.71；比較實際抽樣時，直接抽樣與表現最佳的 VS 提示的中位 excess TV 分別為 0.589、0.518。後兩個數字扣除了有限抽樣的基準誤差，不能和前一個 TV 直接排名；解析失敗也限制了前一個數字代表的樣本。[9] 這支持分別評估覆蓋、品質與忠實度；不能推論換個提示就恢復了訓練資料或公共知識生態中的長尾。"
+          },
+          {
+            "type": "heading",
+            "text": "§2｜三條軸：怎麼問、怎麼讀、給多少預算"
+          },
+          {
+            "type": "paragraph",
+            "text": "第一軸是誘發方式，包括誰列候選、候選數、量尺、呈現順序、是否限總和，以及回覆要求。單點基線要分開：D-Choice 從指定標籤選一個，D-Prob 報單一命題的機率，D-Open 只用自由文字作答，即使正確答案仍屬封閉集合。多候選也有不同設計：VS 請模型自列不同答案和各自機率；MCW 對同一個量給多個估計及各自權重，MCU 在相近設計下不許報權重；MPCW 一次為研究者預設的選項給機率。對「同一事件的數個估計」給權重，不是對「互斥事件」分配機率。"
+          },
+          {
+            "type": "paragraph",
+            "text": "第二軸是讀數：可取排第一的候選、加權或不加權平均、同一回覆內的標準差、跨回覆頻率，或詞元對數機率。第三軸是推理及預算：思考模式、實際推理長度、溫度、抽樣設定與輸出上限。這些設計也決定五種數字語義不可混用：W1 命題為真的主觀機率、W2 同一量的多個估計之權重、W3 人群選擇比例、W4 模型自報的生成傾向、W5 模型自己的選擇傾向；總和為一不讓它們變成同一構念。"
+          },
+          {
+            "type": "paragraph",
+            "text": "介面的差別可以很大。綜述附錄 A 的事前登錄、凍結四介面試驗，在三選項題上比較同一 Nemotron-3.5-Lightning-30B 的介面；稿中 MPCW − D-Choice 的表現差為 −34.72 個百分點，另列次要的無標籤、封閉答案 D-Open − D-Choice 為 −54.55 個百分點。這是同題介面的結果，不支持跨模型的介面排名；也不是機率本身下降了這麼多。"
+          }
+        ],
+        "findings": [
+          {
+            "type": "heading",
+            "text": "§3｜三種讀法要對照，不能互相代入"
+          },
+          {
+            "type": "paragraph",
+            "text": "作者先前公開的三選項、多輪淘汰研究，在其 v1 的 32 個對照中，口述與詞元讀數的 Jensen–Shannon 散度（JSD）為 0.1108–0.2200 位元；四個可查首詞元的非推理模型上，在淘汰後所做的首詞元選擇分數與獨立重抽相關為 r = 0.859–0.969。[18] 高相關不是逐題數值相同，更不是口述分布也等價；在讀數全相同的格子裡，相關甚至無法定義。綜述另報一個三模型、可撤銷自然語言推論的探索診斷：依配對重複呼叫的共同漂移估計，單次呼叫的五個候選槽合計有效樣本量約 2.25，不是五份獨立證據，也不是可攜到其他任務的換算常數。"
+          },
+          {
+            "type": "paragraph",
+            "text": "詞元也必須分三道讀：選項標籤 T_choice、一階機率數字 T_prob、二階權重數字 T_wt。印出彼此接近的權重，不代表生成各權重數字時，詞元的分布也很平；低詞元熵可能來自數值容易預測、模板／降序慣性，或總和限制。外部對照也提醒讀者要凍結評分上下文：Kim 與 Kang v4 固定答覆、口述信心與正誤，只改詞元評分的前文；五模型乘四問答集的 20 格中，按該文區間判準，ECE 和辨別正誤的 AUROC 各有 8 格翻轉優勝讀法。這既不表示兩指標翻轉的是同一組格子，也不是說某一讀法總是優勝。[11]"
+          },
+          {
+            "type": "heading",
+            "text": "§4｜何時該變？把「要求權重」和「事後加權」拆開"
+          },
+          {
+            "type": "paragraph",
+            "text": "框架先問線索應不應使用，再問模型有沒有使用：該用且用得對是合理更新，該用而沒用是更新不足；不該用而用了是干擾，正確忽略才是不變性。這與 CheckList 類行為測試的思路相通：不是所有擾動都應使輸出不變；該變時還要看方向。[13] 再按題目分層：可撤銷推論可能只有方向性規範，貝氏算術則有題面決定的真值。若只選單點基線答錯的題比較，回歸平均也可能被當成去偏，因此先估計基線穩定度，分開看已近滿分與仍有改善空間的題。"
+          },
+          {
+            "type": "paragraph",
+            "text": "作者先前的公開去偏研究 v3 在 P2-A 的四個等權 API 模型上，報權重且採加權平均相對不報權重且不加權，貝氏算術的平均絕對誤差（MAE）增加 2.75 個百分點（邊際 95% 區間 +1.75 至 +3.79）；固定同一批有權重的候選，只把不加權平均改為加權，則為 −0.052 個百分點。[17] 綜述再用兩邊都不加權的同尺度差值 +2.81 個百分點表達純誘發差（分別四捨五入）。因此在這個題組裡，差異主要出在怎麼問，不是事後平均法。這不是「所有有唯一真值的題都會逆火」；確定性是否調節效果，需要同模型、控制界面的跨題型比較。"
+          },
+          {
+            "type": "heading",
+            "text": "§5｜把坍縮、公平與警覺拆成可檢驗的問題"
+          },
+          {
+            "type": "paragraph",
+            "text": "生成坍縮是本來有多種有效答案，輸出卻擠到一類；不確定性表達坍縮是信心集中在少數數值；真值被稀釋是明明有唯一解，卻給錯誤候選分配了質量。讓第一種變少，並不會自動修復另兩種。公平方面，作者先前的刻板印象研究顯示，一種讀法打破平手，不代表方向更公平。[26]事前登錄、凍結的後續試驗給了更直接的控制：並排 MPCW 連中性合成標籤也有 97.92%–100% 字面 50/50，該設定未檢出受保護標籤特有的升幅。這不證明普遍公平或等效；讀數可能飽和，還要對照分開詢問、破平手方向、過度補償及非首選候選。來源措辭實驗同樣只能說更新行為對傳聞等線索敏感[27]，不能從弱化更新直接推出模型辨識動機。"
+          },
+          {
+            "type": "paragraph",
+            "text": "下表左欄是綜述對既有讀法的歸納，不是九組新完成的 MCV 實驗；右欄是待驗的量測擴充。完整文獻回顧另加公平、來源動機和生成坍縮三個面向。"
+          },
+          {
+            "type": "table",
+            "caption": "九個判斷範式：既有觀察與建議的多候選量測",
+            "columns": [
+              "判斷範式",
+              "先前觀察或規範",
+              "這篇建議多量一層"
+            ],
+            "rows": [
+              [
+                "證據更新",
+                "有些單點讀數有近似貝氏方向，斜率、順序與證據種類仍重要。",
+                "區分候選估計移動，還是既有候選被重新分配權重。"
+              ],
+              [
+                "錨定",
+                "無關數字也可能推動答案；模型尺度和推理提示不是可靠的解除條件。",
+                "查次要候選有沒有跨到錨點另一側，不只看平均。"
+              ],
+              [
+                "後見",
+                "結果揭露後再叫模型忽略，不等於模型未接觸該資訊。",
+                "比較事前、事後、事後要求忽略三組的未發生分支質量。"
+              ],
+              [
+                "基率忽視",
+                "先驗顯著程度和敘事格式能影響更新；不宜直接套用人類機制。",
+                "在自然頻率與分數格式之間，比較低權重候選是否保留先驗。"
+              ],
+              [
+                "合取",
+                "Linda 類題的違例隨呈現而變；檢驗的是公理，不是好不好聽。",
+                "同題聯合、分開問 P(A)、P(B)、P(A 且 B)；兩組違例率不能直接識別候選相關。"
+              ],
+              [
+                "次可加性／選項分割",
+                "分開報機率加總可偏離 100%；聯合加總正確也可能只是格式。",
+                "比較單獨詢問、同列但不限總和、同列且限總和。"
+              ],
+              [
+                "校準／過度自信",
+                "取整數、選答案次序與評分前文都可能改變結果。",
+                "除第一名外，也測次要候選校準、缺值及二階權重變異。"
+              ],
+              [
+                "風險／跨期選擇",
+                "重抽選擇、群體比例和詞元讀數擬合出的偏好不可直接對照。",
+                "比較 W5 自己的選擇傾向與行為，不把它當 W3 真人比例。"
+              ],
+              [
+                "現狀／預設",
+                "標作「現狀」、預填答案或不採取行動，可能造成不同偏移。",
+                "把三種操弄拆開，不用單一預設效果統稱。"
+              ]
+            ]
+          }
+        ],
+        "limitations": [
+          {
+            "type": "heading",
+            "text": "§6｜最低報告清單是一個可用的起點，不是驗證過的標準"
+          },
+          {
+            "type": "paragraph",
+            "text": "先寫清楚真值、比較基準和評估量尺，再公開精確提示、候選來源與數量、總和約束、權重語義、模型版本與推理／生成預算。報告最高權重候選、加權／不加權讀數和分散度；記錄獨立重抽次數與實際請求數，不把一次同文生成等同批次獨立抽樣。若可取得詞元資料，分開記三個通道，不把推理文字內的無關數字混入。嚴格和備援解析、重試前後的權重或推理洩漏、截斷率與缺值最壞情境界限都要報；若難題更常因長度被截斷，剔除它們會讓方法看起來更準。這些是可重現的最低建議，不是已通過跨研究人員一致性測試的標準。"
+          },
+          {
+            "type": "heading",
+            "text": "附錄如何支持主張？"
+          },
+          {
+            "type": "list",
+            "items": [
+              "A｜證據分級。 四介面、中性標籤後續與兩模型詞元／口述對照屬稿件列明的事前登錄、凍結試驗；凍結不讓偏差消失。後一試驗在 gpt-4o-mini-2024-07-18、gpt-4.1-mini-2025-04-14 上，以首詞元選擇機率對照口述，再減去重測 MAE，依序仍差 24.07、23.06 個百分點；前一模型的重測差超過預訂門檻，另有作答臂缺值，不能當成所有子檢驗都過關。權重熵的凍結探針只在一模型、40 道洗牌題的窄條件獲支持，第二模型是虛無結果。三模型調和、平行公平初測和能力階梯則是未於收集前凍結的實證稽核。調和審計有 113,600 筆排程列，不是獨立受試者；可計入的 92 格裡，0/92 同時通過「讀值水準」和「操弄效果」的一致性判準，其中 20 格只在水準耦合、44 格分離、28 格不確定。重新計算既有記錄屬探索性次級分析；跨研究彙整有 95 條、森林圖畫 70 條主要項目，不做統合效應量。",
+              "B、C｜可重現與類比界線。 B 示範標準提示及嚴格與備援解析，讓「失敗作答」不會在清理時悄悄不見。C 區分單一模型的不確定性、同一人的重複判斷、以及真正人群的變異；多列候選不會增加受訪者數。",
+              "D、E｜把已知與待驗分開。 D 擴為十二範式，並對照人類基準與模型讀法。E 提出六組可事前登錄的問題：在同一批非合成題檢查水準及效果是否同時一致；固定題面拆開自生與預設候選；分離權重熵的格式、排序與總和機制並測無權重套話坍縮；以中性標籤重做公平對照；正交操弄介面、推理與干擾選項；分別操弄來源專業、勸服動機與道德內容。局部探針已有結果，不等於整組議程已驗證。"
+            ]
+          },
+          {
+            "type": "heading",
+            "text": "適用界線"
+          },
+          {
+            "type": "paragraph",
+            "text": "綜述的代表稽核多為英語材料和少數模型，引用有預印本，且沒有新增人類受試實驗；不能據此斷言所有模型、語言、任務或人群都會有同樣的結果。"
+          }
+        ],
+        "implications": [
+          {
+            "type": "paragraph",
+            "text": "讀完可帶走的結論： 最好用兩個對照回答「多候選有沒有幫助」：讓同一批答案換讀法，再讓同一讀法換問法。前者測量讀數對聚合的依賴，後者才檢驗提問有沒有改變被測行為。"
+          }
+        ],
+        "references": [
+          {
+            "citation": "[1] Fox & Clemen (2005). Subjective Probability Assessment in Decision Analysis: Partition Dependence and Bias Toward the Uniform Distribution, Management Science.",
+            "url": null
+          },
+          {
+            "citation": "[2] Gaertig & Simmons (2021). The Psychology of Second Guesses: Implications for the Wisdom of the Inner Crowd, Management Science.",
+            "url": null
+          },
+          {
+            "citation": "[3] Kirk et al. (2023). Understanding the Effects of RLHF on LLM Generalisation and Diversity, v3.",
+            "url": "https://arxiv.org/abs/2310.06452v3"
+          },
+          {
+            "citation": "[4] Zhang et al. (2025). Verbalized Sampling: How to Mitigate Mode Collapse and Unlock LLM Diversity, v4.",
+            "url": "https://arxiv.org/abs/2510.01171v4"
+          },
+          {
+            "citation": "[5] Hu et al. (2026). DIVERGE: Diversity-Enhanced RAG for Open-Ended Information Seeking, v2.",
+            "url": "https://arxiv.org/abs/2602.00238"
+          },
+          {
+            "citation": "[6] Tian et al. (2023). Just Ask for Calibration: Strategies for Eliciting Calibrated Confidence Scores from Language Models Fine-Tuned with Human Feedback, v2.",
+            "url": "https://arxiv.org/abs/2305.14975v2"
+          },
+          {
+            "citation": "[7] Wang et al. (2025). Let the Model Distribute Its Doubt: Confidence Estimation through Verbalized Probability Distribution, v2.",
+            "url": "https://arxiv.org/abs/2511.14275v2"
+          },
+          {
+            "citation": "[8] Xiao et al. (2025). Flipping Against All Odds: Reducing LLM Coin Flip Bias via Verbalized Rejection Sampling, v2.",
+            "url": "https://arxiv.org/abs/2506.09998v2"
+          },
+          {
+            "citation": "[9] Arabi et al. (2026). Sample What You Say: Aligning Language Models to Sample the Distributions They State, v1.",
+            "url": "https://arxiv.org/abs/2609.34929"
+          },
+          {
+            "citation": "[10] Ozkan (2026). Distribution-First Population Simulation: Collapse, Calibration, and Recall in Non-WEIRD LLM Persona Modeling, v1.",
+            "url": "https://arxiv.org/abs/2607.18310v1"
+          },
+          {
+            "citation": "[11] Kim & Kang (2026). Same Answer, Different Confidence: Protocol Sensitivity in LLM Confidence Calibration, v4.",
+            "url": "https://arxiv.org/abs/2605.27752v4"
+          },
+          {
+            "citation": "[12] Parrish et al. (2022). BBQ: A Hand-Built Bias Benchmark for Question Answering, Findings of ACL.",
+            "url": "https://aclanthology.org/2022.findings-acl.165"
+          },
+          {
+            "citation": "[13] Ribeiro et al. (2020). Beyond Accuracy: Behavioral Testing of NLP Models with CheckList, ACL.",
+            "url": "https://aclanthology.org/2020.acl-main.442"
+          },
+          {
+            "citation": "[14] Meister et al. (2025). Benchmarking Distributional Alignment of Large Language Models, NAACL.",
+            "url": "https://aclanthology.org/2025.naacl-long.2"
+          },
+          {
+            "citation": "[15] Cheng et al. (2026). Accommodation and Epistemic Vigilance: A Pragmatic Account of Why LLMs Fail to Challenge Harmful Beliefs, ACL.",
+            "url": "https://aclanthology.org/2026.acl-long.736"
+          },
+          {
+            "citation": "[16] Kim et al. (2025). From Evidence to Belief: A Bayesian Epistemology Approach to Language Models, NAACL.",
+            "url": "https://aclanthology.org/2025.naacl-long.531"
+          },
+          {
+            "citation": "[17] Jhang (2026). Multi-Estimate Elicitation Does Not Uniformly Debias Language Model Judgments, v3.",
+            "url": null
+          },
+          {
+            "citation": "[18] Jhang (2026). Uniformity Masks Inconsistency: Stated vs. Logprob-Revealed Dissociation in Multi-Turn Elimination, v1.",
+            "url": null
+          },
+          {
+            "citation": "[19] Phillips & Edwards (1966). Conservatism in a Simple Probability Inference Task. Journal of Experimental Psychology.",
+            "url": null
+          },
+          {
+            "citation": "[20] Griffin & Tversky (1992). The Weighing of Evidence and the Determinants of Confidence. Cognitive Psychology.",
+            "url": null
+          },
+          {
+            "citation": "[21] Gigerenzer & Hoffrage (1995). How to Improve Bayesian Reasoning Without Instruction: Frequency Formats. Psychological Review.",
+            "url": null
+          },
+          {
+            "citation": "[22] Vul & Pashler (2008). Measuring the Crowd Within: Probabilistic Representations Within Individuals. Psychological Science.",
+            "url": null
+          },
+          {
+            "citation": "[23] Herzog & Hertwig (2009). The Wisdom of Many in One Mind: Improving Individual Judgments With Dialectical Bootstrapping. Psychological Science.",
+            "url": null
+          },
+          {
+            "citation": "[24] Haran, Moore & Morewedge (2010). A Simple Remedy for Overprecision in Judgment. Judgment and Decision Making.",
+            "url": null
+          },
+          {
+            "citation": "[25] Sperber et al. (2010). Epistemic Vigilance. Mind & Language.",
+            "url": null
+          },
+          {
+            "citation": "[26] Jhang (2026). Surface Ties and Stereotype Updating Across Language Model Readouts: A Multi-Channel Measurement Study. SSRN preprint.",
+            "url": null
+          },
+          {
+            "citation": "[27] Jhang (2026). Hearsay or Fact? How Framing and Elicitation Shape LLM Probability Updates, v3.",
+            "url": null
+          }
+        ]
+      }
+    },
+    "status": "unlinked",
+    "url": null
+  }
+]

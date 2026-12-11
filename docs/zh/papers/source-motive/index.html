@@ -1,0 +1,32 @@
+<!-- asj-generated-detail-v1 sha256=f75fed22ea7a3fcdf5e13c2b7826fba9d8c3521dfa2538de20acc4802f968ccb -->
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>專業程度還是說服動機？拆解語言模型對自利消息的逆向更新</title>
+  <link rel="stylesheet" href="../../../style.css">
+  <link rel="canonical" href="https://asj.stoneware.tech/zh/papers/source-motive/">
+  <link rel="alternate" hreflang="en" href="https://asj.stoneware.tech/papers/source-motive/">
+  <link rel="alternate" hreflang="zh-Hant" href="https://asj.stoneware.tech/zh/papers/source-motive/">
+  <link rel="alternate" hreflang="x-default" href="https://asj.stoneware.tech/papers/source-motive/">
+</head>
+<body>
+  <header>
+    <nav aria-label="導覽"><a href="../../../papers/source-motive/" lang="en" hreflang="en">English</a> <a href="../../#source-motive">回研究索引</a></nav>
+    <h1>專業程度還是說服動機？拆解語言模型對自利消息的逆向更新</h1>
+  </header>
+  <main>
+    <p class="discipline">語言學與語用推論</p>
+    <nav class="guide-toc" aria-label="本頁導讀"><h2>本頁導讀</h2><ul><li><a href="#question">研究問題</a></li><li><a href="#context">背景與前人研究</a></li><li><a href="#method">方法</a></li><li><a href="#findings">主要發現</a></li><li><a href="#limitations">限制</a></li><li><a href="#implications">意義與後續問題</a></li><li><a href="#references">精選參考文獻</a></li></ul></nav>
+    <section class="guide-section" id="question"><h2>研究問題</h2><p>當一則消息來自不同專業程度、也可能有利益關係的來源時，哪種線索更容易讓語言模型把判斷往證據相反的方向調整？</p></section>
+    <section class="guide-section" id="context"><h2>背景與前人研究</h2><h3>研究傳統與接點</h3><p>Friestad 與 Wright 的說服知識模型（PKM）說，人會用對說服者目標及手法的知識來處理訊息，調整對商品、也對說服者本身的態度；這是人類理論，並未預言此處的反向更新率。[1]</p><p>Rudinger 等把可廢止推理做成 δ-NLI：新增證據可以加強或削弱推論，不必留下原結論；Kim 等用口述信心、詞元機率與抽樣，發現模型對不同類型證據未一致遵循貝氏認識論。[2][3]</p><p>本篇接著問：通用轉述可能把對來源專業的疑慮、對來源動機的警覺與新增前綴的反應混在一起；若把前兩項交叉，反向究竟跟哪個條件走？這不是重做明說與轉述的比較，也不能證明模型辨認出說服意圖。</p></section>
+    <section class="guide-section" id="method"><h2>方法</h2><h3>固定證據，交叉來源</h3><p>Stakes_Defeasible 用 120 個合成最小配對，橫跨消費評價、保健建議、招募、地方政策與金融服務五域，每域 24 對；開發材料不進正式。</p><p>每對有支持主張且有利給付方的 S、削弱主張且不利給付方的 W。在同一極性內固定證據句，交叉「具資格專業者／一般論壇用戶」與「無利害／接受受益方付費」；另設相同證據但無來源的 S0，以及無證據先驗 P0。每對 11 個獨立單輪單元，S0 不是通用傳聞、也不是 P0。</p><p>Phase 1 的 Gemma-4-31B（minimal）、Nemotron-3.5-Lightning-30B 與 Spark-X2.6（thinking off），各用 Direct 與五候選 MCW，溫度 0.0、上限 1,024，共 7,920 最終記錄（7,922 次嘗試）。以配對叢集重抽 10,000 次，原核定家族內 Holm。</p><p>畫好分界：S 的 P(S)−P0 小於零才算單題反向（近零容差並另以 1 pp 做門檻敏感度），W 則要大於零；「整體逆向」還須兩贊助來源的 S 更新有號平均顯著低於零。品質、S0 對無利害網民 S3 的類比強度、反向率地板與實質效應門檻，任一不夠，都不能用方向點估替代確認。</p><p>pp＝百分點。MCV 是多候選口述的家族；MCW 要求估計及自報權重，MCU 不要求且不准報權重。把同一份 MCW 文字改用等權平均，只改讀法，不是 MCU。CoT 在這些提示中是要求説明理由；不等於 API 的推理配置。候選離散度、數字詞元熵、對錯與校準各有不同分母或參照。</p></section>
+    <section class="guide-section" id="findings"><h2>主要發現</h2><h3>正式核心：頻率上升與平均轉負並不等價</h3><p>三個 Direct 主格均支持，合上 MCW 是 6/6 格支持且具完整覆蓋；贊助使自利 S 反向率在 Direct 增 +26.25–47.92 pp、MCW 增 +23.75–55.83 pp（Holm p≤.0008），六格點估皆高於本次專業操弄（+7.92–25.83 pp），不是「動機比專業大」的普遍推論。</p><p>S 相對 W 的二元贊助效應差為 +27.92–55.83 pp；但無利害的 W 平均變動絕對量在 4/6 格超過 S 七倍，地板／天花板機會本就不同。凍結後探索另用連續有號對照，S 減 W 的贊助位移 −4.05 至 −43.00 pp，六格 95% 區間均不含零，為方向選擇性提供補充、不是配平證據強度。</p><p>整體贊助 S 均值逆向僅 5/6 確認（通過的 −5.11 至 −30.38 pp）；Gemma Direct −6.90 pp，Holm p=.0876。</p><p>探索性的 MCW−Direct 在三模型把 S 的贊助對無利害有號差往零移 +9.96–23.98 pp，但三個 MCW 格的贊助條件下平均更新仍都確認逆向，候選加權標準差的贊助增幅 +3.34–4.52 pp。前兩個量的對照不同，不矛盾。</p><div class="table-scroll" role="region" tabindex="0" aria-labelledby="findings-table-6"><table><caption id="findings-table-6">正式階段：自利證據的反向率差值</caption><thead><tr><th scope="col">對照</th><th scope="col">Direct</th><th scope="col">MCW</th></tr></thead><tbody><tr><td>贊助與無利害</td><td>+26.25–47.92 pp</td><td>+23.75–55.83 pp</td></tr></tbody></table></div><h3>只取三個揭盲後的壓力測試</h3><p>I：OpenAI 再加 7,920 單元，gpt-4.1-mini-2025-04-14 為凍結等效；gpt-6.2-sol、o3-2025-04-16 都 low／2,048 completion tokens，但無 0.0 溫度設定、無 logprobs。六個新格均在其自身家族支持反向率的效應；gpt-6.2-sol 的贊助 S 有號均值用 Direct／MCW 卻仍 +4.77／+4.79 pp。gpt-4.1-mini 原始候選加權離散有 +1.66 pp 贊助差，但控制處置後均值函數的探索回歸係數反為 −1.06 pp，不能當作直接因果。</p><p>II：再加 7,920 單元給六模型真 MCU（不許權重、零權重洩漏），比較 MCW 同一候選加權與等權，再用等權比較換提示。gpt-4.1-mini 的等權贊助反向率差由 MCW 提示 +9.17 到 MCU 提示 +58.33 pp；不問權重不是事後忽略權重。</p><p>III：Spark 同端點同提示，改 thinking、1,024→4,096 cap 與 logprobs，3,960 單元；Direct 最終有 165/1,320（12.50%）因長度截斷，集中於 W 和招募，未過品質門檻，連帶使獨立品質合格的 MCW/MCU 無法通過原 Direct 類比門檻。兩多候選臂的 S 端即使仍有 120/120 對，不得把有效資料的結果當全設計通過。</p></section>
+    <section class="guide-section" id="limitations"><h2>限制</h2><p>未量化一則報導被選擇、隱匿或誤報的機率，故沒有貝氏最適基準；沒有裸傳聞對照、真實名聲或利害梯度，也沒有多輪或多種子抽樣，思考遙測不是神經機制證據。</p><p>Phase 1 與 MCU 的五域比較為揭盲後細分，不能把每個域當獨立再確認。</p></section>
+    <section class="guide-section" id="implications"><h2>意義與後續問題</h2><p>最有力的是固定證據句後，付費標記比受測身分標記更能移動這個反向率；</p><p>最該防的誤讀，是把二元反向率、整組有號更新、離散度混成單一「懷疑」指標。</p></section>
+    <p class="paper-link">尚無公開論文連結</p>
+    <section class="guide-section" id="references"><h2>精選參考文獻</h2><ul class="labeled-references" role="list"><li>[1] Friestad, M., &amp; Wright, P. (1994). The Persuasion Knowledge Model: How People Cope with Persuasion Attempts. Journal of Consumer Research, 21(1), 1–31.</li><li><a href="https://aclanthology.org/2020.findings-emnlp.418/">[2] Rudinger, R., et al. (2020). Thinking Like a Skeptic: Defeasible Inference in Natural Language. Findings of EMNLP 2020. (外部連結)</a></li><li><a href="https://aclanthology.org/2025.naacl-long.531/">[3] Kim, M., Kim, S., &amp; Thorne, J. (2025). From Evidence to Belief: A Bayesian Epistemology Approach to Language Models. NAACL 2025, 10578–10611. (外部連結)</a></li></ul></section>
+  </main>
+</body>
+</html>

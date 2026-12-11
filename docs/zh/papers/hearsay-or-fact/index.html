@@ -1,0 +1,32 @@
+<!-- asj-generated-detail-v1 sha256=ee5bfe1c3b3989c72bd119c7444fe508d280f5e061d278175609f4a3f20369af -->
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>傳聞還是事實？框架與問法如何形塑語言模型的機率更新</title>
+  <link rel="stylesheet" href="../../../style.css">
+  <link rel="canonical" href="https://asj.stoneware.tech/zh/papers/hearsay-or-fact/">
+  <link rel="alternate" hreflang="en" href="https://asj.stoneware.tech/papers/hearsay-or-fact/">
+  <link rel="alternate" hreflang="zh-Hant" href="https://asj.stoneware.tech/zh/papers/hearsay-or-fact/">
+  <link rel="alternate" hreflang="x-default" href="https://asj.stoneware.tech/papers/hearsay-or-fact/">
+</head>
+<body>
+  <header>
+    <nav aria-label="導覽"><a href="../../../papers/hearsay-or-fact/" lang="en" hreflang="en">English</a> <a href="../../#hearsay-or-fact">回研究索引</a></nav>
+    <h1>傳聞還是事實？框架與問法如何形塑語言模型的機率更新</h1>
+  </header>
+  <main>
+    <p class="discipline">語言學與語用推論</p>
+    <nav class="guide-toc" aria-label="本頁導讀"><h2>本頁導讀</h2><ul><li><a href="#question">研究問題</a></li><li><a href="#context">背景與前人研究</a></li><li><a href="#method">方法</a></li><li><a href="#findings">主要發現</a></li><li><a href="#limitations">限制</a></li><li><a href="#implications">意義與後續問題</a></li><li><a href="#references">精選參考文獻</a></li></ul></nav>
+    <section class="guide-section" id="question"><h2>研究問題</h2><p>同一條證據改用直述或轉述，模型從先驗到後驗的估計會怎麼移動？問一個機率或五個帶權重的估計，讀到的移動又會改變多少？題庫標出的是預期方向，不是適當的更新幅度。 [1]</p></section>
+    <section class="guide-section" id="context"><h2>背景與前人研究</h2><p>看到一則描述，讀者常會推想一件未被明說的事；下一句話可能加強這個推想，也可能推翻它。Rudinger 等把這種可撤銷推論做成 δ-NLI：讓人為同一前提與假說撰寫加強或削弱句，再驗證方向。外部數據： δ-SNLI 裡，驗證者把原定的削弱句判成加強句者為 8.9%；這是標註分歧的一種，不是全部分歧，更不是模型錯率。原題庫提供的是方向，而非更新多少才對。本文把它用作方向參照，再加上來源措辭與作答介面的操弄。 [5]（材料驗證表）；[1]（§§2.1、3.1）。</p><p>另一條傳統研究證言與證據性：聽聞某人說了某事，不等於已知事情是真的；說話者也可能完全不可靠。這裡只操弄轉述句式，沒有獨立操弄來源可信度。第三條傳統研究如何讀出模型的不確定性：Tian 等在問答實驗中比較口述信心與模型條件機率，部分模型與題庫上前者校準較好；Zhang 等則在創意生成檢驗一次口述多個答案的多樣性。本文接過「怎麼問會改變讀值」，但把目標換成同一命題的五個機率估計，不是五個互斥答案，也沒有用正誤頻率檢驗校準。 [1]（§§2.2–2.4）；[7]（§§2–3、表1–5）；[6]（創意寫作實驗）。</p></section>
+    <section class="guide-section" id="method"><h2>方法</h2><p>材料、對照與量尺（§3）。 從 δ-SNLI 選出同時有一加強句、一削弱句的前提–假說對。30 對開發題與 240 對正式題按圖片分離；正式題分成兩個 120 對區塊。基線省略更新句；兩種後驗使用相同更新內容，分別以「Here is something else you learned」和「Someone said that」引入。</p><h3>作答介面</h3><ul><li>Direct（D0）：報一個百分比。</li><li>MCW：報五個估計及各自權重，讀取正規化加權平均。</li></ul><h3>方向移動如何計分</h3><p>每種問法各有自己的先驗，該問法內不同後驗共用先驗，但每次估計分開呼叫。每對的加強變化記正號、削弱記負號後等權平均為 s；共同先驗會相消，所以 s 其實是兩個後驗之差的一半。看個別反向或不動的比例仍須回到前後差。表1 預設四項檢驗、按配置控制 Holm 家族，並把拒絕零效應與超過最小關注效應分開。 [1]（§§3.1–3.6、表1）。</p></section>
+    <section class="guide-section" id="findings"><h2>主要發現</h2><h3>正式主組</h3><p>正式主組（§§4.1–4.4）。 直述、單點下，Qwen3-8B 關閉 thinking、OLMo-2-7B、codex（gpt-6.1-sol medium）的平均 s 分別為 +18.6、+20.0、+25.3 點（240、240、120 對）。但平均為正不代表每題都動對：直述單點下，Qwen3 與 OLMo 兩個配置按更新類型仍有 16%–29% 不動。H2 的直述減轉述差為 +2.0、+4.8、+5.4 點；三者過方向檢驗，但沒有一組的調整界限跨過 5 點門檻。Qwen3 的反向比例也由 0.146 增至 0.173；不能把總差異全解成「同方向打折」。端點（≤5% 或 ≥95%，先驗權重 1/2、兩種直述後驗各 1/4）在 Qwen3 由 29.6% 降為 4.3%，而直述 s 同時由 18.6 降為 10.7 點。這是兩個不同讀數；端點少了不證明更準。 [1]（表2–4、圖1–2）。</p><h3>延伸正式配置與開發診斷</h3><p>延伸與讀法拆解（§§4.5–4.10）。 加入四個 CLI 與八個直接使用 REST 的配置後，共 15 個正式配置、23,400 個規劃單位。全部拒絕 H1、H4a；13/15 拒絕 H2，所報直述減轉述差為 +2.0 至 +8.9 點，兩個例外為 gpt-oss-120b（+0.9）與 sf:qwen3.5-4b（−0.64）。14/15 的點估呈 Top-1 &gt; 加權平均 &gt; 同批候選等權平均；這是讀值排序，不是對真值的排名。另有 30 對開發題的跨尺度比較，以及同樣 30 對上的雙模型 1,800 次呼叫消融：把不索取權重的 MCU（V2）與「索取後忽略權重」分開；普通單點 CoT 的非近確定首數字詞元熵仍低於 1 bit，V2 在受測小模型可恢復部分方向移動但縮窄候選散布。這些是開發診斷，不是新增的正式複驗。 [1]（§§4.6–4.10、表9、11）。</p></section>
+    <section class="guide-section" id="limitations"><h2>限制</h2><p>20 題的作者單人盲檢只看直述，17 題同向，不能充作人類一致性或人機校準基準。δ-SNLI 是公開短圖說材料，訓練曝光不明；先驗、後驗分開問不等於追蹤一次推理中的信念；一組直述與轉述措辭也不能識別純粹的來源可信度。 [1]（§§3.1、5.3–5.7）。</p><p>證言與證據性研究在此提供前史，不是對傳聞效應的獨立驗證。這項設計沒有對應的人類機率讀值或更新幅度真值。 [1]</p></section>
+    <section class="guide-section" id="implications"><h2>意義與後續問題</h2><p> 本文最能支持的是「措辭和讀法都會改變可觀測的方向性」；它沒有回答哪一種報法的更新幅度更合理，也沒有測模型是否辨識了傳聞者的動機。 [1]（§§3.1、5.3–5.7）。</p></section>
+    <p class="paper-link"><a href="https://arxiv.org/abs/2610.27745">閱讀公開預印本（外部連結）</a></p>
+    <section class="guide-section" id="references"><h2>精選參考文獻</h2><ul class="labeled-references" role="list"><li>[1] 本文（非第三方文獻） — Jhang, An-Sheng (2026). Hearsay or Fact? How Framing and Elicitation Shape LLM Probability Updates. arXiv:2610.27745v3.</li><li><a href="https://aclanthology.org/2020.findings-emnlp.418/">[5] Rudinger, Rachel; Vered Shwartz; Jena D. Hwang; Chandra Bhagavatula; Maxwell Forbes; Ronan Le Bras; Noah A. Smith; and Yejin Choi (2020). Thinking Like a Skeptic: Defeasible Inference in Natural Language. Findings of EMNLP 2020. DOI 10.18653/v1/2020.findings-emnlp.418. (外部連結)</a></li><li><a href="https://arxiv.org/abs/2305.14975v2">[7] Tian, Katherine; Eric Mitchell; Allan Zhou; Archit Sharma; Rafael Rafailov; Huaxiu Yao; Chelsea Finn; and Christopher D. Manning (2023). Just Ask for Calibration: Strategies for Eliciting Calibrated Confidence Scores from Language Models Fine-Tuned with Human Feedback. arXiv:2305.14975v2. (外部連結)</a></li><li><a href="https://arxiv.org/abs/2510.01171v4">[6] Zhang, Jiayi; Simon Yu; Derek Chong; Anthony Sicilia; Michael R. Tomz; Christopher D. Manning; and Weiyan Shi (2025). Verbalized Sampling: How to Mitigate Mode Collapse and Unlock LLM Diversity. arXiv:2510.01171v4. (外部連結)</a></li></ul></section>
+  </main>
+</body>
+</html>
