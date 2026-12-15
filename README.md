@@ -11,6 +11,8 @@ python3 -B build.py
 
 `build.py` 讀同目錄的 `papers.json`，產生 `docs/index.html`、`docs/zh/index.html` 及每篇的雙語詳頁 `docs/papers/<slug>/index.html`、`docs/zh/papers/<slug>/index.html`。頁面只使用相對導覽和樣式路徑，可置於 GitHub Pages 的專案子路徑。列表上方的學科索引分組提供篇目捷徑，不改變主列表的陣列順序。請修改產生器而非生成頁；樣式在 `docs/style.css` 維護。目前資料含作者核准的九筆首發作品，兩語首頁各列九篇並各有九個詳頁。自動化測試的最小探針不進入 `papers.json` 或 `docs/`，也不可用於 HTTP 預覽。
 
+互動熱圖由同目錄的 `heatmap.html` 單一範本生成 `docs/heatmap/index.html` 和 `docs/zh/heatmap/index.html`。請修改範本後重建，不直接編輯生成頁。兩語首頁導覽各連至同語熱圖，熱圖以相對連結切換語言或返回同語列表。圖表與說明視窗需要 JavaScript，不載入外部資源。建置會在寫頁前核對熱圖路徑與生成標記；若已有手寫、改動或衝突檔案，先確認來源，不直接覆寫。
+
 ## 資料契約與驗收
 
 只在作者逐篇核准後，將已核對的資料加入 `papers.json`。每筆精確使用 `slug`、`discipline`、`title_en`、`title_zh`、`summary_en`、`summary_zh`、`details`、`status`、`url`；陣列順序就是主列表顯示順序。Slug 須唯一，僅用小寫英數和單一連字號分隔。雙語題名、首頁簡介及詳頁內容均必填，使用純文字。

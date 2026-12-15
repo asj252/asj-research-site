@@ -164,6 +164,30 @@ def relative_dir(origin, target):
     return relpath(target or '.', origin or '.') + '/'
 
 
+def metadata(zh, en_route, zh_route):
+    route = zh_route if zh else en_route
+    return f'''<link rel="canonical" href="{SITE_URL}{route}">
+  <link rel="alternate" hreflang="en" href="{SITE_URL}{en_route}">
+  <link rel="alternate" hreflang="zh-Hant" href="{SITE_URL}{zh_route}">
+  <link rel="alternate" hreflang="x-default" href="{SITE_URL}{en_route}">'''
+
+
+def render_heatmap(template, zh):
+    en_route, zh_route = 'heatmap/', 'zh/heatmap/'
+    route, counterpart = (zh_route, en_route) if zh else (en_route, zh_route)
+    fields = {
+        'lang': 'zh-Hant' if zh else 'en',
+        'other': 'en' if zh else 'zh-Hant',
+        'switch': relative_dir(route, counterpart),
+        'back': '回研究索引' if zh else 'Back to research index',
+        'title': '多個估計，結果怎麼變？' if zh else 'What changes with multiple estimates?',
+        'metadata': metadata(zh, en_route, zh_route),
+    }
+    for name, value in fields.items():
+        template = template.replace(f'@@{name}@@', value)
+    return template.encode('utf-8')
+
+
 def render_page(zh, en_route, zh_route, title, content, back=''):
     route, counterpart = (zh_route, en_route) if zh else (en_route, zh_route)
     lang, other = ('zh-Hant', 'en') if zh else ('en', 'zh-Hant')
@@ -178,10 +202,7 @@ def render_page(zh, en_route, zh_route, title, content, back=''):
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{title}</title>
   <link rel="stylesheet" href="{css}">
-  <link rel="canonical" href="{SITE_URL}{route}">
-  <link rel="alternate" hreflang="en" href="{SITE_URL}{en_route}">
-  <link rel="alternate" hreflang="zh-Hant" href="{SITE_URL}{zh_route}">
-  <link rel="alternate" hreflang="x-default" href="{SITE_URL}{en_route}">
+  {metadata(zh, en_route, zh_route)}
 </head>
 <body>
   <header>
@@ -291,9 +312,9 @@ def render_detail(row, zh):
     return render_page(zh, en_route, zh_route, row[f'title_{key}'], '\n    '.join(content), back=back)
 
 
-def detail_stamp(path, body):
+def stamped(path, body, marker=DETAIL_MARKER):
     digest = sha256(path.encode('ascii') + b'\0' + body).hexdigest().encode('ascii')
-    return DETAIL_MARKER + digest + b' -->'
+    return marker + digest + b' -->\n' + body
 
 
 def check_directory(path):
@@ -304,6 +325,23 @@ def check_directory(path):
 def check_file(path):
     if path.is_symlink() or (path.exists() and (not path.is_file() or path.stat().st_nlink != 1)):
         raise ValueError(f'Output file is not a plain file (symlink or collision): {path}')
+
+
+def check_owned(out, target, marker=DETAIL_MARKER):
+    check_file(target)
+    relative = target.relative_to(out).as_posix()
+    if target.is_file():
+        content = target.read_bytes()
+        if content != stamped(relative, content.partition(b'\n')[2], marker):
+            raise ValueError(f'Reserved output is unowned or edited: {relative}')
+    return relative
+
+
+def check_case(path):
+    if path.parent.is_dir():
+        for sibling in path.parent.iterdir():
+            if sibling.name.casefold() == path.name.casefold() and sibling.name != path.name:
+                raise ValueError(f'Noncanonical output path: {sibling}')
 
 
 def stale_details(out, desired):
@@ -321,14 +359,8 @@ def stale_details(out, desired):
                 continue
             check_directory(folder)
             target = folder / 'index.html'
-            check_file(target)
-            if not target.is_file():
-                continue
-            relative = target.relative_to(out).as_posix()
-            marker, separator, body = target.read_bytes().partition(b'\n')
-            if not separator or marker != detail_stamp(relative, body):
-                raise ValueError(f'Reserved detail output is unowned or edited: {relative}')
-            if relative not in desired:
+            relative = check_owned(out, target)
+            if target.is_file() and relative not in desired:
                 stale.append(target)
     return stale
 
@@ -349,22 +381,37 @@ def build(rows, out, *, expected_count=None):
     out = Path(out).absolute()
     if out.resolve() != out:
         raise ValueError('Output path contains a symlink or is not canonical.')
+    template = (ROOT / 'heatmap.html').read_text(encoding='utf-8')
     pages = {}
     details = {}
     for zh, prefix, title in ((False, '', 'Research Index'), (True, 'zh/', '研究索引')):
-        pages[prefix + 'index.html'] = render_page(zh, '', 'zh/', title, render_entries(rows, zh)).encode('utf-8')
+        label = '互動熱圖' if zh else 'Interactive heatmap'
+        entry = f' <a href="heatmap/">{label}</a>'
+        pages[prefix + 'index.html'] = render_page(zh, '', 'zh/', title, render_entries(rows, zh), entry).encode('utf-8')
+
         for row in rows:
             path = f'{prefix}papers/{row["slug"]}/index.html'
             body = render_detail(row, zh).encode('utf-8')
-            details[path] = detail_stamp(path, body) + b'\n' + body
+            details[path] = stamped(path, body)
 
     stale = stale_details(out, details)
     for path in pages:
         check_file(out / path)
+    check_case(out / 'zh')
+    marker = b'<!-- asj-generated-heatmap sha256='
+    for zh, prefix in ((False, ''), (True, 'zh/')):
+        folder = out / prefix / 'heatmap'
+        check_case(folder)
+        check_directory(folder)
+        target = folder / 'index.html'
+        check_case(target)
+        path = check_owned(out, target, marker)
+        pages[path] = stamped(path, render_heatmap(template, zh), marker)
     for path, content in {**pages, **details}.items():
         target = out / path
         target.parent.mkdir(parents=True, exist_ok=True)
-        target.write_bytes(content)
+        if not target.is_file() or target.read_bytes() != content:
+            target.write_bytes(content)
     for target in stale:
         target.unlink()
         if not any(target.parent.iterdir()):

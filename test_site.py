@@ -1,11 +1,11 @@
 from html.parser import HTMLParser
 from pathlib import Path
-from tempfile import TemporaryDirectory
+from tempfile import TemporaryDirectory, gettempdir
 import unittest
 from urllib.parse import urljoin
 
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(gettempdir()).resolve()
 SEO_ROOT = 'https://asj.stoneware.tech/'
 
 
@@ -36,7 +36,58 @@ class Page(HTMLParser):
 
 
 class SiteTest(unittest.TestCase):
-    def test_empty_data_renders_only_the_two_localized_pages(self):
+    def test_heatmap_conflicts_stop_before_writing(self):
+        from build import build
+
+        for conflict in ('manual', 'edited', 'symlink', 'case', 'file'):
+            with self.subTest(conflict=conflict), TemporaryDirectory(dir=ROOT) as directory:
+                out = Path(directory)
+                target = out / 'zh/heatmap/index.html'
+                if conflict == 'edited':
+                    build([], out)
+                    target.write_bytes(target.read_bytes() + b'edited')
+                elif conflict == 'manual':
+                    target.parent.mkdir(parents=True)
+                    target.write_text('manual', encoding='utf-8')
+                elif conflict == 'symlink':
+                    (out / 'heatmap').symlink_to(out, target_is_directory=True)
+                elif conflict == 'case':
+                    (out / 'Heatmap').mkdir()
+                else:
+                    (out / 'heatmap').touch()
+                before = {p: p.read_bytes() for p in out.rglob('*') if p.is_file()}
+                with self.assertRaises(ValueError):
+                    build([probe()], out)
+                self.assertEqual(before, {p: p.read_bytes() for p in out.rglob('*') if p.is_file()})
+
+    def test_heatmap_routes(self):
+        from build import build
+
+        with TemporaryDirectory(dir=ROOT) as directory:
+            out = Path(directory)
+            build([probe()], out)
+            for prefix, lang, other, switch in (('', 'en', 'zh-Hant', '../zh/heatmap/'),
+                                                ('zh/', 'zh-Hant', 'en', '../../heatmap/')):
+                with self.subTest(lang=lang):
+                    home = Page((out / prefix / 'index.html').read_text(encoding='utf-8'))
+                    self.assertIn({'href': 'heatmap/'}, home.attrs('a'))
+                    route = prefix + 'heatmap/'
+                    source = (out / route / 'index.html').read_text(encoding='utf-8')
+                    page = Page(source)
+                    self.assertEqual(page.attrs('html'), [{'lang': lang}])
+                    self.assertIn({'href': '../'}, page.attrs('a'))
+                    self.assertIn({'id': 'lang', 'href': switch, 'lang': other, 'hreflang': other}, page.attrs('a'))
+                    self.assertEqual([a['href'] for a in page.attrs('link') if a['rel'] == 'canonical'],
+                                     [SEO_ROOT + route])
+                    self.assertEqual({a['hreflang']: a['href'] for a in page.attrs('link') if a['rel'] == 'alternate'},
+                                     {'en': SEO_ROOT + 'heatmap/', 'zh-Hant': SEO_ROOT + 'zh/heatmap/',
+                                      'x-default': SEO_ROOT + 'heatmap/'})
+                    self.assertIn("zh=document.documentElement.lang==='zh-Hant'", source)
+                    self.assertNotIn('zh=!zh', source)
+                    self.assertIn('d.showModal()', source)
+                    self.assertNotIn('@@', source)
+
+    def test_empty_data_renders_localized_indexes_and_heatmaps(self):
         from build import build
 
         with TemporaryDirectory(dir=ROOT, prefix='.site-test-') as directory:
@@ -47,7 +98,7 @@ class SiteTest(unittest.TestCase):
                 ('zh/index.html', 'zh-Hant', 'en', '../', '../style.css', '研究索引', '目前尚無論文條目。'),
             )
             self.assertEqual(sorted(p.relative_to(out).as_posix() for p in out.rglob('*.html')),
-                             ['index.html', 'zh/index.html'])
+                             ['heatmap/index.html', 'index.html', 'zh/heatmap/index.html', 'zh/index.html'])
             for path, lang, other, switch, css, title, empty in expected:
                 with self.subTest(lang=lang):
                     source = (out / path).read_text(encoding='utf-8')
@@ -55,7 +106,8 @@ class SiteTest(unittest.TestCase):
                     self.assertEqual(page.attrs('html'), [{'lang': lang}])
                     self.assertEqual(page.attrs('article'), [])
                     self.assertEqual(page.attrs('script'), [])
-                    self.assertEqual(page.attrs('a'), [{'href': switch, 'lang': other, 'hreflang': other}])
+                    self.assertEqual(page.attrs('a'), [{'href': switch, 'lang': other, 'hreflang': other},
+                                                       {'href': 'heatmap/'}])
                     self.assertEqual([x['href'] for x in page.attrs('link') if x.get('rel') == 'stylesheet'], [css])
                     self.assertEqual([x['href'] for x in page.attrs('link') if x.get('rel') == 'canonical'],
                                      [SEO_ROOT if lang == 'en' else SEO_ROOT + 'zh/'])
@@ -103,7 +155,7 @@ class SiteTest(unittest.TestCase):
                     self.assertEqual(page.attrs('article'), [{'id': slug} for slug in slugs])
                     self.assertEqual(page.attrs('x'), [])
                     links = [x['href'] for x in page.attrs('a')]
-                    self.assertEqual(links[:4], [switch, '#test-linked', '#test-entry', '#test-last'])
+                    self.assertEqual(links[:5], [switch, 'heatmap/', '#test-linked', '#test-entry', '#test-last'])
                     for label in labels:
                         self.assertIn(label, source)
                     for slug in slugs:
@@ -334,7 +386,7 @@ class SiteTest(unittest.TestCase):
                 self.assertNotIn('test-entry', (out / (prefix + 'index.html')).read_text(encoding='utf-8'))
             build([], out)
             self.assertEqual(sorted(p.relative_to(out).as_posix() for p in out.rglob('*.html')),
-                             ['index.html', 'manual.html', 'zh/index.html'])
+                             ['heatmap/index.html', 'index.html', 'manual.html', 'zh/heatmap/index.html', 'zh/index.html'])
             self.assertEqual(neighbor.read_text(encoding='utf-8'), 'keep')
             self.assertEqual(manual.read_text(encoding='utf-8'), 'keep')
 

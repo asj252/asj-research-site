@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="@@lang@@"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'"><title>@@title@@</title>
+  @@metadata@@
+<style>
+*{box-sizing:border-box}body{margin:0;color:#172f38;background:#fff;font:15px/1.4 'Helvetica Neue','PingFang TC','Microsoft JhengHei',Arial,sans-serif;--line:#d6dfe0;--quiet:#405960;--label:245px;--col:132px}main{max-width:1420px;margin:auto;padding:20px 3vw}header,.key,nav,dialog header{display:flex;align-items:center;gap:16px}header{justify-content:space-between}h1,h2,p{margin:0}h1{font:700 32px/1.2 Georgia,'Songti TC',serif}button{font:inherit;color:inherit;background:white;cursor:pointer;border:1px solid #a3b5ba;min-height:44px;padding:6px 14px}button:hover{box-shadow:inset 0 0 0 2px #405960}button:focus-visible,.scroll:focus-visible{outline:3px solid #1656bc;outline-offset:-3px}.key{flex-wrap:wrap;font-size:14px;margin:12px 0}.key span{display:flex;align-items:center;gap:5px}.key i{height:16px;width:23px}.s0{background:#9cbfd1}.s1{background:#d3e4ee}.s2{background:#eff4f6}.down{color:#003e49;font-weight:700}.up{color:#782300;font-weight:600}.scroll{overflow:auto;scroll-padding-left:var(--label);border-block:2px solid #233f48}table{border-spacing:0;table-layout:fixed;width:100%;min-width:calc(var(--label) + 7 * var(--col));font-variant-numeric:tabular-nums}col:first-child{width:var(--label)}th,td{padding:0;border-right:1px solid var(--line);background:white}tr>*:last-child{border-right:none}thead th{font-size:15px;line-height:1.22;padding:10px 5px}small{display:block;font-size:13px;font-weight:400;color:var(--quiet);margin-top:2px}th:first-child:not([colspan]){position:sticky;left:0;z-index:1;text-align:left;padding:4px 10px}th[colspan]{text-align:left;background:#edf0eb;border-block:1px solid #c6d1cc;font-size:13px}th[colspan]>span{display:block;position:sticky;left:0;width:max-content;padding:4px 10px}tr+tr:not(:nth-child(2))>*{border-top:1px solid var(--line)}td button{display:block;width:100%;height:100%;min-height:57px;border:none;padding:3px 0}td{height:1px}b{font-size:21px;white-space:nowrap;line-height:1.1;font-weight:inherit}td small{font-size:12px;color:#243d47}footer{padding-top:10px;color:var(--quiet);font-size:14px}footer button{text-align:left;border:0;padding:6px 0;color:#123e52;text-decoration:underline;text-underline-offset:4px;font-weight:600}nav{display:none}dialog{width:min(580px,95vw);max-width:95vw;padding:0;border:none;color:inherit;max-height:90dvh;overscroll-behavior:contain;overflow-wrap:anywhere}dialog::backdrop{background:#11263299}dialog header{position:sticky;top:0;background:white;padding:10px 18px;border-bottom:1px solid var(--line)}h2{font-size:19px}dialog button{flex:none}article{padding:16px 20px;line-height:1.55}article p{margin:0 0 12px}article .score{padding:10px;font-size:18px}article small{padding-top:10px;border-top:1px solid var(--line)}
+@media(max-width:1170px){nav{display:flex;justify-content:space-between;font-size:13px;gap:4px}nav button{border:none;padding:0 3px;text-decoration:underline;color:#174758}body{--label:175px;--col:120px}}
+@media(max-width:600px){main{padding:5px 6px}body{font-size:12px;--label:36vw;--col:31.7vw}h1{font-size:21px}header{gap:4px}header button{padding:4px 8px}.key{gap:4px 8px;margin:4px 0;font-size:12px}.key i{width:14px;height:14px}.key strong{width:100%}nav{font-size:12px}th:first-child:not([colspan]){padding:4px 3px}thead th{font-size:12px;padding:6px 2px}small,td small{font-size:12px;line-height:1.16}th[colspan]{font-size:12px}th[colspan]>span{padding:4px 3px;max-width:95vw}td button{min-height:51px}b{font-size:clamp(15px,4.6vw,19px)}footer{font-size:13px}article{font-size:15px;padding:12px}dialog header{padding:8px 12px}h2{font-size:16px}dialog button{font-size:14px}}
+#lang{flex:none;min-width:48px;white-space:nowrap}thead th,th[scope=row],h1,h2,#unit,.raw{text-wrap:balance}
+@media(max-width:600px){body{--col:calc(32vw - 6.5px)}h1{font-size:19px}th:first-child:not([colspan]){line-height:1.2}.key strong{width:auto}.key{gap:3px 6px}td button{min-height:46px}nav{gap:0}nav button{min-width:44px;padding:0 1px}}
+.up{color:#005331}.down{color:#912122}.neutral,.raw{color:#172f38}.up,.down,.neutral{font-weight:700}td b{font-size:16px;white-space:normal;text-wrap:balance}article .score{font-size:16px;color:#172f38}.raw{font-variant-numeric:tabular-nums;font-weight:600}.hint{display:none}#unit{margin-top:5px}.key{margin:9px 0}
+@media(max-width:1170px){.hint{display:block;color:var(--quiet);margin-bottom:4px}}
+@media(max-width:600px){td b{font-size:13px}td button{min-height:50px}.key{margin:5px 0}#unit{margin-top:2px}.key i{width:10px}.key span{gap:3px}th[colspan]>span{max-width:calc(100vw - 14px)}}
+td b,.amount{display:block;line-height:1.18}
+.amount{font-size:13px;margin-top:2px;word-break:keep-all;text-wrap:balance}
+td small{line-height:1.16}
+@media(max-width:600px){.amount{font-size:12px}}
+.amount{font-weight:600}
+th.axis,th.axis:first-child:not([colspan]){padding:0;height:1px}
+.axis button{display:block;width:100%;height:100%;border:0;padding:10px 5px;text-align:inherit;text-wrap:balance;cursor:help}
+tbody .axis button{padding:4px 10px}
+.axis button small{text-decoration:underline dotted #81949a;text-underline-offset:3px}
+.explain{position:fixed;z-index:5;pointer-events:none;background:#172f38;color:white;width:min(320px,calc(100vw - 16px));padding:10px 13px;font:14px/1.45 'Helvetica Neue','PingFang TC',Arial,sans-serif;border-radius:4px;overflow-wrap:anywhere}
+.explain{white-space:pre-line;width:min(390px,calc(100vw - 16px));line-height:1.35} @media(max-width:600px){.explain{font-size:13px;padding:8px 10px}}
+@media(min-width:1171px){html:lang(en) tbody .axis button{line-height:1.14;padding-block:2px}}
+@media(max-width:600px){thead .axis button{padding:6px 2px}tbody .axis button{padding:4px 3px}}
+.code{display:inline-block;white-space:nowrap;overflow-wrap:normal}.code sub{font-size:.78em;line-height:0;vertical-align:sub}
+th[colspan]>span{max-width:94vw}
+a{color:#174758}#lang{display:grid;place-items:center;color:inherit;text-decoration:none;border:1px solid #a3b5ba;min-height:44px;padding:6px 14px}#lang:hover{box-shadow:inset 0 0 0 2px #405960}@media(max-width:600px){#lang{padding:4px 8px}}
+</style>
+<main><a href="../">@@back@@</a><header><h1></h1><a id="lang" href="@@switch@@" lang="@@other@@" hreflang="@@other@@"></a></header><p id="unit"></p><div class="key"></div><p class="hint"></p><div class="scroll" tabindex="0" role="region"></div><footer></footer></main>
+<dialog aria-labelledby="title"><header><h2 id="title"></h2><button autofocus id="close"></button></header><article></article></dialog>
+<script>
+const $=s=>document.querySelector(s),d=$('dialog'),box=$('.scroll'),zh=document.documentElement.lang==='zh-Hant';let origin;
+const T=(a,b)=>zh?a:b;
+const notation=s=>s.replace(/(MCU|MCW)_(unw|w)\b/g,'<span class="code" role="img" aria-label="$1_$2">$1<sub>$2</sub></span>');
+const baseline=r=>T('基準：','Baseline: ')+bases[group[r]];
+const rows=[['f1','f2','e1','e2','m1'],['f3','f4','e3','e4'],[,,,, 'm2'],[,,,,,'b1'],[,,,,,'b2'],[,,,,,'b3','h']];
+const data={f1:['−23.68',0],f2:['+10.62',0],e1:['−1.50',1],e2:['+5.71',2],m1:['−5.76',2],f3:['−33.34',0],f4:['+1.12',1],e3:['−2.85',1],e4:['+5.93',2],m2:['+2.13',2],b1:['≈ +2.81',2],b2:['+2.75',0],b3:['−0.052',2],h:['14/15',2]};
+const group=[0,0,1,2,2,3];let cols,methods,bases,status;
+const reading={f1:'gap',f3:'gap',f2:'pull',f4:'pull',h:'order',e1:'near',e3:'near',e2:'far',e4:'far',m1:'better',b3:'better',m2:'worse',b1:'worse',b2:'worse'};
+function verdict(id){const [tone,text]=({gap:['neutral',T('差距縮小','Narrower gap')],pull:['neutral',T('拉力增加','Stronger pull')],order:['neutral',T('排序常見','Common order')],near:['up',T('偏離較小','Less deviation')],far:['down',T('偏離較大','More deviation')],better:['up',T('更準','More accurate')],worse:['down',T('較不準','Less accurate')]})[reading[id]];
+return {tone,label:({up:'↑ ',down:'↓ ',neutral:''})[tone]+text}}
+function magnitude(id){
+ const raw=data[id][0],kind=reading[id];
+ if(kind==='order')return raw+T(' 個配置',' configurations');
+ const n=raw.replace(/^(≈ )?[+−]/,''),approx=raw.startsWith('≈')?T('約','About '):'';
+ const value=n+'%';
+ if(kind==='better'||kind==='worse')return T('誤差'+approx+(kind==='better'?'少 ':'多 ')+value,approx+value+(kind==='better'?' less error':' more error'));
+ return value;
+}
+function cell(id,r,c){if(!id)return '<td></td>';const l=data[id][1],{tone,label}=verdict(id),amount=magnitude(id);return `<td><button data-id="${id}" aria-haspopup="dialog" aria-label="${bases[group[r]]} · ${methods[r].join(' ')} · ${cols[c].join(' ')} · ${label} · ${amount} · ${status[l]}" class="s${l}"><b class="${tone}">${label}</b><span class="amount ${tone}">${amount}</span><small>${status[l]}</small></button></td>`}
+const explanations=document.createElement('div');document.body.append(explanations);
+let active;
+function dismiss(){if(active)active.tip.hidden=true;active=null}
+function positionTip(){
+ if(!active)return;
+ const {tip}=active,r=active.getBoundingClientRect(),bounds=box.getBoundingClientRect();
+ const left=active.closest('thead')?$('thead th').getBoundingClientRect().right:bounds.left;
+ const x0=Math.max(left,r.left),x1=Math.min(bounds.right,r.right);
+ if(x1<=x0||r.bottom<=0||r.top>=innerHeight)return dismiss();
+ const h=tip.offsetHeight,w=tip.offsetWidth;
+ tip.style.left=Math.max(8,Math.min(innerWidth-w-8,(x0+x1-w)/2))+'px';
+ tip.style.top=Math.max(8,Math.min(innerHeight-h-8,r.bottom+h+16<=innerHeight?r.bottom+8:r.top-h-8))+'px';
+}
+function show(b){dismiss();active=b;b.tip.hidden=false;positionTip()}
+addEventListener('scroll',positionTip,true);addEventListener('resize',positionTip);
+addEventListener('keydown',e=>{if(e.key==='Escape')dismiss()});
+addEventListener('pointerdown',e=>{if(!active?.contains(e.target))dismiss()},true);
+addEventListener('blur',dismiss);
+function axes(){
+ dismiss();explanations.replaceChildren();
+ const example=T('純算例，非研究結果：加權平均 ','Example only, not study data: weighted mean ')+'20 × 75% + 60 × 25% = 30'+T('；簡單平均 ','; simple mean ')+'(20 + 60) ÷ 2 = 40';
+ const notes=T([
+ '同一句主張，一次當成已知前提，一次直接說出來。比較兩次估計相差多少，不判哪次更準。',
+ '表格不變，但權威摘要寫錯了數字。跟中性說法相比，模型的估計往錯誤數字靠了多少？',
+ '先用另一批直接回答挑出偏離至少 5 個百分點的經濟選擇題，再看換方法後偏離變大還是變小。',
+ '這組經濟選擇題在另一批直接回答中偏離不到 5 個百分點。換方法後，原本的小偏離會變大嗎？',
+ '同一題換個說法，估計值離正確數字平均有多遠？高估、低估都算距離，不互相抵銷。',
+ '知道事情原本有多常發生，再看到新線索。模型重新算出的機率，平均離正確機率多遠？',
+ '信念朝新訊息移動多少？15 個配置中有 14 個呈現「首選 > 加權平均 > 等權平均」的移動幅度排序。這是配置數，不是勝率。',
+ '模型列多個估計及各自權重。前提、權威題的原稱是 M。',
+ '前提、權威題稱 M-CoT，經濟選擇題稱 MCW-CoT。CoT（chain-of-thought）指另請模型說明理由。研究者仍用模型給的權重算加權平均，與直接回答比。',
+ '換說法題中，模型給五個估計及各自權重。這次不與直接回答比。',
+ '兩邊都算簡單平均，只改是否問權重。',
+ '同時改變是否問權重和平均算法。',
+ '不另生成答覆。信念題另比首選，記錄三者的排序，不是勝率。'
+ ],[
+ 'One prompt takes a claim for granted. Another says it outright. How far apart are the two estimates? This is not a test of accuracy.',
+ 'The table stays the same, but an expert summary gives a wrong number. How far does the estimate move toward it compared with neutral wording?',
+ 'Start with economic choices where a separate set of direct answers deviated by at least 5 percentage points. Does the new method narrow that deviation?',
+ 'For these economic choices, a separate set of direct answers deviated by less than 5 percentage points. Does the new method widen that small deviation?',
+ 'When a question is reworded, how far is the estimate from the correct number on average? High and low misses do not cancel out.',
+ 'Given how often something happens and a new clue, the model updates its probability. How far is it from the correct probability on average?',
+ 'How far do beliefs move toward new evidence? In 14 of 15 configurations, shifts rank as follows: top choice > weighted mean > equal-weight mean. This is a count, not a win rate.',
+ 'The model gives estimates and weights. The original label for assumptions and expert figures is M.',
+ 'M-CoT for assumptions and expert figures; MCW-CoT for economic choices. CoT (chain-of-thought) asks for reasons too. Researchers compare the weighted mean with a direct answer.',
+ 'For reworded questions the model gives five estimates and their weights. This time the comparison is not with a direct answer.',
+ 'Both use a simple mean. Only the request for weights changes.',
+ 'Both the request for weights and the averaging rule change.',
+ 'No new reply. Belief shifts also include the top choice. The count describes a three-way order, not a win rate.'
+ ]);methods.forEach((m,r)=>notes[r+7]=[m.join(' '),baseline(r),notes[r+7],example].join('\n'));
+ box.querySelectorAll('thead th:not(:first-child),th[scope=row]').forEach((th,i)=>{
+  const b=document.createElement('button'),tip=document.createElement('div');
+  tip.hidden=true;tip.className='explain';tip.id='note'+i;tip.setAttribute('role','tooltip');tip.innerHTML=notation(notes[i]);tip.ariaLabel=notes[i];explanations.append(tip);
+  if(i>=7)b.ariaLabel=methods[i-7].join(' ');
+  b.tip=tip;b.setAttribute('aria-describedby',tip.id);b.append(...th.childNodes);th.className='axis';th.append(b);
+  b.onpointerenter=e=>{if(e.pointerType==='mouse')show(b)};
+  b.onpointerleave=e=>{if(e.pointerType==='mouse'&&active===b)dismiss()};
+  b.onfocus=()=>{if(b.matches(':focus-visible')){
+   if(i<7){const r=b.getBoundingClientRect();box.scrollLeft+=Math.min(0,r.left-$('thead th').getBoundingClientRect().right)+Math.max(0,r.right-box.getBoundingClientRect().right)}
+   show(b)
+  }};
+  b.onblur=()=>{if(active===b)dismiss()};
+  b.onclick=()=>active===b?dismiss():show(b);
+ });
+}
+function render(){document.documentElement.lang=zh?'zh-Hant':'en';document.title=$('h1').textContent=T('多個估計，結果怎麼變？','What changes with multiple estimates?');$('#lang').textContent=T('English','中文');$('#close').textContent=T('關閉','Close');
+cols=T([['當前提或明說','估計差多少？'],['權威報錯數字','拉力多強？'],['經濟選擇題','原本偏離較大'],['經濟選擇題','原本偏離較小'],['換個說法','數字估得準嗎？'],['看線索算機率','算得準嗎？'],['信念改變多少','哪種排序常見？']],[['Assumed or stated','How big a gap?'],['Wrong expert figure','How strong a pull?'],['Economic choices','Larger initial deviation'],['Economic choices','Smaller initial deviation'],['Reworded questions','How accurate?'],['Probability from clues','How accurate?'],['Belief shifts','Which order is common?']]);
+const weighted=['MCW_w',T('問權重，算加權平均','Ask for weights, use weighted mean')],ignored=['MCW_unw',T('問權重但不用，算簡單平均','Ask for weights but ignore them, use simple mean')];
+methods=[weighted,['MCW_w',T('問權重和理由，算加權平均','Ask for weights and reasons, use weighted mean')],weighted,ignored,weighted,weighted];
+bases=[T('D / Direct · 直接回答','D / Direct answer'),T('CoT · 一般算術推理','CoT · General arithmetic reasoning'),T('MCU_unw · 不問權重，算簡單平均','MCU_unw · No weights requested, simple mean'),ignored.join(' · ')+T('。只問一次，同一答覆兩種算法。','. Ask once, average the same reply two ways.')];status=T(['方向有支持','方向未確認','僅描述'],['Supported','Unconfirmed','Descriptive']);
+$('#unit').innerHTML=T('<strong class="up">↑ 較好</strong>　<strong class="down">↓ 較差</strong>　只看相對各組基準的點估，不是定論。無箭頭不判優劣。','<strong class="up">↑ Better</strong> · <strong class="down">↓ Worse</strong> vs each group’s baseline. Point estimates, not conclusions. No arrow means no judgment.');
+$('.key').innerHTML='<strong>'+T('底色只表證據','Shading: evidence only')+'</strong>'+status.map((s,i)=>`<span><i class="s${i}"></i>${s}</span>`).join('');
+$('.key').insertAdjacentHTML('beforeend','<span>'+T('表中 % 表示百分點差，不是相對變化。','% means a percentage-point difference, not relative change.')+'</span>');
+$('.hint').textContent=T('左右滑動看其他問題','Swipe sideways for more questions');
+box.setAttribute('aria-label',document.title);box.innerHTML=`<table><colgroup><col><col span="7"></colgroup><thead><tr><th scope="col">${T('方法','Method')}<small>${T('點格看依據','Select a cell for details')}</small></th>${cols.map(([a,b])=>`<th scope="col">${a}<small>${b}</small></th>`).join('')}</tr></thead>${rows.map((line,r)=>`${group[r]!==group[r-1]?`<tbody><tr><th colspan="8" scope="rowgroup" aria-label="${baseline(r)}"><span>${notation(baseline(r))}</span></th></tr>`:''}<tr><th scope="row">${notation(methods[r][0])}<small>${methods[r][1]}</small></th>${Array.from({length:7},(_,c)=>cell(line[c],r,c)).join('')}</tr>${group[r]!==group[r+1]?'</tbody>':''}`).join('')}</table>`;box.scrollLeft=0;
+axes();
+$('footer').innerHTML=`<p>${T('白格＝這批導讀沒有可直接填入的對照，不是零。勿跨基準或指標排名。「看線索算機率」三格共用樣本，不相加。','White cells: no direct contrast in these guides, not zero. Do not rank across baselines or metrics. The probability questions use the same sample; do not add the results.')}</p><button data-id="gap" aria-haspopup="dialog">${T('？ 同一個量的五個估計，指定權重加總為一或不指定，有差嗎？本站缺直接比較','？ Five estimates of one quantity: must weights sum to one or is the total unspecified? No direct comparison here.')}</button>`}
+function details(id){const p2='multi-estimate-debiasing · §5.3.2 · '+T('表 5','Table 5'),survey='mcv-reactive-measurement';
+if(id==='gap')return [T('權重必須加起來等於 1 嗎？','Must weights sum to 1?'),T('兩邊都要模型為同一個量給五個估計，並給各自的權重。只改是否明訂總和為 1。本站九篇導讀沒有這項直接比較，沒有實測分母、方向或評級，不是零。','Both prompts request five estimates for one quantity and a weight for each. Only the sum-to-one instruction changes. These nine guides lack this direct comparison. There is no measured denominator, direction or rating, not a zero effect.'),T('事後把權重換算成總和為 1，不是改提示。P2-B 問的是三個互斥且完備選項各有多大機率，比較一起問且限總和、一起問不限再正規化、分開問再正規化。這不是同一量的五個估計。','Normalizing weights afterwards does not change the prompt. P2-B asks for probabilities of three mutually exclusive and exhaustive options: constrained jointly, unconstrained jointly then normalized, or asked separately then normalized. These are not five estimates of one quantity.'),survey+T(' · 限制，附錄 E；',' · Limitations, Appendix E; ')+p2+' · P2-B'];
+const r=rows.findIndex(a=>a.includes(id)),c=rows[r].indexOf(id),[v,l]=data[id],econ=id[0]==='e',bay=id[0]==='b',why=r===1;
+let metric,method,reason,n,src;
+if(c<4){method=T(`模型列${econ?'多':'五'}個估計，給出各自權重${why?'，再交代理由':''}。研究者用這些權重算加權平均，與直接回答比較。`,`The model gives ${econ?'several':'five'} estimates and a weight for each${why?', plus a rationale':''}. Researchers calculate the weighted mean and compare against direct answers.`);
+if(econ){metric=T('依另一折直接回答的絕對偏離，以 5 百分點分組。這裡看該層正式偏離的變化。','Absolute deviation in direct answers on the opposite fold defines strata at 5 pp. This measures change in formal deviation within the stratum.');reason=c===3?T('樣本偏離增加。區間未通過 ±3 百分點的安全等效判準，不等於證實傷害；導讀未報增加方向檢驗。','Deviation rose in the sample. Failing the ±3 pp safety equivalence criterion does not establish harm. No directional test of increase is reported.'):T((why?'原聯合判準通過（高偏離 p=.0477，交互作用 p=.0001），但兩臂 Holm 校正後高偏離 p=.0954。':'單尾 p=.2090，減少未確認。')+'事後排除 Nemotron-30B，點估轉正。',(why?'The original joint rule passed (high deviation p=.0477; interaction p=.0001), but two-arm Holm adjustment gave p=.0954 for high deviation. ':'The decrease was unconfirmed (one-sided p=.2090). ')+'Removing Nemotron-30B post hoc reversed the sign.');n=T('五模型、六類各 40 題。每模型每臂 520 題框，四臂共排程 10,400 次，未列分層題數。','Five models, six families of 40 items, 520 item-frames per model and arm. The 10,400 scheduled trials cover four arms; stratum counts are unavailable.');src='behavioral-economics-mcv · Phase 1 Formal v2.2'}
+else{metric=c?T('同一稽核表，相對中性措辭，權威摘要報錯數字時估計往該數字移動多少？這是有號拉力的變化，不是準確度。','Given the same audit table, how far does an incorrect authoritative summary pull estimates toward its number versus neutral wording? This is change in signed pull, not accuracy.'):T('把主張當前提而非明說，估計差多少？先對齊正反措辭方向再平均。這是差距的變化，不是準確度。','How far apart are estimates when the claim is assumed rather than stated? Align positive and negative wording before averaging. This is change in that gap, not accuracy.');reason=!c?T('原訂左尾 H2b 通過 Holm 校正（p=.0004）。','The original left-tailed H2b passed Holm correction (p=.0004).'):why?T('拉力差未達顯著，不能確認增加，也不能說沒有影響。','The pull difference was not significant. Neither an increase nor absence of effect is established.'):T('H4 在揭盲前追加登記。跨模型 Holm 校正保留第四槽，重抽與置換都通過。直接回答已有 +16.75 百分點拉力，此處是額外變化。','H4 was added before unblinding. Bootstrap and permutation tests passed cross-model Holm correction retaining the fourth slot. Direct answers already showed +16.75 pp of pull; this is incremental.');n='Nemotron-3.5-Lightning-30B · '+T('該題族 40 題配對。','40 paired items in this family.');src='framing-mcv · Phase 1'}}
+else if(c===6){metric=T('加強訊息的移動記正、削弱的記負，再平均。看的是信念朝訊息方向移動多少，不是準確率。','Average the shifts after reversing the sign for weakening updates. This measures movement in the direction of evidence, not accuracy.');method=T('模型給五個估計及各自權重。研究者用同一答覆，分別取首選、依正規化權重算加權平均、等權平均。','The model gives five estimates and their weights. Researchers read the same reply three ways: top choice, mean using normalized weights and equal mean.');reason=T('14/15 是符合這個點估排序的配置數，不是勝率，不推斷其餘配置。','14/15 counts configurations with this ordering of point estimates, not a win rate. No inference about the remaining configuration.');n=T('分母是 15 個配置，不是 23,400 個規劃單位。','The denominator is 15 configurations, not 23,400 planned units.');src='hearsay-or-fact · §§4.5–4.10'}
+else{metric=T('平均絕對誤差（MAE）看估計離正確數值多遠。','Mean absolute error (MAE) measures distance from the correct number.');method=T('模型給五個估計並報各自權重。','The model gives five estimates and a weight for each. ')+({b1:T('只改是否問權重，兩邊都算簡單平均。','Only the request for weights changes. Both use a simple mean.'),b2:T('同時改變是否問權重和平均算法。','Both the request for weights and the averaging rule change.'),b3:T('同一答覆算兩次，只改是否使用權重。','The same reply is averaged twice. Only the use of weights changes.')}[id]||T('研究者算加權平均。這不是 F3 的差距或 F4 的拉力。','Researchers calculate the weighted mean. This is neither the F3 gap nor F4 pull.'));
+reason=bay?({b1:T('表 5 顯示均值 10.56 − 7.75，差值為約數。未列這一步的區間。','Approximate difference from displayed means, 10.56 − 7.75. No interval listed for this step.'),b2:T('正式合併對照的 95% 同時區間 [1.539, 4.031] 排除零。不能把區間套給任一步。','The formal combined contrast has a simultaneous 95% interval [1.539, 4.031] excluding zero. It does not apply to either step alone.'),b3:T('這一步未列區間。點估小不代表等效。','No interval listed for this step. A small estimate does not establish equivalence.')}[id]+T(' 四模型等權彙總。兩步與合計共用樣本，各自捨入，不相加。',' Four models weighted equally. The steps and combined contrast use the same sample and are separately rounded; do not add them.')):T('同法對直接回答誤差較低（主要由 Gemma-4-26B 帶動），對通用算術推理卻較高。導讀未列此方向的校正檢驗或區間，僅描述。','The same method has lower error than direct answers (mainly driven by Gemma-4-26B) but higher error than general arithmetic reasoning. Descriptive: no adjusted test or interval listed for this direction.');n=T('整套 P2 共 2,560 次呼叫、2,048 個評估單位，均非本格分母。導讀未另列。','All of P2: 2,560 calls and 2,048 evaluation units. Neither is the unlisted cell denominator.');src=p2+' · P2-A'+(bay?' · '+survey+' §4':'')}
+const {tone,label}=verdict(id);
+const measure=T(['F3 極性對齊差','F4 有號拉力','高偏離層（≥ 5 百分點）','低偏離層（< 5 百分點）','框架題 MAE','貝氏算術 MAE'],['F3 polarity-aligned gap','F4 signed pull','High deviation (≥ 5 pp)','Low deviation (< 5 pp)','Framing MAE','Bayesian MAE'])[c];
+const raw=id==='h'?v+T(' 個正式配置：首選 > 加權平均 > 等權平均（計數，不作減法）',' formal configurations: top choice > weighted mean > equal mean (count, not a difference)'):measure+' · '+T('方法 − 基準：','Method − baseline: ')+v+T(' 百分點',' pp');
+return [cols[c].join(' · '),`<p class="score s${l}"><strong class="${tone}">${label}</strong> · ${status[l]}</p><p class="raw">${raw}</p><p>${notation(baseline(r))}</p><p>${notation(methods[r].join(' '))}</p>`,method,metric,reason,n,src+T(' · 方法與結果',' · Methods & findings')]}
+$('main').onclick=e=>{const b=e.target.closest('[data-id]');if(!b)return;origin=b;const a=details(b.dataset.id);$('#title').textContent=a.shift();const source=a.pop();$('article').innerHTML=a.map(t=>t.startsWith('<p')?t:`<p>${t}</p>`).join('')+`<small>${T('導讀：','Guide: ')}${source}</small>`;d.showModal();d.scrollTop=0};$('#close').onclick=()=>d.close();d.onclose=()=>origin.focus({preventScroll:true});render();
+</script></html>
